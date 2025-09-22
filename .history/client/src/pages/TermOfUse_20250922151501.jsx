@@ -1,0 +1,22 @@
+import React from 'react'
+import HeroSection from "../components/common/HeroSection";
+import UseContentSection from '../components/user/termOfUse/UseContentSection';
+import UserConduct from '../components/user/termOfUse/UserConduct';
+
+const TermOfUse = () => {
+  return (
+    <div> 
+        <HeroSection
+    title="Terms of Use"
+    subtitle="Welcome to Invest in Kenya. These Terms of Use govern your access to and use of our website and services. By accessing or using our platform, you agree to be bound by these terms and conditions, as well as our Privacy Policy."
+    bgColor="bg-blue-500"
+    textColor="text-white"
+  />
+        <UseContentSection/>
+      
+  
+  </div>
+  )
+}
+
+export default TermOfUse
