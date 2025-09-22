@@ -11,6 +11,13 @@ import {
 import { FaLeaf, FaStethoscope, FaPlane, FaGraduationCap } from 'react-icons/fa';
 import { FiBriefcase, FiBookOpen, FiCpu, FiMapPin, FiTrendingUp, FiHeart } from "react-icons/fi"; 
 
+import NorthernRegionImage from '../assets/images/NorthRegion.avif';
+import NairobiRegionImage from '../assets/images/NairobiRegion.avif';
+import RiftValleyRegionImage from '../assets/images/RiftValleyRegion.avif';
+import LakeRegionImage from '../assets/images/LakeRegion.avif';
+import MountainRegionImage from '../assets/images/MountainRegion.avif';
+import CoastRegionImage from '../assets/images/CoastRegion.avif';
+
 
 //Navbar Links
 export const navbarLinks = [
@@ -18,9 +25,9 @@ export const navbarLinks = [
     { id: 2, title: "Invest in Kenya", path: "/invest-in-kenya" },
     { id: 3, title: "News", path: "/live-news" },
     { id: 4, title: "About us", path: "/about-us" },
-    { id: 5, title: "Terms of Use", path: "/terms" },
+    { id: 5, title: "Terms of Use", path: "/terms-of-use" },
     { id: 6, title: "Regions", path: "/regions" },
-    { id: 7, title: "Privacy Policy", path: "/privacy" },
+    { id: 7, title: "Privacy Policy", path: "/privacy-policy" },
   ];
   
   export const Colors = {
@@ -461,4 +468,68 @@ export const areas = [
   { icon: "FiMapPin", title: "Tourism", description: "Invest in Kenya’s world-renowned tourism industry, from eco-lodges to hospitality ventures and Everything." },
   { icon: "FiTrendingUp", title: "News", description: "Stay informed with the latest economic news, market trends, and expert analysis affecting Kenya." },
   { icon: "FiHeart", title: "Health", description: "Leverage our network to form strategic alliances and collaborate on high-impact projects across Kenya." },
+];
+
+//Whyaprtner
+// utils/Data.js
+
+export const reasons = [
+  {
+    icon: "Building",
+    title: "Verified Opportunities",
+    description:
+      "Benefit from our rigorous due diligence process that ensures authentic investment opportunities.",
+  },
+  {
+    icon: "Users",
+    title: "Community Support",
+    description:
+      "Join a thriving community of investors and experts, fostering collaboration and shared insights.",
+  },
+  {
+    icon: "Bell",
+    title: "Real-Time Updates",
+    description:
+      "Access the latest news and market intelligence directly from the source, ensuring you're always ahead.",
+  },
+];
+
+//Regions
+export const RegionsCardData = [
+  {
+    id: 'northern',
+    title: 'Northern Region',
+    description: 'Vast, untamed landscapes define the Northern region. Home to diverse nomadic communities, unique wildlife, and a rich tapestry of cultural heritage.',
+    image: NorthernRegionImage,
+  },
+  {
+    id: 'nairobi',
+    title: 'Nairobi Region',
+    description: "Kenya's bustling capital, a hub of innovation, commerce, and culture. Discover diverse experiences, from urban exploration to wildlife encounters in the national park.",
+    image: NairobiRegionImage,
+  },
+  {
+    id: 'riftvalley',
+    title: 'Rift Valley Region',
+    description: 'A geological marvel, home to stunning lakes, active volcanoes, and vast plains. A land of contrasts, from fertile farmlands to wildlife-rich national parks.',
+    image: RiftValleyRegionImage,
+  },
+  {
+    id: 'lake',
+    title: 'Lake Region',
+    description: 'Centered around the magnificent Lake Victoria, this region thrives with fishing communities, vibrant markets, cultures influenced by the lake\'s bounty.',
+    image: LakeRegionImage,
+  },
+  {
+    id: 'mountain',
+    title: 'Mountain Region',
+    description: 'Dominated by the iconic Mount Kenya, this region boasts lush highlands, fertile farmlands producing tea and coffee, and cool climates.',
+    image: MountainRegionImage,
+  },
+  {
+    id: 'coast',
+    title: 'Coast Region',
+    description: 'Kenya\'s renowned coastline, featuring pristine beaches, historical Swahili towns, and marine life. A tropical paradise perfect for relaxation and adventure.',
+    image: CoastRegionImage,
+  },
 ];
