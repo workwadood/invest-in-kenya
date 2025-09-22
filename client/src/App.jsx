@@ -9,7 +9,10 @@ import Home from "./pages/Home";
 import InvestInKenya from "./pages/InvestInKenya";
 import LiveNews from "./pages/LiveNews";
 import AboutUs from "./pages/AboutUs";
-
+import TermOfUse from "./pages/TermOfUse";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import Regions from "./pages/Regions";
+import ContactUs from "./pages/ContactUs";
 
 
 function App() {
@@ -23,6 +26,11 @@ function App() {
           <Route path="/invest-in-kenya" element={<InvestInKenya />} />
           <Route path="/live-news" element={<LiveNews />} />
           <Route path="/about-us" element={<AboutUs />} />
+          <Route path="/terms-of-use" element={<TermOfUse />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/regions" element={<Regions />} />
+          <Route path="/contact-us" element={<ContactUs />} />
+
         </Routes>
       </div>
       <Footer />
