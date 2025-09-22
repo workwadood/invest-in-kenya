@@ -9,8 +9,7 @@ const LiveNews = () => {
         <HeroSection
     title="Live News and Updated"
     subtitle="Stay Informed with the most recent news, economic developments and investment insights from across all of Kenya's regions and countries."
-    buttonText="Explore Opportunities"
-    buttonLink="/opportunities"
+
     bgColor="bg-blue-500"
     textColor="text-white"
   />
