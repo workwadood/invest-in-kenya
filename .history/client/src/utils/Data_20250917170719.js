@@ -1,0 +1,98 @@
+import {
+  IoBulbOutline,
+  IoBriefcaseOutline,
+  IoInformationCircleOutline,
+  IoGlobeOutline,
+  IoSchoolOutline,
+  IoHeartOutline,
+  IoNutritionOutline,
+  IoBusinessOutline,
+} from "react-icons/io5";
+
+//Navbar Links
+export const navbarLinks = [
+    { id: 1, title: "Home", path: "/" },
+    { id: 2, title: "Invest in Kenya", path: "/invest" },
+    { id: 3, title: "News", path: "/news" },
+    { id: 4, title: "About us", path: "/about" },
+    { id: 5, title: "Terms of Use", path: "/terms" },
+    { id: 6, title: "Regions", path: "/regions" },
+    { id: 7, title: "Privacy Policy", path: "/privacy" },
+  ];
+  
+  export const Colors = {
+    primary: "#4893E9",
+    dark: "#2E5B9A",
+    light: "#A7C8F0",
+    hover: "hover:text-[#4893E9]",   // sirf hover pe primary blue
+    ring: "focus:ring-[#4893E9]"     // input focus ring
+  };
+
+  //LatestNews
+
+  export const newsItems = [
+    {
+      img: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80',
+      title: 'Economy Shows Resilience Amid Global Challenges',
+      description:
+        'Despite global economic headwinds, Kenya’s economy demonstrates robust growth in sectors, strategic government policies and private sector investment. Analysts predict continued expansion.',
+      date: 'September, 2025',
+    },
+    {
+      img: 'https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0?auto=format&fit=crop&w=800&q=80',
+      title: 'Innovation for Agricultural Output in Rift Valley',
+      description:
+        'New farming technologies and sustainable practices are significantly enhancing agricultural productivity in Kenya’s Rift Valley region, promising higher yields and food security as well.',
+      date: 'August, 2025',
+    },
+    {
+      img: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80',
+      title: 'Tech Hub Attracts Major International Investment',
+      description:
+        'Nairobi’s burgeoning tech scene continues to draw significant foreign direct investment, solidifying its position as East Africa’s leading innovation hub. Startups are scaling rapidly.',
+      date: 'September, 2025',
+    },
+    {
+      img: 'https://images.unsplash.com/photo-1735044029048-a9dd1e106f05?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8S2VueWElMjBDb21taXRzJTIwUmVuZXdhYmxlJTIwRW5lcmd5JTIwRXhwYW5zaW9uJTIwYnklMjAyMDMwJTIwa2VueWF8ZW58MHx8MHx8fDI%3D',
+      title: 'Kenya Commits Renewable Energy Expansion by 2030',
+      description:
+        'The Kenyan government has unveiled ambitious plans to significantly increase its energy capacity by 2030, targeting solar, wind, and geothermal projects to power national development.',
+      date: 'September, 2025',
+    },
+    {
+      img: 'https://images.unsplash.com/photo-1751358016973-88b94f5ca474?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8RWFzZSUyMG9mJTIwRG9pbmclMjBCdXNpbmVzcyUyMEFjcm9zcyUyMEtlbnlhbiUyMENvdW50cmllcyUyMGtlbnlhfGVufDB8fDB8fHwy',
+      title: 'Ease of Doing Business Across Kenyan Countries',
+      description:
+        'Recent reforms aimed at streamlining regulations and reducing bureaucratic hurdles have led to a notable improvement in the ease of doing business across various Kenyan counties.',
+      date: 'August, 2025',
+    },
+    {
+      img: 'https://images.unsplash.com/photo-1631769061480-baac95ff4b29?q=80&w=1742&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+      title: 'Infrastructure Projects to Boost Regional Trade',
+      description:
+        'Several large-scale infrastructure projects, including new roads and railway lines, are underway across Kenya, poised to enhance connectivity and stimulate regional trade.',
+      date: 'September, 2025',
+    },
+    {
+      img: 'https://images.unsplash.com/photo-1705579610353-ffd640d857e9?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+      title: 'Research Institutes Lead Breakthrough in Technology',
+      description:
+        'Local research institutions are at the forefront of agricultural biotechnology, developing new crop varieties resistant to drought and disease, addressing food security challenges.',
+      date: 'July, 2025',
+    },
+    
+    {
+      img: 'https://images.unsplash.com/photo-1718001491892-7cb99cf980f1?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+      title: 'Tourism Sector Rebounds Strongly Post-Pandemic',
+      description:
+        'Kenya’s vibrant tourism sector has experienced a robust recovery, with increased international arrivals and investment in new hospitality ventures, signaling a promising outlook.',
+      date: 'August, 2025',
+    },
+    {
+      img: 'https://images.unsplash.com/photo-1637997840847-5e385c00a1a4?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+      title: 'Government Boosts Funding for Technical and Vocational Training',
+      description:
+        'Increased government allocation for Technical and Vocational Education and Training (TVET) aims to equip Kenyan youth with essential skills for fostering economic development.',
+      date: 'September, 2025',
+    },
+  ];
