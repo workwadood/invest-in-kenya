@@ -1,0 +1,50 @@
+import React, { useState } from 'react';
+import NewsCard from './../../common/cards/LatestNewsCard'; // Adjust the import path as needed
+import { newsData, Colors } from "../../../utils/Data";
+
+const LatestInvestmentNewsSection = () => {
+  const [activeFilter, setActiveFilter] = useState("All");
+
+  const filterButtons = ["All", "Standard Media", "The Star", "Citizen Digital", "KBC", "People Daily"];
+
+  const filteredNews = activeFilter === "All"
+    ? newsData
+    : newsData.filter(news => news.category === activeFilter);
+
+  return (
+    <section className="bg-gray-100 py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="text-4xl font-bold text-center text-gray-900 mb-12">
+          Latest Investment News
+        </h2>
+
+        {/* 🔹 Filter Buttons */}
+        <div className="flex flex-wrap justify-center gap-2 mb-8">
+          {filterButtons.map(filter => (
+            <button
+              key={filter}
+              onClick={() => setActiveFilter(filter)}
+              className={`py-2 px-6 rounded-full text-sm font-medium transition-colors duration-200 ease-in-out ${
+                activeFilter === filter
+                  ? "text-white"
+                  : "bg-gray-200 text-gray-700 hover:bg-gray-300"
+              }`}
+              style={activeFilter === filter ? { backgroundColor: Colors.primary } : {}}
+            >
+              {filter}
+            </button>
+          ))}
+        </div>
+
+        {/* 🔹 News Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {filteredNews.map((news, index) => (
+            <NewsCard key={index} {...news} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default LatestInvestmentNewsSection;

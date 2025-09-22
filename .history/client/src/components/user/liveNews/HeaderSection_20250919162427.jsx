@@ -1,0 +1,26 @@
+import React from 'react';
+
+const Header = ({ activeTab, setActiveTab }) => {
+  const tabs = ['Counties', 'Health', 'Business', 'Education', 'Agriculture', 'Technology', 'Tourism', 'Economy'];
+
+  return (
+    <div className="max-w-7xl mx-auto px-6 sm:px-6 md:px-8 lg:px-1 py-3">
+      <div className="flex justify-center space-x-3 overflow-x-auto whitespace-nowrap scrollbar-hide">
+        {tabs.map((tab) => (
+          <button
+            key={tab}
+            onClick={() => setActiveTab(tab.toLowerCase())}
+            className={`px-4 py-2 rounded-full text-sm font-medium transition-colors duration-200
+              ${activeTab === tab.toLowerCase() 
+                ? 'bg-blue-600 text-white shadow-md' 
+                : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}
+          >
+            {tab}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default Header;
