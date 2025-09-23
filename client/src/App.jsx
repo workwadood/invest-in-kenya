@@ -5,6 +5,9 @@ import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
 import ScrollToTop from "./components/layout/ScrollToTop"; 
 
+import Login from "./pages/Login";
+import Signup from "./pages/Signup";
+
 import Home from "./pages/Home";
 import InvestInKenya from "./pages/InvestInKenya";
 import LiveNews from "./pages/LiveNews";
@@ -30,6 +33,8 @@ function App() {
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/regions" element={<Regions />} />
           <Route path="/contact-us" element={<ContactUs />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<Signup />} />
 
         </Routes>
       </div>
