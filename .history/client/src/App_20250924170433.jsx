@@ -1,0 +1,48 @@
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import '@fortawesome/fontawesome-free/css/all.min.css';
+
+import Navbar from "./components/layout/Navbar";
+import Footer from "./components/layout/Footer";
+import ScrollToTop from "./components/layout/ScrollToTop"; 
+
+import Login from "./pages/Login";
+import Signup from "./pages/Signup";
+
+import Home from "./pages/Home";
+import InvestInKenya from "./pages/InvestInKenya";
+import LiveNews from "./pages/LiveNews";
+import AboutUs from "./pages/AboutUs";
+import TermOfUse from "./pages/TermOfUse";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import Regions from "./pages/Regions";
+import ContactUs from "./pages/ContactUs";
+import Oppurtunities from "./pages/Oppurtunities";
+
+
+function App() {
+  return (
+    <Router>
+      <ScrollToTop /> {/* <--- add this */}
+      <Navbar />
+      <div className="mt-16 sm:mt-18 md:mt-22 lg:mt-24">  
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/invest-in-kenya" element={<InvestInKenya />} />
+          <Route path="/live-news" element={<LiveNews />} />
+          <Route path="/about-us" element={<AboutUs />} />
+          <Route path="/terms-of-use" element={<TermOfUse />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/regions" element={<Regions />} />
+          <Route path="/contact-us" element={<ContactUs />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<Signup />} />
+          <Route path="/opportunities" element={<Oppurtunities />} />
+
+        </Routes>
+      </div>
+      <Footer />
+    </Router>
+  );
+}
+
+export default App;

@@ -16,6 +16,7 @@ import TermOfUse from "./pages/TermOfUse";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import Regions from "./pages/Regions";
 import ContactUs from "./pages/ContactUs";
+import Oppurtunities from "./pages/Oppurtunities";
 
 
 function App() {
@@ -35,6 +36,7 @@ function App() {
           <Route path="/contact-us" element={<ContactUs />} />
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
+          <Route path="/opportunities" element={<Oppurtunities />} />
 
         </Routes>
       </div>

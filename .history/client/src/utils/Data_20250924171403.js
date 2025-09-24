@@ -1,0 +1,831 @@
+import {
+  IoBulbOutline,
+  IoBriefcaseOutline,
+  IoInformationCircleOutline,
+  IoGlobeOutline,
+  IoSchoolOutline,
+  IoHeartOutline,
+  IoNutritionOutline,
+  IoBusinessOutline,
+} from "react-icons/io5";
+import {
+  FaStethoscope,
+  FaPlane,
+  FaGraduationCap,
+  FaHeartbeat,
+  FaLeaf,
+  FaSolarPanel,
+  FaShieldAlt,
+  FaShoppingCart,
+  FaBriefcase,
+  FaLaptopCode,
+  FaTruck,
+  FaBolt,
+  FaIndustry,
+  FaHardHat,
+  FaCity,
+} from "react-icons/fa";
+import {
+  FiBriefcase,
+  FiBookOpen,
+  FiCpu,
+  FiMapPin,
+  FiTrendingUp,
+  FiHeart,
+} from "react-icons/fi";
+
+import NorthernRegionImage from "../assets/images/NorthRegion.avif";
+import NairobiRegionImage from "../assets/images/NairobiRegion.avif";
+import RiftValleyRegionImage from "../assets/images/RiftValleyRegion.avif";
+import LakeRegionImage from "../assets/images/LakeRegion.avif";
+import MountainRegionImage from "../assets/images/MountainRegion.avif";
+import CoastRegionImage from "../assets/images/CoastRegion.avif";
+
+//Navbar Links
+export const navbarLinks = [
+  { id: 1, title: "Home", path: "/" },
+  { id: 2, title: "Invest in Kenya", path: "/invest-in-kenya" },
+  { id: 3, title: "News", path: "/live-news" },
+  { id: 4, title: "About us", path: "/about-us" },
+  { id: 5, title: "Terms of Use", path: "/terms-of-use" },
+  { id: 6, title: "Regions", path: "/regions" },
+  { id: 7, title: "Privacy Policy", path: "/privacy-policy" },
+];
+
+export const Colors = {
+  primary: "#6097D4",
+  dark: "#2E5B9A",
+  light: "#A7C8F0",
+  hover: "hover:text-[#6097D4]", // sirf hover pe primary blue
+  ring: "focus:ring-[#6097D4]", // input focus ring
+};
+
+//LatestNews
+
+export const newsItems = [
+  {
+    img: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80",
+    title: "Economy Shows Resilience Amid Global Challenges",
+    description:
+      "Despite global economic headwinds, Kenya’s economy demonstrates robust growth in sectors, strategic government policies and private sector investment. Analysts predict continued expansion.",
+    date: "September, 2025",
+  },
+  {
+    img: "https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0?auto=format&fit=crop&w=800&q=80",
+    title: "Innovation for Agricultural Output in Rift Valley",
+    description:
+      "New farming technologies and sustainable practices are significantly enhancing agricultural productivity in Kenya’s Rift Valley region, promising higher yields and food security as well.",
+    date: "August, 2025",
+  },
+  {
+    img: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80",
+    title: "Tech Hub Attracts Major International Investment",
+    description:
+      "Nairobi’s burgeoning tech scene continues to draw significant foreign direct investment, solidifying its position as East Africa’s leading innovation hub. Startups are scaling rapidly.",
+    date: "September, 2025",
+  },
+  {
+    img: "https://images.unsplash.com/photo-1735044029048-a9dd1e106f05?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8S2VueWElMjBDb21taXRzJTIwUmVuZXdhYmxlJTIwRW5lcmd5JTIwRXhwYW5zaW9uJTIwYnklMjAyMDMwJTIwa2VueWF8ZW58MHx8MHx8fDI%3D",
+    title: "Kenya Commits Renewable Energy Expansion by 2030",
+    description:
+      "The Kenyan government has unveiled ambitious plans to significantly increase its energy capacity by 2030, targeting solar, wind, and geothermal projects to power national development.",
+    date: "September, 2025",
+  },
+  {
+    img: "https://images.unsplash.com/photo-1751358016973-88b94f5ca474?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8RWFzZSUyMG9mJTIwRG9pbmclMjBCdXNpbmVzcyUyMEFjcm9zcyUyMEtlbnlhbiUyMENvdW50cmllcyUyMGtlbnlhfGVufDB8fDB8fHwy",
+    title: "Ease of Doing Business Across Kenyan Countries",
+    description:
+      "Recent reforms aimed at streamlining regulations and reducing bureaucratic hurdles have led to a notable improvement in the ease of doing business across various Kenyan counties.",
+    date: "August, 2025",
+  },
+  {
+    img: "https://images.unsplash.com/photo-1631769061480-baac95ff4b29?q=80&w=1742&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    title: "Infrastructure Projects to Boost Regional Trade",
+    description:
+      "Several large-scale infrastructure projects, including new roads and railway lines, are underway across Kenya, poised to enhance connectivity and stimulate regional trade.",
+    date: "September, 2025",
+  },
+  {
+    img: "https://images.unsplash.com/photo-1705579610353-ffd640d857e9?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    title: "Research Institutes Lead Breakthrough in Technology",
+    description:
+      "Local research institutions are at the forefront of agricultural biotechnology, developing new crop varieties resistant to drought and disease, addressing food security challenges.",
+    date: "July, 2025",
+  },
+
+  {
+    img: "https://images.unsplash.com/photo-1718001491892-7cb99cf980f1?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    title: "Tourism Sector Rebounds Strongly Post-Pandemic",
+    description:
+      "Kenya’s vibrant tourism sector has experienced a robust recovery, with increased international arrivals and investment in new hospitality ventures, signaling a promising outlook.",
+    date: "August, 2025",
+  },
+  {
+    img: "https://images.unsplash.com/photo-1637997840847-5e385c00a1a4?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    title: "Government Boosts Funding for Technical and Vocational Training",
+    description:
+      "Increased government allocation for Technical and Vocational Education and Training (TVET) aims to equip Kenyan youth with essential skills for fostering economic development.",
+    date: "September, 2025",
+  },
+];
+
+//User Generated News
+export const GeneratednewsItems = [
+  {
+    image: "https://images.unsplash.com/photo-1562910859-be83f1df7b56",
+    category: "Innovate Solutions Inc.",
+    title: "Cutting-Edge AI Solutions for Kenyan Enterprises",
+    description:
+      "Innovate Solutions is pioneering AI-driven platforms to optimize operations and enhance decision-making for businesses across various sectors in Kenya.",
+  },
+  {
+    image: "https://images.unsplash.com/photo-1568635186802-574f2a38acd3",
+    category: "Green Power Kenya",
+    title: "Investing in Kenya's Renewable Energy Future",
+    description:
+      "GreenPower Kenya is expanding its solar and wind energy projects, offering robust investment opportunities in sustainable power generation nationwide.",
+  },
+  {
+    image:
+      "https://images.unsplash.com/photo-1669060354309-1efb48f4164d?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8VHJhbnNmb3JtaW5nJTIwQWdyaWN1bHR1cmUlMjB3aXRoJTIwU21hcnQlMjBUZWNobm9sb2d5JTIwa2VueWF8ZW58MHx8MHx8fDA%3D",
+    category: "AgriTech Innovations Ltd.",
+    title: "Transforming Agriculture with Smart Technology",
+    description:
+      "AgriTech Innovations provides advanced solutions including automated irrigation and drone-based crop yields and efficiency for local farmers.",
+  },
+  {
+    image:
+      "https://images.unsplash.com/photo-1634662101368-fa8021773862?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8THV4dXJ5JTIwRWNvJTIwVG91cmlzbSUyMERyaXZpbmclMjBFY29ub21pYyUyMEdyb3d0aCUyMGtlbnlhfGVufDB8fDB8fHww",
+    category: "Safari Ventures",
+    title: "Luxury Eco-Tourism Driving Economic Growth",
+    description:
+      "Safari Ventures offers exclusive eco-friendly tours, promoting sustainable tourism and contributing significantly to local economies and conservation efforts.",
+  },
+  {
+    image:
+      "https://images.unsplash.com/photo-1727847317356-b9314561e57a?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8UGlvbmVlcmluZyUyMEFjY2Vzc2libGUlMjBIZWFsdGhjYXJlJTIwaW4lMjBSdXJhbCUyMEtlbnlhJTIwa2VueWF8ZW58MHx8MHx8fDA%3D",
+    category: "MediCare Solutions",
+    title: "Pioneering Accessible Healthcare in Rural Kenya",
+    description:
+      "MediCare Solutions is expanding its network of clinics and also mobile health units, bringing the comprehensive services to underserved the communities.",
+  },
+  {
+    image:
+      "https://images.unsplash.com/photo-1742302053340-b503a08f138d?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8RGlnaXRhbCUyMEZpbmFuY2lhbCUyMFNlcnZpY2VzJTIwRXhwYW5kaW5nJTIwQWNyb3NzJTIwRWFzdCUyMEFmcmljYSUyMGtlbnlhfGVufDB8fDB8fHww",
+    category: "FinServe Africa",
+    title: "Digital Financial Services Expanding Across East Africa",
+    description:
+      "FinServe Africa is at the forefront of digital banking, providing innovative financial products that cater to individuals and small businesses, fostering economic inclusion.",
+  },
+];
+
+//QuickLinks Card
+export const quickLinksCards = [
+  {
+    title: "Why Kenya?",
+    description:
+      "Discover compelling reasons why Kenya is ideal destination for next investment.",
+    icon: IoBulbOutline,
+    path: "/why-kenya",
+  },
+  {
+    title: "Business Opportunities",
+    description:
+      "Explore high-potential sectors and emerging markets offering returns on investment",
+    icon: IoBriefcaseOutline,
+    path: "/business-opportunities",
+  },
+  {
+    title: "Region Information",
+    description:
+      "Detailed profiles of Kenya’s regions, highlighting all 47 Counties.",
+    icon: IoInformationCircleOutline,
+    path: "/region-info",
+  },
+  {
+    title: "Government Services",
+    description:
+      "Access essential government services and regulatory information for investors.",
+    icon: IoGlobeOutline,
+    path: "/government-services",
+  },
+  {
+    title: "Education by Country",
+    description:
+      "Learn about educational facilities and workforce related programs in countries.",
+    icon: IoSchoolOutline,
+    path: "/education",
+  },
+  {
+    title: "Health by Country",
+    description:
+      "Understand healthcare infrastructure and health initiatives across countries.",
+    icon: IoHeartOutline,
+    path: "/health",
+  },
+  {
+    title: "Agriculture",
+    description:
+      "Discover sports facilities, development programs, events across countries.",
+    icon: IoNutritionOutline,
+    path: "/agriculture",
+  },
+  {
+    title: "Tourism",
+    description:
+      "Explore financial services, bank, investment opportunity available in each county.",
+    icon: IoBusinessOutline,
+    path: "/tourism",
+  },
+];
+
+//UsefullResources
+
+// src/utils/Data.js
+export const resourceCards = [
+  {
+    title: "Information Technology",
+    description:
+      "Kenya's thriving tech sector, often referred to as 'Silicon Savannah', offers robust opportunities in software development, fintech, and innovation.",
+    image:
+      "https://images.unsplash.com/photo-1752850903501-4307079e0c4a?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+  },
+  {
+    title: "Agriculture & Agro-processing",
+    description:
+      "As the backbone of the economy, agriculture presents vast potential in value addition, sustainable farming, and export-oriented ventures.",
+    image:
+      "https://images.unsplash.com/photo-1668693313227-bb3ba60416cb?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8QWdyaWN1bHR1cmUlMjAlMjYlMjBBZ3JvJTIwcHJvY2Vzc2luZyUyMGluJTIwa2VueWF8ZW58MHx8MHx8fDI%3D",
+  },
+  {
+    title: "Energy Sector",
+    description:
+      "Invest in Kenya's diverse energy landscape, from renewable sources like geothermal and wind to traditional power generation and distribution.",
+    image:
+      "https://images.unsplash.com/photo-1568635186802-574f2a38acd3?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8RW5lcmd5JTIwU2VjdG9yaW4lMjBrZW55YXxlbnwwfHwwfHx8Mg%3D%3D",
+  },
+  {
+    title: "Explore Kenya's Regions",
+    description:
+      "Dive deep into the unique investment landscapes of Kenya's 47 counties. Discover local opportunities, key demographics, and regional advantages tailored to your interests.",
+    image:
+      "https://images.unsplash.com/photo-1696299871960-59ae209db58b?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fEV4cGxvcmUlMjBLZW55YSdzJTIwUmVnaW9ucyUyMGtlbnlhfGVufDB8fDB8fHwy",
+  },
+];
+
+//KenyaCardsSection card data
+
+export const cardData = [
+  {
+    icon: FaLeaf,
+    title: "Agriculture",
+    description:
+      "Fertile lands and diverse climates offer vast opportunities in farming, agro-processing,export.",
+  },
+  {
+    icon: FaStethoscope,
+    title: "Health",
+    description:
+      "A hub for innovation with better hospitals, developed machinery and advance treatments",
+  },
+  {
+    icon: FaPlane,
+    title: "Tourism",
+    description:
+      "Fertile lands and diverse climates offer vast opportunities in farming, agro-processing,export.",
+  },
+  {
+    icon: FaGraduationCap,
+    title: "Education",
+    description:
+      "Introduced to provide universal access to primary schooling, significantly increasing enrollment rates across all counties",
+  },
+];
+
+//News card
+// A simple data set for the news articles
+export const newsData = [
+  {
+    source: "Standard Media",
+    title: "Kenya's Economy Shows Resilience Amidst Global Challenges",
+    description:
+      "New reports indicate a robust performance in key sectors, attracting significant foreign direct investment. The Central Bank of Kenya forecasts continued growth into the next fiscal year.",
+    image:
+      "https://images.unsplash.com/photo-1565034400517-468559dcb666?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8S2VueWEncyUyMEVjb25vbXklMjBTaG93cyUyMFJlc2lsaWVuY2UlMjBBbWlkc3QlMjBHbG9iYWwlMjBDaGFsbGVuZ2VzfGVufDB8fDB8fHww",
+    category: "Standard Media",
+  },
+  {
+    source: "The Star",
+    title: "Technology Sector Boom: Startups Secure Record Funding",
+    description:
+      "Kenyan tech startups have achieved unprecedented funding rounds, driven by innovations in fintech, agri-tech, and e-commerce. Government support programs are playing a crucial role.",
+    image:
+      "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80",
+    category: "The Star",
+  },
+  {
+    source: "Citizen Digital",
+    title: "Tourism Sector Rebounds Strongly Post-Pandemic",
+    description:
+      "Visitor numbers have surged, with national parks and coastal resorts reporting near-full capacities. Strategic marketing campaigns and the improved infrastructure are key drivers.",
+    image:
+      "https://plus.unsplash.com/premium_photo-1661686395953-0aaf6d9c383b?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8VG91cmlzbSUyMFNlY3RvciUyMFJlYm91bmRzJTIwU3Ryb25nbHklMjBQb3N0JTIwUGFuZGVtaWMlMjBpbiUyMGtlbnlhfGVufDB8fDB8fHww",
+    category: "Citizen Digital",
+  },
+  {
+    source: "People Daily",
+    title: "Agricultural Exports Hit New Highs, Boosting Rural Economies",
+    description:
+      "Kenya's agricultural exports, particularly tea, coffee, and horticultural products, have seen record volumes and prices, bringing prosperity to farming communities and attracting agri-business investments.",
+    image:
+      "https://images.unsplash.com/photo-1663003440160-423a0a4e057e?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8QWdyaWN1bHR1cmFsJTIwRXhwb3J0cyUyMEhpdCUyME5ldyUyMEhpZ2hzJTJDJTIwQm9vc3RpbmclMjBSdXJhbCUyMEVjb25vbWllcyUyMGluJTIwa2VueWF8ZW58MHx8MHx8fDA%3D",
+    category: "People Daily",
+  },
+  {
+    source: "KBC",
+    title: "Infrastructure Projects Accelerate Across the Country",
+    description:
+      "Major road, rail, and port expansion projects are progressing ahead of schedule, enhancing connectivity and reducing logistical costs for businesses. This is creating new investment corridors.",
+    image:
+      "https://plus.unsplash.com/premium_photo-1694475353240-5e20c0de9b85?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8SW5mcmFzdHJ1Y3R1cmUlMjBQcm9qZWN0cyUyMEFjY2VsZXJhdGUlMjBBY3Jvc3MlMjB0aGUlMjBDb3VudHJ5JTIwaW4lMjBrZW55YXxlbnwwfHwwfHx8MA%3D%3D",
+    category: "KBC",
+  },
+  {
+    source: "Standard Media",
+    title: "Renewable Energy Investments Position Kenya as a Green Leader",
+    description:
+      "With abundant geothermal, solar, and wind resources, Kenya is rapidly expanding its renewable energy capacity, making it an attractive destination for green investments and sustainable development projects.",
+    image:
+      "https://plus.unsplash.com/premium_photo-1682145381920-92fa3b4acf16?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8UmVuZXdhYmxlJTIwRW5lcmd5JTIwSW52ZXN0bWVudHMlMjBQb3NpdGlvbiUyMEtlbnlhJTIwYXMlMjBhJTIwR3JlZW4lMjBMZWFkZXJpbiUyMGtlbnlhfGVufDB8fDB8fHww",
+    category: "Standard Media",
+  },
+];
+
+//WhyLenyasection
+
+// Data for all opportunities
+export const opportunitiesData = [
+  {
+    category: "Farming",
+    title: "Smart Agriculture Tech Park",
+    county: "Uasin Gishu",
+    description:
+      "Investment in an innovation hub for agri-tech startups focusing on precision farming and sustainable practices.",
+    image:
+      "https://plus.unsplash.com/premium_photo-1661762343339-817d600f7597?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8U21hcnQlMjBBZ3JpY3VsdHVyZSUyMFRlY2glMjBQYXJrJTIwaW4lMjBrZW55YXxlbnwwfHwwfHx8MA%3D%3D",
+  },
+  {
+    category: "Farming",
+    title: "Horticulture Export Processing Zone",
+    county: "Naruku",
+    description:
+      "Developing advanced facilities for processing and packaging horticultural products for international markets.",
+    image:
+      "https://images.unsplash.com/photo-1669060354134-9ea583f3e6df?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8SG9ydGljdWx0dXJlJTIwRXhwb3J0JTIwUHJvY2Vzc2luZyUyMFpvbmUlMjBuYXJ1a3UlMjBrZW55YXxlbnwwfHwwfHx8MA%3D%3D",
+  },
+  {
+    category: "Farming",
+    title: "Smart Agriculture Tech Park",
+    county: "Uasin Gishu",
+    description:
+      "Investment in an innovation hub for agri-tech startups focusing on precision farming and sustainable practices.",
+    image:
+      "https://plus.unsplash.com/premium_photo-1664304252735-94a13543db2d?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8U21hcnQlMjBBZ3JpY3VsdHVyZSUyMFRlY2glMjBQYXJrJTIwVWFzaW4lMjBHaXNodSUyMGtlbnlhfGVufDB8fDB8fHww",
+  },
+  {
+    category: "Health",
+    title: "Smart Health & Wellness Center",
+    county: "Uasin Gishu",
+    description:
+      "Investment in a modern healthcare hub with advanced diagnostic facilities, telemedicine services, and wellness programs to improve community health.",
+    image:
+      "https://images.unsplash.com/photo-1638036380894-a444823e88d3?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8U21hcnQlMjBIZWFsdGglMjAlMjYlMjBXZWxsbmVzcyUyMENlbnRlciUyMFVhc2luJTIwR2lzaHUlMjBrZW55YXxlbnwwfHwwfHx8MA%3D%3D",
+  },
+  {
+    category: "Sports",
+    title: "Narok Sports Complex",
+    county: "Narok",
+    description:
+      "A state-of-the-art sports complex featuring football pitches, athletics tracks, and indoor facilities to nurture local and international talent.",
+    image:
+      "https://images.unsplash.com/photo-1521412644187-c49fa049e84d?q=80&w=2070&auto=format&fit=crop",
+  },
+  {
+    category: "Education",
+    title: "Uasin Gishu Smart Learning Hub",
+    county: "Uasin Gishu",
+    description:
+      "A modern education center equipped with digital classrooms, e-learning labs, and innovation spaces to enhance skills and research opportunities.",
+    image:
+      "https://images.unsplash.com/photo-1588072432836-e10032774350?q=80&w=2070&auto=format&fit=crop",
+  },
+];
+
+export const categories = [
+  "Health",
+  "Education",
+  "Immigration",
+  "Farming",
+  "County Government and Services",
+  "Sports",
+  "Industry",
+  "Real Estate",
+  "Finance",
+  "Travel",
+  "Technology",
+  "Science",
+  "Wild Life",
+  "Entertainment and Art",
+];
+
+//Why
+
+// Sample data for the content cards
+export const allContent = [
+  {
+    id: 1,
+    title: "Tourist Sector Sees Resurgence With New Conservation Initiatives",
+    description:
+      "Kenya’s tourism industry is experiencing renewed growth trajectory, buoyed by ambitious conservation and targeted marketing campaigns.",
+    region: "coastregion",
+    county: "Mombasa",
+    category: "tourism",
+    image:
+      "https://images.unsplash.com/photo-1648510398515-c4a7bda2d544?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8VG91cmlzdCUyMFNlY3RvciUyMFNlZXMlMjBSZXN1cmdlbmNlJTIwV2l0aCUyME5ldyUyMENvbnNlcnZhdGlvbiUyMEluaXRpYXRpdmVza2VueWF8ZW58MHx8MHx8fDA%3D",
+    time: "1 day ago",
+  },
+  {
+    id: 2,
+    title: "Urban Development Projects Boost Housing Market Across Cities",
+    description:
+      "Significant urban development projects are reshaping city skylines and providing housing options across Nairobi, Eldoret, and other major cities.",
+    region: "nairobregion",
+    county: "Nairobi",
+    category: "business",
+    image:
+      "https://images.unsplash.com/photo-1582009015232-30bd941b6810?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8VXJiYW4lMjBEZXZlbG9wbWVudCUyMFByb2plY3RzJTIwQm9vc3QlMjBIb3VzaW5nJTIwTWFya2V0JTIwQWNyb3NzJTIwQ2l0aWVzJTIwa2VueWF8ZW58MHx8MHx8fDA%3D",
+    time: "2 days ago",
+  },
+  {
+    id: 3,
+    title: "Agricultural Sector Adopts Smart Farming Technologies",
+    description:
+      "Farmers in the Rift Valley region are using modern tech to improve crop yields and increase efficiency.",
+    region: "riftvalleyregion",
+    county: "Nakuru",
+    category: "agriculture",
+    image:
+      "https://images.unsplash.com/photo-1669060354309-1efb48f4164d?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8QWdyaWN1bHR1cmFsJTIwU2VjdG9yJTIwQWRvcHRzJTIwU21hcnQlMjBGYXJtaW5nJTIwVGVjaG5vbG9naWVzJTIwa2VueWF8ZW58MHx8MHx8fDA%3D",
+    time: "3 hours ago",
+  },
+  {
+    id: 4,
+    title: "New Infrastructure Projects to Improve Transport Networks",
+    description:
+      "The government is upgrading roads and railways to facilitate trade and mobility in Northern Kenya.",
+    region: "northernregion",
+    county: "Garissa",
+    category: "infrastructure",
+    image:
+      "https://images.unsplash.com/photo-1572707527837-c5eec0dd5e65?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8TmV3JTIwSW5mcmFzdHJ1Y3R1cmUlMjBQcm9qZWN0cyUyMHRvJTIwSW1wcm92ZSUyMFRyYW5zcG9ydCUyME5ldHdvcmtzJTIwa2VueWF8ZW58MHx8MHx8fDA%3D",
+    time: "4 hours ago",
+  },
+  {
+    id: 5,
+    title: "Educational Programs Expand Access in Lake Region",
+    description:
+      "Schools in Kisumu and Homa Bay are receiving support to improve quality education and student enrollment.",
+    region: "lakeregion",
+    county: "Kisumu",
+    category: "education",
+    image:
+      "https://images.unsplash.com/photo-1522406483372-052247deae62?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8RWR1Y2F0aW9uYWwlMjBQcm9ncmFtcyUyMEV4cGFuZCUyMEFjY2VzcyUyMGluJTIwTGFrZSUyMFJlZ2lvbiUyMGtlbnlhfGVufDB8fDB8fHww",
+    time: "1 day ago",
+  },
+  {
+    id: 6,
+    title: "Healthcare Initiatives Boost Medical Services in Mountain Region",
+    description:
+      "New hospitals and clinics in Meru and Nyeri are improving healthcare access for local communities.",
+    region: "mountainregion",
+    county: "Meru",
+    category: "health",
+    image:
+      "https://images.unsplash.com/photo-1684748325694-7c3555deaba9?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8SGVhbHRoY2FyZSUyMEluaXRpYXRpdmVzJTIwQm9vc3QlMjBNZWRpY2FsJTIwU2VydmljZXMlMjBpbiUyME1vdW50YWluJTIwUmVnaW9uJTIwa2VueWF8ZW58MHx8MHx8fDA%3D",
+    time: "6 hours ago",
+  },
+  {
+    id: 7,
+    title: "Kenya’s Economic Growth Shows Positive Trends in Nairobi",
+    description:
+      "Strategic investments in business and technology are driving economic growth in the capital.",
+    region: "nairobregion",
+    county: "Nairobi",
+    category: "economy",
+    image:
+      "https://plus.unsplash.com/premium_photo-1670689708073-995104fd2e8d?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8S2VueWElRTIlODAlOTlzJTIwRWNvbm9taWMlMjBHcm93dGglMjBTaG93cyUyMFBvc2l0aXZlJTIwVHJlbmRzJTIwaW4lMjBOYWlyb2JpJTIwa2VueWF8ZW58MHx8MHx8fDA%3D",
+    time: "2 days ago",
+  },
+  {
+    id: 8,
+    title: "Tourism Campaigns Increase Visitors to Coast Region",
+    description:
+      "Targeted marketing and improved infrastructure are boosting tourist arrivals in Mombasa and Lamu.",
+    region: "coastregion",
+    county: "Lamu",
+    category: "tourism",
+    image:
+      "https://images.unsplash.com/photo-1648878077179-229d7aa7c252?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8VG91cmlzbSUyMENhbXBhaWducyUyMEluY3JlYXNlJTIwVmlzaXRvcnMlMjB0byUyMENvYXN0JTIwUmVnaW9ua2VueWF8ZW58MHx8MHx8fDA%3D",
+    time: "1 day ago",
+  },
+  {
+    id: 9,
+    title: "Agricultural Export Markets Expand in Rift Valley",
+    description:
+      "Farmers in Uasin Gishu and Nakuru are exporting fresh produce to international markets.",
+    region: "riftvalleyregion",
+    county: "Uasin Gishu",
+    category: "agriculture",
+    image:
+      "https://images.unsplash.com/photo-1749938505996-93a421dd09c0?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8QWdyaWN1bHR1cmFsJTIwRXhwb3J0JTIwTWFya2V0cyUyMEV4cGFuZCUyMGluJTIwUmlmdCUyMFZhbGxleSUyMGtlbnlhfGVufDB8fDB8fHww",
+    time: "5 hours ago",
+  },
+  {
+    id: 10,
+    title: "Technology Hubs Grow in Mountain Region",
+    description:
+      "New tech hubs and innovation centers in Nyeri and Tharaka-Nithi support startups and young entrepreneurs.",
+    region: "mountainregion",
+    county: "Nyeri",
+    category: "technology",
+    image:
+      "https://images.unsplash.com/photo-1562910859-be83f1df7b56?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8VGVjaG5vbG9neSUyMEh1YnMlMjBHcm93JTIwaW4lMjBNb3VudGFpbiUyMFJlZ2lvbiUyMGtlbnlhfGVufDB8fDB8fHww",
+    time: "3 days ago",
+  },
+];
+
+export const regionCountyData = {
+  northernregion: ["Garissa", "Wajir", "Mandera", "Isiolo", "Marsabit"],
+  coastregion: ["Mombasa", "Kwale", "Kilifi", "Tana River", "Lamu", "Taita"],
+  lakeregion: ["Kisumu", "Homa Bay", "Migori", "Kisii", "Nyamira"],
+  riftvalleyregion: [
+    "Kakamega",
+    "Vihiga",
+    "Bungoma",
+    "Busia",
+    "Siaya",
+    "Kisumu",
+    "Uasin Gishu",
+    "Elgeyo Marakwet",
+    "Nandi",
+    "Baringo",
+    "Nakuru",
+    "Narok",
+    "Kajiado",
+    "Kericho",
+    "Bomet",
+    "Nairobi",
+  ],
+  nairobregion: ["Nairobi"],
+  mountainregion: [
+    "Meru",
+    "Tharaka-Nithi",
+    "Embu",
+    "Kitui",
+    "Machakos",
+    "Makueni",
+    "Nyandarua",
+    "Nyeri",
+    "Kirinyaga",
+    "Muranga",
+    "Kiambu",
+    "Laikipia",
+  ],
+};
+
+//About US commitment
+
+export const missionText =
+  "Our mission is to empower individuals and businesses to make informed investment decisions in Kenya by providing comprehensive, reliable, and up-to-date information. We aim to be the most trusted resource for economic insights and investment guidance.";
+export const visionText =
+  "Our vision is to empower individuals and businesses to make informed investment decisions in Kenya by providing comprehensive, reliable, and up-to-date information. We aim to be the most trusted resource for economic insights and investment guidance.";
+export const values = [
+  {
+    icon: "FiLock", // just icon name
+    title: "Authenticity",
+    description:
+      "Providing verified and reliable information to build trust and ensure informed decisions.",
+  },
+  {
+    icon: "FiUsers",
+    title: "Community",
+    description:
+      "Fostering a network of investors, businesses, and policymakers for collaborative growth.",
+  },
+  {
+    icon: "FiZap",
+    title: "Innovation",
+    description:
+      "Continuously seeking new ways to present data and more opportunities effectively.",
+  },
+];
+
+//FocusAreaSection
+
+export const areas = [
+  {
+    icon: "FiBriefcase",
+    title: "Business",
+    description:
+      "Navigate Kenya’s vibrant commercial sector with insights into startups, SMEs, and established enterprises.",
+  },
+  {
+    icon: "FiBookOpen",
+    title: "Education",
+    description:
+      "Explore investment in Kenya’s burgeoning education sector, from e-learning platforms to vocational training.",
+  },
+  {
+    icon: "FiCpu",
+    title: "Industry",
+    description:
+      "Discover opportunities in manufacturing, technology, infrastructure, and other key industrial segments.",
+  },
+  {
+    icon: "FiMapPin",
+    title: "Tourism",
+    description:
+      "Invest in Kenya’s world-renowned tourism industry, from eco-lodges to hospitality ventures and Everything.",
+  },
+  {
+    icon: "FiTrendingUp",
+    title: "News",
+    description:
+      "Stay informed with the latest economic news, market trends, and expert analysis affecting Kenya.",
+  },
+  {
+    icon: "FiHeart",
+    title: "Health",
+    description:
+      "Leverage our network to form strategic alliances and collaborate on high-impact projects across Kenya.",
+  },
+];
+
+//Whyaprtner
+// utils/Data.js
+
+export const reasons = [
+  {
+    icon: "Building",
+    title: "Verified Opportunities",
+    description:
+      "Benefit from our rigorous due diligence process that ensures authentic investment opportunities.",
+  },
+  {
+    icon: "Users",
+    title: "Community Support",
+    description:
+      "Join a thriving community of investors and experts, fostering collaboration and shared insights.",
+  },
+  {
+    icon: "Bell",
+    title: "Real-Time Updates",
+    description:
+      "Access the latest news and market intelligence directly from the source, ensuring you're always ahead.",
+  },
+];
+
+//Regions
+export const RegionsCardData = [
+  {
+    id: "northern",
+    title: "Northern Region",
+    description:
+      "Vast, untamed landscapes define the Northern region. Home to diverse nomadic communities, unique wildlife, and a rich tapestry of cultural heritage.",
+    image: NorthernRegionImage,
+  },
+  {
+    id: "nairobi",
+    title: "Nairobi Region",
+    description:
+      "Kenya's bustling capital, a hub of innovation, commerce, and culture. Discover diverse experiences, from urban exploration to wildlife encounters in the national park.",
+    image: NairobiRegionImage,
+  },
+  {
+    id: "riftvalley",
+    title: "Rift Valley Region",
+    description:
+      "A geological marvel, home to stunning lakes, active volcanoes, and vast plains. A land of contrasts, from fertile farmlands to wildlife-rich national parks.",
+    image: RiftValleyRegionImage,
+  },
+  {
+    id: "lake",
+    title: "Lake Region",
+    description:
+      "Centered around the magnificent Lake Victoria, this region thrives with fishing communities, vibrant markets, cultures influenced by the lake's bounty.",
+    image: LakeRegionImage,
+  },
+  {
+    id: "mountain",
+    title: "Mountain Region",
+    description:
+      "Dominated by the iconic Mount Kenya, this region boasts lush highlands, fertile farmlands producing tea and coffee, and cool climates.",
+    image: MountainRegionImage,
+  },
+  {
+    id: "coast",
+    title: "Coast Region",
+    description:
+      "Kenya's renowned coastline, featuring pristine beaches, historical Swahili towns, and marine life. A tropical paradise perfect for relaxation and adventure.",
+    image: CoastRegionImage,
+  },
+];
+
+//oppurnities 
+
+export const sectorData = [
+  {
+    image: "https://placehold.co/400x250/E0E0E0/808080?text=Health+%26+Wellness",
+    icon: <FaHeartbeat className="w-8 h-8 text-blue-500" />,
+    title: "Health & Wellness",
+    description:
+      "Increasing need for modern healthcare facilities, pharmaceutical distribution, and wellness services.",
+  },
+  {
+    image: "https://placehold.co/400x250/E0E0E0/808080?text=Food+%26+Agriculture",
+    icon: <FaLeaf className="w-8 h-8 text-green-500" />,
+    title: "Food & Agriculture",
+    description:
+      "Rich agricultural land, offering diverse opportunities in farming, processing, and value addition.",
+  },
+  {
+    image: "https://placehold.co/400x250/E0E0E0/808080?text=Cleantech+%26+Greentech",
+    icon: <FaSolarPanel className="w-8 h-8 text-cyan-500" />,
+    title: "Cleantech & Greentech",
+    description:
+      "Growing demand for sustainable solutions including solar energy, waste management, and technologies.",
+  },
+  {
+    image: "https://placehold.co/400x250/E0E0E0/808080?text=Defence+%26+Security",
+    icon: <FaShieldAlt className="w-8 h-8 text-gray-500" />,
+    title: "Defence & Security",
+    description:
+      "Strategic importance in the region, including opportunities for new technology, training, and equipment.",
+  },
+  {
+    image: "https://placehold.co/400x250/E0E0E0/808080?text=E-commerce+%26+Retail",
+    icon: <FaShoppingCart className="w-8 h-8 text-orange-500" />,
+    title: "E-commerce & Retail",
+    description:
+      "A burgeoning online market, ripe for expansion in digital retail, logistics, and consumer goods.",
+  },
+  {
+    image: "https://placehold.co/400x250/E0E0E0/808080?text=Business+Services",
+    icon: <FaBriefcase className="w-8 h-8 text-blue-500" />,
+    title: "Business Services",
+    description:
+      "High demand for professional services including accounting, finance, legal, and human resources.",
+  },
+  {
+    image: "https://placehold.co/400x250/E0E0E0/808080?text=IT+%26+Digital+Services",
+    icon: <FaLaptopCode className="w-8 h-8 text-purple-500" />,
+    title: "IT & Digital Services",
+    description:
+      "A rapidly expanding tech ecosystem, ideal for software development, fintech, and digital innovation.",
+  },
+  {
+    image: "https://placehold.co/400x250/E0E0E0/808080?text=Logistics+%26+Transport",
+    icon: <FaTruck className="w-8 h-8 text-teal-500" />,
+    title: "Logistics & Transport",
+    description:
+      "Kenya’s position as a regional hub offers extensive opportunities in supply chain logistics, and infrastructure.",
+  },
+  {
+    image: "https://placehold.co/400x250/E0E0E0/808080?text=Energy+Sector",
+    icon: <FaBolt className="w-8 h-8 text-yellow-500" />,
+    title: "Energy Sector",
+    description:
+      "Significant potential in renewable energy, oil & gas exploration, and energy infrastructure.",
+  },
+  {
+    image: "https://placehold.co/400x250/E0E0E0/808080?text=Industrial+Growth",
+    icon: <FaIndustry className="w-8 h-8 text-red-500" />,
+    title: "Industrial Growth",
+    description:
+      "Expanding manufacturing base, promoting local production and export-oriented industries.",
+  },
+  {
+    image: "https://placehold.co/400x250/E0E0E0/808080?text=Engineering+%26+Construction",
+    icon: <FaHardHat className="w-8 h-8 text-indigo-500" />,
+    title: "Engineering & Construction",
+    description:
+      "Demand for new infrastructure, creating demand for civil engineering, construction and materials.",
+  },
+  {
+    image: "https://placehold.co/400x250/E0E0E0/808080?text=Smart+Cities",
+    icon: <FaCity className="w-8 h-8 text-lime-500" />,
+    title: "Smart Cities",
+    description:
+      "Development of urban centers with integrated technology for efficiency, sustainability, and quality of life.",
+  },
+];
