@@ -7,7 +7,7 @@ const HeroSection = () => {
 
   return (
     <section
-      className="relative h-[80vh] md:h-[85vh] lg:h-[87vh] flex items-center overflow-hidden mb-10"
+      className="relative h-[80vh] md:h-[85vh] lg:h-[90vh] flex items-center overflow-hidden mb-10"
       style={{
         backgroundImage: `url(${heroBg})`,
         backgroundSize: "cover",
@@ -23,7 +23,7 @@ const HeroSection = () => {
       </div>
 
       {/* Content */}
-      <div className="relative z-10 w-full px-4 sm:px-6 md:px-10 lg:px-16 text-left text-white">
+      <div className="relative z-10 w-full px-4 sm:px-6 md:px-10 lg:px-34 text-left text-white">
         <div className="max-w-lg sm:max-w-xl md:max-w-2xl lg:max-w-4xl">
           {/* HeroTitle */}
           <div className="px-4 md:px-2 lg:px-6 text-left">
