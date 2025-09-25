@@ -1,7 +1,8 @@
 import React, { useState } from "react";
 import { Colors } from "../utils/Data";
-import { FaGoogle, FaApple, FaFacebookF } from "react-icons/fa";
-import { Link } from "react-router-dom"; // ✅ Import Link
+import { FcGoogle } from "react-icons/fc"; // ✅ Multicolor Google logo
+import { FiEye, FiEyeOff } from "react-icons/fi";
+import { Link } from "react-router-dom";
 
 const Login = () => {
   const [formData, setFormData] = useState({
@@ -10,6 +11,7 @@ const Login = () => {
   });
 
   const [errors, setErrors] = useState({});
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -18,7 +20,6 @@ const Login = () => {
 
   const validate = () => {
     let newErrors = {};
-
     if (!formData.email.trim()) {
       newErrors.email = "Email is required";
     } else if (!/^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(formData.email)) {
@@ -30,7 +31,6 @@ const Login = () => {
     } else if (formData.password.length < 6) {
       newErrors.password = "Password must be at least 6 characters";
     }
-
     return newErrors;
   };
 
@@ -78,7 +78,7 @@ const Login = () => {
 
           <div className="relative">
             <input
-              type="password"
+              type={showPassword ? "text" : "password"}
               id="password"
               name="password"
               placeholder="Password"
@@ -89,8 +89,12 @@ const Login = () => {
                 errors.password ? "border-red-500" : "border-gray-300"
               } bg-gray-50 px-5 py-3 pr-12 text-gray-800 placeholder-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2`}
             />
-            <span className="absolute right-4 top-1/2 -translate-y-1/2 cursor-pointer text-gray-400 hover:text-gray-600">
-              👁
+
+            <span
+              className="absolute right-4 top-1/2 -translate-y-1/2 cursor-pointer text-gray-400 hover:text-gray-600"
+              onClick={() => setShowPassword((prev) => !prev)}
+            >
+              {showPassword ? <FiEyeOff size={20} /> : <FiEye size={20} />}
             </span>
             {errors.password && (
               <p className="mt-1 text-sm text-red-500">{errors.password}</p>
@@ -116,16 +120,15 @@ const Login = () => {
           </div>
         </div>
 
-        {/* Social buttons */}
-        <div className="mt-6 flex justify-center space-x-4">
-          <button className="flex h-12 w-12 items-center justify-center rounded-full border border-gray-300 hover:bg-gray-100">
-            <FaGoogle className="text-xl text-red-500" />
-          </button>
-          <button className="flex h-12 w-12 items-center justify-center rounded-full border border-gray-300 hover:bg-gray-100">
-            <FaApple className="text-xl text-black" />
-          </button>
-          <button className="flex h-12 w-12 items-center justify-center rounded-full border border-gray-300 hover:bg-gray-100">
-            <FaFacebookF className="text-xl" style={{ color: Colors.primary }} />
+        {/* Google button full width */}
+        <div className="mt-6 flex justify-center">
+          <button
+            className="flex items-center justify-center gap-3 w-full max-w-sm border border-gray-300 rounded-xl py-3 px-4 bg-white hover:bg-gray-100 transition"
+          >
+            <FcGoogle size={24} />
+            <span className="text-gray-700 font-medium">
+              Continue with Google
+            </span>
           </button>
         </div>
 
@@ -133,7 +136,7 @@ const Login = () => {
         <p className="mt-8 text-center text-sm text-gray-500">
           Don’t have an account?{" "}
           <Link
-            to="/signup" // ✅ React Router navigation
+            to="/signup"
             className="font-semibold hover:underline"
             style={{ color: Colors.primary }}
           >

@@ -17,12 +17,17 @@ import PrivacyPolicy from "./pages/PrivacyPolicy";
 import Regions from "./pages/Regions";
 import ContactUs from "./pages/ContactUs";
 import Oppurtunities from "./pages/Oppurtunities";
+import KeyOppurtunities from "./pages/KeyOppurtunities";
+import Education from "./pages/Education";
+import Health from "./pages/Health";
+import Agriculture from "./pages/Agriculture";
+import Tourism from "./pages/Tourism";
 
 
 function App() {
   return (
     <Router>
-      <ScrollToTop /> {/* <--- add this */}
+      <ScrollToTop /> 
       <Navbar />
       <div className="mt-16 sm:mt-18 md:mt-22 lg:mt-24">  
         <Routes>
@@ -37,6 +42,11 @@ function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
           <Route path="/opportunities" element={<Oppurtunities />} />
+          <Route path="/key-opportunities" element={<KeyOppurtunities />} />
+          <Route path="/education" element={<Education />} />
+          <Route path="/health" element={<Health />} />
+          <Route path="/agriculture" element={<Agriculture />} />
+          <Route path="/tourism" element={<Tourism />} />
 
         </Routes>
       </div>
