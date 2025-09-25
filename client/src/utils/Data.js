@@ -25,14 +25,14 @@ import {
   FaHardHat,
   FaCity,
 } from "react-icons/fa";
-import {
-  FiBriefcase,
-  FiBookOpen,
-  FiCpu,
-  FiMapPin,
-  FiTrendingUp,
-  FiHeart,
-} from "react-icons/fi";
+// import {
+//   FiBriefcase,
+//   FiBookOpen,
+//   FiCpu,
+//   FiMapPin,
+//   FiTrendingUp,
+//   FiHeart,
+// } from "react-icons/fi";
 
 import NorthernRegionImage from "../assets/images/NorthRegion.avif";
 import NairobiRegionImage from "../assets/images/NairobiRegion.avif";
@@ -59,7 +59,16 @@ export const Colors = {
   hover: "hover:text-[#6097D4]", // sirf hover pe primary blue
   ring: "focus:ring-[#6097D4]", // input focus ring
 };
-
+//Regions
+export const regions = [
+  "All Regions",
+  "Northern Region",
+  "Nairobi Region",
+  "Rift Valley Region",
+  "Lake Region",
+  "Mountain Region",
+  "Coast Region",
+];
 //LatestNews
 
 export const newsItems = [
@@ -69,6 +78,7 @@ export const newsItems = [
     description:
       "Despite global economic headwinds, Kenya’s economy demonstrates robust growth in sectors, strategic government policies and private sector investment. Analysts predict continued expansion.",
     date: "September, 2025",
+    region: "Nairobi Region",
   },
   {
     img: "https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0?auto=format&fit=crop&w=800&q=80",
@@ -76,6 +86,7 @@ export const newsItems = [
     description:
       "New farming technologies and sustainable practices are significantly enhancing agricultural productivity in Kenya’s Rift Valley region, promising higher yields and food security as well.",
     date: "August, 2025",
+    region: "Nairobi Region",
   },
   {
     img: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80",
@@ -83,6 +94,7 @@ export const newsItems = [
     description:
       "Nairobi’s burgeoning tech scene continues to draw significant foreign direct investment, solidifying its position as East Africa’s leading innovation hub. Startups are scaling rapidly.",
     date: "September, 2025",
+    region: "Nairobi Region",
   },
   {
     img: "https://images.unsplash.com/photo-1735044029048-a9dd1e106f05?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8S2VueWElMjBDb21taXRzJTIwUmVuZXdhYmxlJTIwRW5lcmd5JTIwRXhwYW5zaW9uJTIwYnklMjAyMDMwJTIwa2VueWF8ZW58MHx8MHx8fDI%3D",
@@ -90,6 +102,7 @@ export const newsItems = [
     description:
       "The Kenyan government has unveiled ambitious plans to significantly increase its energy capacity by 2030, targeting solar, wind, and geothermal projects to power national development.",
     date: "September, 2025",
+    region: "Mountain Region",
   },
   {
     img: "https://images.unsplash.com/photo-1751358016973-88b94f5ca474?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8RWFzZSUyMG9mJTIwRG9pbmclMjBCdXNpbmVzcyUyMEFjcm9zcyUyMEtlbnlhbiUyMENvdW50cmllcyUyMGtlbnlhfGVufDB8fDB8fHwy",
@@ -97,6 +110,7 @@ export const newsItems = [
     description:
       "Recent reforms aimed at streamlining regulations and reducing bureaucratic hurdles have led to a notable improvement in the ease of doing business across various Kenyan counties.",
     date: "August, 2025",
+    region: "Nairobi Region",
   },
   {
     img: "https://images.unsplash.com/photo-1631769061480-baac95ff4b29?q=80&w=1742&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
@@ -104,6 +118,7 @@ export const newsItems = [
     description:
       "Several large-scale infrastructure projects, including new roads and railway lines, are underway across Kenya, poised to enhance connectivity and stimulate regional trade.",
     date: "September, 2025",
+    region: "Mountain Region",
   },
   {
     img: "https://images.unsplash.com/photo-1705579610353-ffd640d857e9?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
@@ -111,6 +126,7 @@ export const newsItems = [
     description:
       "Local research institutions are at the forefront of agricultural biotechnology, developing new crop varieties resistant to drought and disease, addressing food security challenges.",
     date: "July, 2025",
+    region: "Mountain Region",
   },
 
   {
@@ -119,6 +135,7 @@ export const newsItems = [
     description:
       "Kenya’s vibrant tourism sector has experienced a robust recovery, with increased international arrivals and investment in new hospitality ventures, signaling a promising outlook.",
     date: "August, 2025",
+    region: "Mountain Region",
   },
   {
     img: "https://images.unsplash.com/photo-1637997840847-5e385c00a1a4?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
@@ -126,6 +143,7 @@ export const newsItems = [
     description:
       "Increased government allocation for Technical and Vocational Education and Training (TVET) aims to equip Kenyan youth with essential skills for fostering economic development.",
     date: "September, 2025",
+    region: "Rift Valley Region",
   },
 ];
 
@@ -186,21 +204,21 @@ export const quickLinksCards = [
     description:
       "Discover compelling reasons why Kenya is ideal destination for next investment.",
     icon: IoBulbOutline,
-    path: "/why-kenya",
+    path: "/invest-in-kenya",
   },
   {
     title: "Business Opportunities",
     description:
       "Explore high-potential sectors and emerging markets offering returns on investment",
     icon: IoBriefcaseOutline,
-    path: "/business-opportunities",
+    path: "/opportunities",
   },
   {
     title: "Region Information",
     description:
       "Detailed profiles of Kenya’s regions, highlighting all 47 Counties.",
     icon: IoInformationCircleOutline,
-    path: "/region-info",
+    path: "/regions",
   },
   {
     title: "Government Services",
@@ -741,90 +759,782 @@ export const RegionsCardData = [
   },
 ];
 
-//oppurnities 
+//oppurnities
+
 export const sectorData = [
   {
-    image: "https://images.unsplash.com/photo-1594806038872-ff60b98e82c1?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8aGVhbHRoJTIwa2VueWF8ZW58MHx8MHx8fDA%3D",
+    image:
+      "https://images.unsplash.com/photo-1594806038872-ff60b98e82c1?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8aGVhbHRoJTIwa2VueWF8ZW58MHx8MHx8fDA%3D",
     icon: FaHeartbeat,
     color: "text-blue-500",
     title: "Health & Wellness",
-    description: "Increasing need for modern healthcare facilities, pharmaceutical distribution, and wellness services.",
+    description:
+      "Increasing need for modern healthcare facilities, pharmaceutical distribution, and wellness services.",
+    region: "Nairobi Region",
   },
   {
-    image: "https://images.unsplash.com/photo-1500595046743-cd271d694d30?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    image:
+      "https://images.unsplash.com/photo-1500595046743-cd271d694d30?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
     icon: FaLeaf,
     color: "text-green-500",
     title: "Food & Agriculture",
-    description: "Rich agricultural land, offering diverse opportunities in farming, processing, and value addition.",
+    description:
+      "Rich agricultural land, offering diverse opportunities in farming, processing, and value addition.",
+    region: "Rift Valley Region",
   },
   {
-    image: "https://images.unsplash.com/photo-1509395176047-4a66953fd231?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    image:
+      "https://images.unsplash.com/photo-1509395176047-4a66953fd231?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
     icon: FaSolarPanel,
     color: "text-cyan-500",
     title: "Cleantech & Greentech",
-    description: "Growing demand for sustainable solutions including solar energy, waste management, and technologies.",
+    description:
+      "Growing demand for sustainable solutions including solar energy, waste management, and technologies.",
+    region: "Nairobi Region",
   },
   {
-    image: "https://images.unsplash.com/photo-1629326492776-af0a44b67277?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8RGVmZW5jZSUyMCUyNiUyMFNlY3VyaXR5JTIwbGVueWF8ZW58MHx8MHx8fDA%3D",
+    image:
+      "https://images.unsplash.com/photo-1629326492776-af0a44b67277?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8RGVmZW5jZSUyMCUyNiUyMFNlY3VyaXR5JTIwbGVueWF8ZW58MHx8MHx8fDA%3D",
     icon: FaShieldAlt,
     color: "text-gray-500",
     title: "Defence & Security",
-    description: "Strategic importance in the region, including opportunities for new technology, training, and equipment.",
+    description:
+      "Strategic importance in the region, including opportunities for new technology, training, and equipment.",
+    region: "Coast Region",
   },
   {
-    image: "https://images.unsplash.com/photo-1556742044-3c52d6e88c62?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    image:
+      "https://images.unsplash.com/photo-1556742044-3c52d6e88c62?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
     icon: FaShoppingCart,
     color: "text-orange-500",
     title: "E-commerce & Retail",
-    description: "A burgeoning online market, ripe for expansion in digital retail, logistics, and consumer goods.",
+    description:
+      "A burgeoning online market, ripe for expansion in digital retail, logistics, and consumer goods.",
+    region: "Nairobi Region",
   },
   {
-    image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    image:
+      "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
     icon: FaBriefcase,
     color: "text-blue-500",
     title: "Business Services",
-    description: "High demand for professional services including accounting, finance, legal, and human resources.",
+    description:
+      "High demand for professional services including accounting, finance, legal, and human resources.",
+    region: "Lake Region",
   },
   {
-    image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    image:
+      "https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
     icon: FaLaptopCode,
     color: "text-purple-500",
     title: "IT & Digital Services",
-    description: "A rapidly expanding tech ecosystem, ideal for software development, fintech, and digital innovation.",
+    description:
+      "A rapidly expanding tech ecosystem, ideal for software development, fintech, and digital innovation.",
+    region: "Mountain Region",
   },
   {
-    image: "https://images.unsplash.com/photo-1561451518-5f852b883a50?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8TG9naXN0aWNzJTIwJTI2JTIwVHJhbnNwb3J0JTIwa2VueWF8ZW58MHx8MHx8fDA%3D",
+    image:
+      "https://images.unsplash.com/photo-1561451518-5f852b883a50?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8TG9naXN0aWNzJTIwJTI2JTIwVHJhbnNwb3J0JTIwa2VueWF8ZW58MHx8MHx8fDA%3D",
     icon: FaTruck,
     color: "text-teal-500",
     title: "Logistics & Transport",
-    description: "Kenya’s position as a regional hub offers extensive opportunities in supply chain logistics, and infrastructure.",
+    description:
+      "Kenya’s position as a regional hub offers extensive opportunities in supply chain logistics, and infrastructure.",
+    region: "Mountain Region",
   },
   {
-    image: "https://images.unsplash.com/photo-1509395176047-4a66953fd231?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    image:
+      "https://images.unsplash.com/photo-1509395176047-4a66953fd231?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
     icon: FaBolt,
     color: "text-yellow-500",
     title: "Energy Sector",
-    description: "Significant potential in renewable energy, oil & gas exploration, and energy infrastructure.",
+    description:
+      "Significant potential in renewable energy, oil & gas exploration, and energy infrastructure.",
+    region: "Rift Valley Region",
   },
   {
-    image: "https://images.unsplash.com/photo-1532614338840-ab30cf10ed36?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    image:
+      "https://images.unsplash.com/photo-1532614338840-ab30cf10ed36?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
     icon: FaIndustry,
     color: "text-red-500",
     title: "Industrial Growth",
-    description: "Expanding manufacturing base, promoting local production and export-oriented industries.",
+    description:
+      "Expanding manufacturing base, promoting local production and export-oriented industries.",
+    region: "Northern Region",
   },
   {
-    image: "https://images.unsplash.com/photo-1600585152220-90363fe7e115?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    image:
+      "https://images.unsplash.com/photo-1600585152220-90363fe7e115?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
     icon: FaHardHat,
     color: "text-indigo-500",
     title: "Engineering & Construction",
-    description: "Demand for new infrastructure, creating demand for civil engineering, construction and materials.",
+    description:
+      "Demand for new infrastructure, creating demand for civil engineering, construction and materials.",
+    region: "Rift Valley Region",
   },
   {
-    image: "https://images.unsplash.com/photo-1508057198894-247b23fe5ade?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    image:
+      "https://images.unsplash.com/photo-1508057198894-247b23fe5ade?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
     icon: FaCity,
     color: "text-lime-500",
     title: "Smart Cities",
-    description: "Development of urban centers with integrated technology for efficiency, sustainability, and quality of life.",
+    description:
+      "Development of urban centers with integrated technology for efficiency, sustainability, and quality of life.",
+    region: "Lake Region",
   },
+];
+
+//KeyOppurtunities
+export const KeyOppurtunitiesSections = [
+  {
+    title: "Legal Forms & Registration",
+    cards: [
+      {
+        title: "Company Registration & Bookings",
+        description:
+          "Understand process, requirements, and legal obligations for registering a company in Kenya.",
+          links: {
+            "All Regions": "https://www.investmentkenya.com/company-registration", // fallback/default
+            "Northern Region": "https://www.google.com/search?q=Northern+Region+company+registration+Kenya",
+            "Nairobi Region": "https://www.google.com/search?q=Nairobi+Region+company+registration+Kenya",
+            "Rift Valley Region": "https://www.google.com/search?q=Rift+Valley+Region+company+registration+Kenya",
+            "Lake Region": "https://www.google.com/search?q=Lake+Region+company+registration+Kenya",
+            "Mountain Region": "https://www.google.com/search?q=Mountain+Region+company+registration+Kenya",
+            "Coast Region": "https://www.google.com/search?q=Coast+Region+company+registration+Kenya",
+          },          
+      },
+      {
+        title: "Business Permits & Licenses",
+        description:
+          "Understand process, requirements, and legal obligations for registering a company in Kenya.",
+        links: {
+          "All Regions": "/nairobi/company-registration", // default fallback
+          "Northern Region": "/northern/company-registration",
+          "Nairobi Region": "riftvalley/company-registration",
+          "Rift Valley Region": "/riftvalley/company-registration",
+          "Lake Region": "/kisumu/company-registration",
+          "Mountain Region": "/mountain/company-registration",
+          "Coast Region": "/mombasa/company-registration",
+        },
+      },
+      {
+        title: "Intellectual Property Rights",
+        description:
+          "Protect your innovations and brand with comprehensive information on patents, trademarks, copyrights.",
+        links: {
+          "All Regions": "/nairobi/company-registration", // default fallback
+          "Northern Region": "/northern/company-registration",
+          "Nairobi Region": "riftvalley/company-registration",
+          "Rift Valley Region": "/riftvalley/company-registration",
+          "Lake Region": "/kisumu/company-registration",
+          "Mountain Region": "/mountain/company-registration",
+          "Coast Region": "/mombasa/company-registration",
+        },
+      },
+    ],
+  },
+  {
+    title: "Taxation & Compliance",
+    cards: [
+      {
+        title: "Corporate Tax",
+        description:
+          "Learn about corporate tax rates, compliance, and filing procedures for businesses.",
+        links: {
+          "All Regions": "/nairobi/company-registration", // default fallback
+          "Northern Region": "/northern/company-registration",
+          "Nairobi Region": "riftvalley/company-registration",
+          "Rift Valley Region": "/riftvalley/company-registration",
+          "Lake Region": "/kisumu/company-registration",
+          "Mountain Region": "/mountain/company-registration",
+          "Coast Region": "/mombasa/company-registration",
+        },
+      },
+      {
+        title: "Value Added Tax (VAT)",
+        description:
+          "Detailed information on VAT registration thresholds and reporting requirements in Kenya.",
+        links: {
+          "All Regions": "/nairobi/company-registration", // default fallback
+          "Northern Region": "/northern/company-registration",
+          "Nairobi Region": "riftvalley/company-registration",
+          "Rift Valley Region": "/riftvalley/company-registration",
+          "Lake Region": "/kisumu/company-registration",
+          "Mountain Region": "/mountain/company-registration",
+          "Coast Region": "/mombasa/company-registration",
+        },
+      },
+      {
+        title: "Payroll Taxes (PAYE)",
+        description:
+          "Understand PAYE and other payroll contributions, ensuring compliance with Kenyan law.",
+        links: {
+          "All Regions": "/nairobi/company-registration", // default fallback
+          "Northern Region": "/northern/company-registration",
+          "Nairobi Region": "riftvalley/company-registration",
+          "Rift Valley Region": "/riftvalley/company-registration",
+          "Lake Region": "/kisumu/company-registration",
+          "Mountain Region": "/mountain/company-registration",
+          "Coast Region": "/mombasa/company-registration",
+        },
+      },
+    ],
+  },
+  {
+    title: "Financing & Capital",
+    cards: [
+      {
+        title: "Local Banks & Credit",
+        description:
+          "Detailed guide to banking, corporate accounts, and credit application procedures for businesses.",
+        links: {
+          "All Regions": "/nairobi/company-registration", // default fallback
+          "Northern Region": "/northern/company-registration",
+          "Nairobi Region": "riftvalley/company-registration",
+          "Rift Valley Region": "/riftvalley/company-registration",
+          "Lake Region": "/kisumu/company-registration",
+          "Mountain Region": "/mountain/company-registration",
+          "Coast Region": "/mombasa/company-registration",
+        },
+      },
+      {
+        title: "Venture Capital & PE",
+        description:
+          "Explore the private equity and venture capital landscape for startups and expanding businesses.",
+        links: {
+          "All Regions": "/nairobi/company-registration", // default fallback
+          "Northern Region": "/northern/company-registration",
+          "Nairobi Region": "riftvalley/company-registration",
+          "Rift Valley Region": "/riftvalley/company-registration",
+          "Lake Region": "/kisumu/company-registration",
+          "Mountain Region": "/mountain/company-registration",
+          "Coast Region": "/mombasa/company-registration",
+        },
+      },
+      {
+        title: "Government Funding",
+        description:
+          "Discover the government resources and funding opportunities available for SMEs and strategic projects.",
+        links: {
+          "All Regions": "/nairobi/company-registration", // default fallback
+          "Northern Region": "/northern/company-registration",
+          "Nairobi Region": "riftvalley/company-registration",
+          "Rift Valley Region": "/riftvalley/company-registration",
+          "Lake Region": "/kisumu/company-registration",
+          "Mountain Region": "/mountain/company-registration",
+          "Coast Region": "/mombasa/company-registration",
+        },
+      },
+    ],
+  },
+  {
+    title: "Investment Incentives",
+    cards: [
+      {
+        title: "Special Economic Zones",
+        description:
+          "Explore the benefits and opportunities for businesses within the designated Special Economic Zones.",
+        links: {
+          "All Regions": "/nairobi/company-registration", // default fallback
+          "Northern Region": "/northern/company-registration",
+          "Nairobi Region": "riftvalley/company-registration",
+          "Rift Valley Region": "/riftvalley/company-registration",
+          "Lake Region": "/kisumu/company-registration",
+          "Mountain Region": "/mountain/company-registration",
+          "Coast Region": "/mombasa/company-registration",
+        },
+      },
+      {
+        title: "Investment Allowances",
+        description:
+          "Learn about various tax allowances and incentives designed to encourage investment in key sectors.",
+        links: {
+          "All Regions": "/nairobi/company-registration", // default fallback
+          "Northern Region": "/northern/company-registration",
+          "Nairobi Region": "riftvalley/company-registration",
+          "Rift Valley Region": "/riftvalley/company-registration",
+          "Lake Region": "/kisumu/company-registration",
+          "Mountain Region": "/mountain/company-registration",
+          "Coast Region": "/mombasa/company-registration",
+        },
+      },
+      {
+        title: "Export Promotion Schemes",
+        description:
+          "Discover programs and incentives designed to promote exports from Kenyan businesses and industries.",
+        links: {
+          "All Regions": "/nairobi/company-registration", // default fallback
+          "Northern Region": "/northern/company-registration",
+          "Nairobi Region": "riftvalley/company-registration",
+          "Rift Valley Region": "/riftvalley/company-registration",
+          "Lake Region": "/kisumu/company-registration",
+          "Mountain Region": "/mountain/company-registration",
+          "Coast Region": "/mombasa/company-registration",
+        },
+      },
+    ],
+  },
+  {
+    title: "Labor Laws & Employment",
+    cards: [
+      {
+        title: "Employment Contracts",
+        description:
+          "Understand the legal requirements and best practices for drafting employment contracts in Kenya.",
+        links: {
+          "All Regions": "/nairobi/company-registration", // default fallback
+          "Northern Region": "/northern/company-registration",
+          "Nairobi Region": "riftvalley/company-registration",
+          "Rift Valley Region": "/riftvalley/company-registration",
+          "Lake Region": "/kisumu/company-registration",
+          "Mountain Region": "/mountain/company-registration",
+          "Coast Region": "/mombasa/company-registration",
+        },
+      },
+      {
+        title: "Minimum Wage & Benefits",
+        description:
+          "Details on minimum wage, mandatory government benefits, and employee welfare provisions.",
+        links: {
+          "All Regions": "/nairobi/company-registration", // default fallback
+          "Northern Region": "/northern/company-registration",
+          "Nairobi Region": "riftvalley/company-registration",
+          "Rift Valley Region": "/riftvalley/company-registration",
+          "Lake Region": "/kisumu/company-registration",
+          "Mountain Region": "/mountain/company-registration",
+          "Coast Region": "/mombasa/company-registration",
+        },
+      },
+      {
+        title: "Export Promotion Schemes",
+        description:
+          "Discover programs and incentives designed to promote exports from Kenyan businesses and industries.",
+        links: {
+          "All Regions": "/nairobi/company-registration", // default fallback
+          "Northern Region": "/northern/company-registration",
+          "Nairobi Region": "riftvalley/company-registration",
+          "Rift Valley Region": "/riftvalley/company-registration",
+          "Lake Region": "/kisumu/company-registration",
+          "Mountain Region": "/mountain/company-registration",
+          "Coast Region": "/mombasa/company-registration",
+        },
+      },
+    ],
+  },
+  {
+    title: "Research & Innovation",
+    cards: [
+      {
+        title: "Market Research Reports",
+        description:
+          "Access to key market trends, consumer insights, and business viability studies.",
+        links: {
+          "All Regions": "/nairobi/company-registration", // default fallback
+          "Northern Region": "/northern/company-registration",
+          "Nairobi Region": "riftvalley/company-registration",
+          "Rift Valley Region": "/riftvalley/company-registration",
+          "Lake Region": "/kisumu/company-registration",
+          "Mountain Region": "/mountain/company-registration",
+          "Coast Region": "/mombasa/company-registration",
+        },
+      },
+      {
+        title: "Economic Outlook & Forecasts",
+        description:
+          "Stay informed with macroeconomic indicators, future trends, and expert predictions on the economy.",
+        links: {
+          "All Regions": "/nairobi/company-registration", // default fallback
+          "Northern Region": "/northern/company-registration",
+          "Nairobi Region": "riftvalley/company-registration",
+          "Rift Valley Region": "/riftvalley/company-registration",
+          "Lake Region": "/kisumu/company-registration",
+          "Mountain Region": "/mountain/company-registration",
+          "Coast Region": "/mombasa/company-registration",
+        },
+      },
+      {
+        title: "Innovation Ecosystem",
+        description:
+          "Explore Kenya’s vibrant innovation ecosystem and its support services for entrepreneurs.",
+        links: {
+          "All Regions": "/nairobi/company-registration", // default fallback
+          "Northern Region": "/northern/company-registration",
+          "Nairobi Region": "riftvalley/company-registration",
+          "Rift Valley Region": "/riftvalley/company-registration",
+          "Lake Region": "/kisumu/company-registration",
+          "Mountain Region": "/mountain/company-registration",
+          "Coast Region": "/mombasa/company-registration",
+        },
+      },
+    ],
+  },
+];
+
+//EducationPage
+
+export const chartLabels = ["Primary", "Secondary", "TVET", "University"];
+
+export const chartOptions = {
+  responsive: true,
+  maintainAspectRatio: false,
+  plugins: {
+    legend: { display: false },
+    title: {
+      display: true,
+      text: "Enrollment Overview",
+      font: { size: 18, weight: "bold" },
+      color: "#1f2937",
+    },
+  },
+  scales: {
+    x: {
+      grid: { display: false },
+      ticks: { color: "#4b5563", font: { size: 12 } },
+    },
+    y: {
+      beginAtZero: true,
+      grid: { borderDash: [5, 5], color: "#e5e7eb" },
+      ticks: {
+        color: "#4b5563",
+        font: { size: 12 },
+        callback: (value) =>
+          value >= 1000000
+            ? value / 1000000 + "M"
+            : value >= 1000
+            ? value / 1000 + "K"
+            : value,
+      },
+    },
+  },
+};
+
+// Enrollment data per region
+export const enrollmentData = {
+  "All Regions": [11000000, 9500000, 2500000, 1000000],
+  "Nairobi Region": [3000000, 2500000, 500000, 200000],
+  "Northern Region": [1200000, 1000000, 250000, 80000],
+  "Rift Valley Region": [2000000, 1800000, 400000, 150000],
+  "Lake Region": [800000, 700000, 150000, 50000],
+  "Mountain Region": [1500000, 1200000, 300000, 100000],
+  "Coast Region": [1000000, 900000, 200000, 80000],
+};
+
+// Stats per region
+export const statsData = {
+  "All Regions": [
+    { title: "Literacy Rate", value: "85%", description: "Adult Literacy rate in the country.", icon: "📖" },
+    { title: "Student Enrollment", value: "500K+", description: "Total students across all levels.", icon: "🧑‍🎓" },
+    { title: "Institutions", value: "1.2K", description: "Primary & Secondary Education.", icon: "🏫" },
+    { title: "Higher Education Grads", value: "50K/Yr", description: "Graduates annually.", icon: "🎓" },
+  ],
+  "Nairobi Region": [
+    { title: "Literacy Rate", value: "92%", description: "Adult Literacy rate in Nairobi.", icon: "📖" },
+    { title: "Student Enrollment", value: "120K+", description: "Students across all levels.", icon: "🧑‍🎓" },
+    { title: "Institutions", value: "350", description: "Primary & Secondary Education.", icon: "🏫" },
+    { title: "Higher Education Grads", value: "10K/Yr", description: "Graduates annually.", icon: "🎓" },
+  ],
+  "Northern Region": [
+    { title: "Literacy Rate", value: "75%", description: "Adult Literacy rate in Northern Region.", icon: "📖" },
+    { title: "Student Enrollment", value: "60K+", description: "Students across all levels.", icon: "🧑‍🎓" },
+    { title: "Institutions", value: "200", description: "Primary & Secondary Education.", icon: "🏫" },
+    { title: "Higher Education Grads", value: "5K/Yr", description: "Graduates annually.", icon: "🎓" },
+  ],
+};
+
+//Education Cards
+
+// Institutions data by region
+export const institutionsData = {
+  "Nairobi Region": [
+    {
+      image: "https://images.unsplash.com/photo-1720608594472-bc29045eef28?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8UmlmdCUyMFZhbGxleSUyMFVuaXZlcnNpdHklMjBrZW55YXxlbnwwfHwwfHx8MA%3D%3D",
+      name: "Technical University of Kenya",
+      type: "Technical Uni",
+      city: "Nairobi Region",
+      description: "Specializes in technical and vocational training, bridging knowledge with industry needs.",
+    },
+  ],
+  "Northern Region": [
+    {
+      image: "https://images.unsplash.com/photo-1635041151194-c7c41104e9b1?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDN8fHxlbnwwfHx8fHw%3D",
+      name: "US Inter-National University",
+      type: "International Uni",
+      city: "Northern Region",
+      description: "Provides American-style higher education with international student and global perspective.",
+    },
+  ],
+  "Rift Valley Region": [
+    {
+      image: "https://images.unsplash.com/photo-1720608594472-bc29045eef28?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8UmlmdCUyMFZhbGxleSUyMFVuaXZlcnNpdHklMjBLZW55YXxlbnwwfHwwfHx8MA%3D%3D",
+      name: "Rift Valley University",
+      type: "Public University",
+      city: "Rift Valley Region",
+      description: "Focuses on research and innovation in sciences and technology.",
+    },
+  ],
+  "Lake Region": [
+    {
+      image: "https://plus.unsplash.com/premium_photo-1753795570752-aea0653f51b4?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8TGFrZSUyMFJlZ2lvbiUyMENvbGxlZ2UlMjBrZW55YXxlbnwwfHwwfHx8MA%3D%3D",
+      name: "Lake Region College",
+      type: "Technical College",
+      city: "Lake Region",
+      description: "Offers vocational and technical programs for regional development.",
+    },
+  ],
+  "Mountain Region": [
+    {
+      image: "https://images.unsplash.com/photo-1635821620693-b6863c79db72?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bW91bnRhaW4lMjBjb2xsZWdlfGVufDB8fDB8fHww",
+      name: "Mountain Institute",
+      type: "Private University",
+      city: "Mountain Region",
+      description: "Known for agriculture and environmental studies.",
+    },
+  ],
+  "Coast Region": [
+    {
+      image: "https://images.unsplash.com/photo-1708798505385-df046f092c49?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8Q29hc3QlMjBVbml2ZXJzaXR5a2VueWF8ZW58MHx8MHx8fDA%3D",
+      name: "Coast University",
+      type: "Coast Region",
+      city: "Mombasa",
+      description: "Offers maritime and business programs, serving the coastal region.",
+    },
+  ],
+};
+
+export const initiatives = [
+  {
+    title: "Free Primary Education Program",
+    description:
+      "Introduced to provide universal access to primary schooling, significantly increasing enrollment rates across all counties. This initiative covers tuition fees and ensures every child has the opportunity to attend school, fostering a more literate population and laying the groundwork for future economic growth.",
+  },
+  {
+    title: "Digital Literacy Project (DLP)",
+    description:
+      "A program aimed at integrating technology into the education system, providing digital devices to primary school students and training teachers on digital pedagogy. The goal is to equip students with essential ICT skills from an early age, preparing them for a technology-driven world.",
+  },
+  {
+    title: "Technical and Vocational Education Training (TVETs) Expansion",
+    description:
+      "An initiative to promote and expand TVET institutions to provide students with practical skills and knowledge. This program is designed to bridge the gap between academic learning and industry demands, enhancing youth employability and contributing to national development.",
+  },
+  {
+    title: "Higher Education Scholarship Fund",
+    description:
+      "A fund established to provide financial assistance to deserving students pursuing higher education. The scholarships are intended to reduce the financial burden on families and ensure that talented students, regardless of their socioeconomic background, can access quality university education.",
+  },
+  {
+    title: "International Scholarships",
+    description:
+      "A program that sponsors top-performing students to study in prestigious universities abroad. This initiative aims to expose Kenyan students to global academic standards and bring back new knowledge and skills to contribute to the country's development.",
+  },
+];
+
+//Hospital Page
+
+// utils/Data.js
+
+export const hospitalsData = {
+  "Northern Region": [
+    {
+      image:
+        "https://images.unsplash.com/photo-1625293098523-f5ee50d757f0?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8TWFyc2FiaXQlMjBDb3VudHklMjBSZWZlcnJhbCUyMEhvc3BpdGFsJTIwa2VueWF8ZW58MHx8MHx8fDA%3D",
+      title: "Marsabit County Referral Hospital",
+      category: "Public",
+      description:
+        "A key public hospital in Northern Kenya providing essential healthcare services to the region.",
+    },
+  ],
+
+  "Nairobi Region": [
+    {
+      image:
+        "https://images.unsplash.com/photo-1625134673337-51946b49225a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      title: "Nairobi Hospital",
+      category: "Private",
+      description:
+        "Specialized in cardiology, oncology, and advanced surgical care.",
+    },
+    {
+      image:
+        "https://images.unsplash.com/photo-1584515933487-779824d29309?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      title: "Kenyatta National Hospital",
+      category: "Public",
+      description:
+        "The largest public hospital in Kenya and a center for medical training.",
+    },
+  ],
+
+  "Rift Valley Region": [
+    {
+      image:
+        "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      title: "Moi Teaching & Referral Hospital",
+      category: "Public",
+      description:
+        "The main referral hospital in Rift Valley, serving millions across the region.",
+    },
+    {
+      image:
+        "https://images.unsplash.com/photo-1581091012184-5c8a9b47a83e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      title: "Nakuru Level 5 Hospital",
+      category: "Public",
+      description:
+        "A major public hospital offering specialized care in the Rift Valley.",
+    },
+  ],
+
+  "Lake Region": [
+    {
+      image:
+        "https://images.unsplash.com/photo-1600959907703-98c4370e2319?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      title: "Jaramogi Oginga Odinga Teaching & Referral Hospital",
+      category: "Public",
+      description:
+        "The largest referral hospital in Kisumu and Western Kenya, also a teaching facility.",
+    },
+  ],
+
+  "Mountain Region": [
+    {
+      image:
+        "https://images.unsplash.com/photo-1606813902769-0b5c772e5d77?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      title: "Mater Hospital Thika",
+      category: "Private",
+      description:
+        "Faith-based hospital providing high-quality healthcare services in Central and Mountain Kenya.",
+    },
+  ],
+
+  "Coast Region": [
+    {
+      image:
+        "https://images.unsplash.com/photo-1612831662623-6725c8cf85bb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      title: "Aga Khan Hospital Mombasa",
+      category: "Private",
+      description:
+        "Provides comprehensive health services, with a strong reputation for maternity and pediatric care.",
+    },
+    {
+      image:
+        "https://images.unsplash.com/photo-1631284921828-8acaa66cddd2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      title: "Coast General Teaching & Referral Hospital",
+      category: "Public",
+      description:
+        "The largest public referral hospital in Mombasa and Coastal Kenya.",
+    },
+  ],
+};
+
+//HealthData
+export const developments = [
+  {
+    title: "New Telemedicine Initiative Launched in Rural Kenya",
+    date: "Oct 18, 2024",
+    description:
+      "The Ministry of Health announced a new telemedicine program aiming to connect rural communities with specialized medical care, significantly reducing travel burden.",
+  },
+  {
+    title: "Kenyatta National Hospital Acquires State-of-the-Art MRI Machine",
+    date: "August 14, 2024",
+    description:
+      "KNH has upgraded its diagnostic capabilities with the new MRI machine, also enhancing precision in disease detection and treatment planning.",
+  },
+  {
+    title: "Partnership to Boost Maternal and Child Health in Slums",
+    date: "Oct 14, 2024",
+    description:
+      "A new collaboration between local NGOs and international partners aims to improve access to essential maternal and child health services in underserved urban areas.",
+  },
+  {
+    title: "Innovations in Cancer Treatment Highlighted at Nairobi Conference",
+    date: "July 18, 2024",
+    description:
+      "Medical experts gathered in Nairobi to discuss the latest breakthroughs in cancer therapies, focusing on personalized medicine and early detection methods.",
+  },
+  {
+    title: "Ministry of Health Launches National Vaccination Campaign",
+    date: "Oct 18, 2024",
+    description:
+      "The nationwide campaign is underway to increase immunization rates against preventable diseases, targeting all age groups across Kenya.",
+  },
+  {
+    title: "Success Story: Community Health Workers Transforming Local Care",
+    date: "Oct 30, 2024",
+    description:
+      "Stories emerge of dedicated community health workers making significant impacts in primary healthcare delivery, especially in remote areas of Kenya.",
+  },
+];
+
+export const futureDevelopments = [
+  {
+    title: "Digital Health Transformation",
+    description: "Implementing advanced telemedicine platforms and electronic health records to improve accessibility and efficiency across all healthcare facilities in Kenya."
+  },
+  {
+    title: "Infrastructure Expansion",
+    description: "Investing in the construction of new regional hospitals and upgrading existing medical centers to enhance capacity and specialized service delivery."
+  },
+  {
+    title: "Preventive Care Initiatives",
+    description: "Launching nationwide campaigns focused on disease prevention, health education, and promotion of healthy lifestyles to reduce the burden of chronic illnesses."
+  },
+  {
+    title: "Medical Research & Innovation",
+    description: "Fostering a culture of research and innovation through funding and partnerships to develop local solutions for pressing health challenges and improve patient outcomes."
+  },
+  {
+    title: "Access to Affordable Medicines",
+    description: "Expanding pharmaceutical manufacturing, improving distribution systems, and supporting local innovation to make medicines and treatments affordable for every Kenyan."
+  },
+  {
+    title: "Workforce Development",
+    description: "Strengthening the skills and capacity of healthcare professionals through training, mentorship, and modern curriculum updates to ensure quality care delivery across counties."
+  },
+];
+
+//Agriculture
+
+export const Agriculturehighlights = [
+  {
+    category: "Market Size",
+    value: "$15 Billion+",
+    description: "Estimated annual value of agricultural production."
+  },
+  {
+    category: "Growth Rate",
+    value: "4.5%",
+    description: "Projected 5.3% GDP growth in 2024."
+  },
+  {
+    category: "Key Exports",
+    value: "Tea ,Coffee",
+    description: "Dominant agricultural exports from Kenya"
+  },
+  {
+    category: "Land Under Cultivation",
+    value: "8 M Acers",
+    description: "Arable Land available for farming activities"
+  },
+];
+export const opportunityData = [
+  {
+    title: "Investment Process and Requirements",
+    description: "The agriculture sector in Nakuru County is experiencing significant growth driven by increasing demand for high-value crops, dairy products, and poultry. Key trends include adoption of modern farming techniques like greenhouse and precision irrigation techniques, and increased investment in post-harvest processing facilities. Organic farming is also gaining traction, offering premium market opportunities.",
+    imageUrl: "https://images.unsplash.com/photo-1561451518-165c4648554f?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTl8fEludmVzdG1lbnQlMjBQcm9jZXNzJTIwYW5kJTIwUmVxdWlyZW1lbnRzJTIwaW4lMjBhZ3JpY3VsdHVyZSUyMGtlbnlhJTIwODAwKjQwMCUyMHNpemV8ZW58MHx8MHx8fDA%3D"
+  },
+  {
+    title: "Investment Process and Requirements",
+    description: "The Kenyan government, through the Ministry of Agriculture, Livestock, Fisheries and Cooperatives, has implemented several policies to aid and investment. These include tax holidays for agri-processing firms, duty exemptions on imported agricultural machinery, and provision of research and development grants. Special economic zones (SEZs) are also being established, offering incentives for these groups.",
+    imageUrl: "https://plus.unsplash.com/premium_photo-1723809777196-58d795664f7c?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OTZ8fGJ1c2luZXNzJTIwbWVldGluZ3MlMjBpbiUyMGtlbnlhfGVufDB8fDB8fHww"
+  },
+  {
+    title: "Investment Process and Requirements",
+    description: "Investing in Nakuru's agriculture sector involves several steps, starting with business registration with the Registrar of Companies, obtaining necessary licenses from the relevant authorities, and complying with land use and environmental regulations. For guidance, detailed guidelines are available from the Kenya Investment Authority (KIA).",
+    imageUrl: "https://images.unsplash.com/photo-1675756261486-09bd1e0f6c8a?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fGludmVzdG1lbnRzJTIwaW4lMjBrZW55YSUyMDgwMCo0MDAlMjBzaXplfGVufDB8MHwwfHx8Mg%3D%3D"
+  },
+  {
+    title: "Investment Process and Requirements",
+    description: "Nakuru County boasts numerous agricultural success stories. For instance, 'Green Harvest Farms' saw a 300% increase in yield after adopting greenhouse technology and hydroponics systems. The 'Lakeview Dairy Cooperative', a cooperative run by local farmers, witnessed a 50% increase in milk production in just one year with private investment, now supplying milk products across the region and creating over 500 jobs.",
+    imageUrl: "https://images.unsplash.com/photo-1685023620523-9c726f2c499b?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTd8fGFncmljdWx0dXJlaW4lMjBrZW55YSUyMDgwMCo0MDAlMjBzaXplfGVufDB8MHwwfHx8Mg%3D%3D"
+  }
 ];

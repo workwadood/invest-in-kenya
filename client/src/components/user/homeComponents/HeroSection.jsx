@@ -65,7 +65,7 @@ const HeroSection = () => {
           </button>
 
           <button
-            onClick={() => navigate("/invest")}
+            onClick={() => navigate("/invest-in-kenya")}
             className="
               w-[130px] px-2 py-[6px] text-[11px] ml-2  
               sm:ml-0 sm:w-auto sm:px-4 sm:py-2 sm:text-sm  
