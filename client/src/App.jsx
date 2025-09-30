@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
 import '@fortawesome/fontawesome-free/css/all.min.css';
 
 import Navbar from "./components/layout/Navbar";
@@ -14,8 +14,11 @@ import LiveNews from "./pages/LiveNews";
 import AboutUs from "./pages/AboutUs";
 import TermOfUse from "./pages/TermOfUse";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
+
 import Regions from "./pages/Regions";
 import RegionDetail from "./pages/RegionDetail";
+import CountyInfoPage from "./pages/CountyInfoPage";
+
 import ContactUs from "./pages/ContactUs";
 import Oppurtunities from "./pages/Oppurtunities";
 import KeyOppurtunities from "./pages/KeyOppurtunities";
@@ -24,14 +27,22 @@ import Health from "./pages/Health";
 import Agriculture from "./pages/Agriculture";
 import Tourism from "./pages/Tourism";
 import GovernmentServices from "./pages/GovernmentServices";
+import SupportPage from "./components/layout/Support";
+import FAQPage from "./components/layout/FAQ";
+import Disclaimer from "./components/layout/Disclaimer";
+import PartnershipsPage from "./components/layout/Partnerships";
+import UsefulLinksPage from "./components/layout/UsefulLinksPage";
+import UserDashboard from "./pages/dashboard/user/UserDashboard";
 
+function AppWrapper() {
+  const location = useLocation();
+  const hideLayout = location.pathname === "/user-dashboard"; // hide navbar/footer on this path
 
-function App() {
   return (
-    <Router>
-      <ScrollToTop /> 
-      <Navbar />
-      <div className="mt-16 sm:mt-18 md:mt-22 lg:mt-24">  
+    <>
+      <ScrollToTop />
+      {!hideLayout && <Navbar />}
+      <div className={!hideLayout ? "mt-16 sm:mt-18 md:mt-22 lg:mt-24" : ""}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/invest-in-kenya" element={<InvestInKenya />} />
@@ -39,8 +50,15 @@ function App() {
           <Route path="/about-us" element={<AboutUs />} />
           <Route path="/terms-of-use" element={<TermOfUse />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/support" element={<SupportPage />} />
+          <Route path="/faqs" element={<FAQPage />} />
+          <Route path="/disclaimer" element={<Disclaimer />} />
+          <Route path="/partnerships" element={<PartnershipsPage />} />
+          <Route path="/useful-links" element={<UsefulLinksPage />} />
+
           <Route path="/regions" element={<Regions />} />
           <Route path="/regions/:id" element={<RegionDetail />} />
+          <Route path="/regions/:regionId/counties/:countyName" element={<CountyInfoPage />} />
 
           <Route path="/contact-us" element={<ContactUs />} />
           <Route path="/login" element={<Login />} />
@@ -53,9 +71,18 @@ function App() {
           <Route path="/tourism" element={<Tourism />} />
           <Route path="/government-services" element={<GovernmentServices />} />
 
+          <Route path="/user-dashboard" element={<UserDashboard />} />
         </Routes>
       </div>
-      <Footer />
+      {!hideLayout && <Footer />}
+    </>
+  );
+}
+
+function App() {
+  return (
+    <Router>
+      <AppWrapper />
     </Router>
   );
 }

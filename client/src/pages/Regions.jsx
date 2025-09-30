@@ -22,6 +22,7 @@ const Regions = () => {
         buttonText=" Feel free to contact us"
         buttonColor={Colors.primary}
         bgColor="bg-blue-50"
+        buttonLink="/contact-us" 
       />
     </div>
   );

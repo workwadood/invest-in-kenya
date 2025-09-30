@@ -2,7 +2,7 @@ import React from "react";
 import { useParams } from "react-router-dom";
 import { RegionsCardData } from "../utils/Data";
 import HeroSection from "../components/common/HeroSection";
-import RegionCounties from "../components/user/regions/RegionCounties"; // 👈 import naya component
+import RegionCounties from "../components/user/regions/RegionCounties"; 
 import InfoSection from "../components/common/InfoSectionFooter";
 import { Colors } from "../utils/Data";
 
@@ -29,6 +29,7 @@ const RegionDetail = () => {
         buttonText="Learn more"
         buttonColor={Colors.primary}
         bgColor="bg-blue-50"
+        buttonLink="/regions" 
       />
     </>
   );
