@@ -2,8 +2,9 @@
 import React from "react";
 import * as FiIcons from "react-icons/fi";
 import { Colors } from "../../../utils/Data";
+import { Link } from "react-router-dom"; // 👈 import Link
 
-const FocusAreaCard = ({ area, onExploreClick }) => {
+const FocusAreaCard = ({ area }) => {
   const IconComponent = FiIcons[area.icon]; // string se component
 
   return (
@@ -18,13 +19,16 @@ const FocusAreaCard = ({ area, onExploreClick }) => {
         {area.title}
       </h3>
       <p className="text-gray-600 mb-4">{area.description}</p>
-      <button
-        className="px-6 py-2 rounded-full font-medium transition-colors duration-300"
-        style={{ backgroundColor: Colors.primary, color: "white" }}
-        onClick={() => onExploreClick(area)}
-      >
-        Explore
-      </button>
+
+      {/* 👇 Explore button with link */}
+      <Link to={area.link || "/opportunities"}>
+        <button
+          className="px-6 py-2 rounded-full font-medium transition-colors duration-300"
+          style={{ backgroundColor: Colors.primary, color: "white" }}
+        >
+          Explore
+        </button>
+      </Link>
     </div>
   );
 };

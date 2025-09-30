@@ -21,6 +21,7 @@ const AboutUs = () => {
         buttonText="Contact our Investment Team"
         buttonColor={Colors.primary}
         bgColor="bg-blue-50"
+        buttonLink="/contact-us" 
       />
     </div>
   );

@@ -1,8 +1,7 @@
-import React from 'react';
-import Card from '../../common/cards/QuickLinkCard'; // Adjust the import path as needed
+import React from "react";
+import Card from "../../common/cards/QuickLinkCard"; // Adjust the import path as needed
 
-import {cardData} from "../../../utils/Data"
-
+import { cardData } from "../../../utils/Data";
 
 const KenyaCardsSection = () => {
   return (
@@ -18,6 +17,7 @@ const KenyaCardsSection = () => {
               title={card.title}
               description={card.description}
               icon={card.icon}
+              to={card.to} // 👈 ab har card apne route pe navigate karega
             />
           ))}
         </div>

@@ -1,5 +1,7 @@
-import React from 'react';
-import { Colors } from '../../../utils/Data';
+import React from "react";
+import { Colors } from "../../../utils/Data";
+import { Link } from "react-router-dom";
+
 
 const AboutHeader = () => {
   return (
@@ -26,9 +28,11 @@ const AboutHeader = () => {
             to connect investors with unparalleled opportunities across thriving
             sectors, fostering sustainable growth and prosperity for all.
           </p>
-          <button className="px-5 sm:px-6 py-2 sm:py-3 border border-white rounded-full font-medium text-xs sm:text-sm md:text-base hover:bg-white hover:text-blue-600 transition-colors duration-300">
-            Discover Opportunities
-          </button>
+          <Link to="/opportunities">
+            <button className="px-5 sm:px-6 py-2 sm:py-3 border border-white rounded-full font-medium text-xs sm:text-sm md:text-base hover:bg-white hover:text-blue-600 transition-colors duration-300">
+              Discover Opportunities
+            </button>
+          </Link>
         </div>
 
         {/* Right Image Section */}
