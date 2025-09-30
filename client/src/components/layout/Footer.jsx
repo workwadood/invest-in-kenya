@@ -46,10 +46,10 @@ const Footer = () => {
                 <Link to="/">Home</Link>
               </li>
               <li>
-                <Link to="/news">News</Link>
+                <Link to="/live-news">News</Link>
               </li>
               <li>
-                <Link to="/business">Business</Link>
+                <Link to="/opportunities">Business</Link>
               </li>
               <li>
                 <Link to="/education">Education</Link>
@@ -71,7 +71,13 @@ const Footer = () => {
                 <Link to="/government-services">Government Services</Link>
               </li>
               <li>
-                <Link to="/invest">Invest in Kenya</Link>
+                <Link to="/invest-in-kenya">Invest in Kenya</Link>
+              </li>
+              <li>
+                <Link to="/useful-links">Useful Links</Link>
+              </li>
+              <li>
+                <Link to="/faqs">FAQs</Link>
               </li>
             </ul>
           </div>
@@ -81,10 +87,13 @@ const Footer = () => {
             <h4 className="text-lg font-semibold mb-4">Legal</h4>
             <ul className="space-y-2 text-sm text-gray-200">
               <li>
-                <Link to="/privacy">Privacy Policy</Link>
+                <Link to="/privacy-policy">Privacy Policy</Link>
               </li>
               <li>
-                <Link to="/terms">Terms & Conditions</Link>
+                <Link to="/terms-of-use">Terms & Conditions</Link>
+              </li>
+              <li>
+                <Link to="/disclaimer">Disclaimer</Link>
               </li>
             </ul>
           </div>
@@ -94,10 +103,13 @@ const Footer = () => {
             <h4 className="text-lg font-semibold mb-4">Contact</h4>
             <ul className="space-y-2 text-sm text-gray-200">
               <li>
-                <Link to="/contact">General Inquiries</Link>
+                <Link to="/contact-us">General Inquiries</Link>
               </li>
               <li>
                 <Link to="/support">Support</Link>
+              </li>
+              <li>
+                <Link to="/partnerships">Partnerships</Link>
               </li>
             </ul>
           </div>
