@@ -24,6 +24,7 @@ import {
   FaIndustry,
   FaHardHat,
   FaCity,
+  FaBuilding, FaFileAlt, FaBalanceScale, FaLandmark, FaMapMarkedAlt, FaHandshake, FaChartLine, FaGavel, FaGift, FaUsers, FaRoad
 } from "react-icons/fa";
 // import {
 //   FiBriefcase,
@@ -298,25 +299,29 @@ export const cardData = [
     icon: FaLeaf,
     title: "Agriculture",
     description:
-      "Fertile lands and diverse climates offer vast opportunities in farming, agro-processing,export.",
+      "Fertile lands and diverse climates offer vast opportunities in farming, agro-processing, export.",
+    to: "/agriculture", // 👈 link added
   },
   {
     icon: FaStethoscope,
     title: "Health",
     description:
       "A hub for innovation with better hospitals, developed machinery and advance treatments",
+    to: "/health", // 👈 link added
   },
   {
     icon: FaPlane,
     title: "Tourism",
     description:
-      "Fertile lands and diverse climates offer vast opportunities in farming, agro-processing,export.",
+      "Fertile lands and diverse climates offer vast opportunities in farming, agro-processing, export.",
+    to: "/tourism", // 👈 link added
   },
   {
     icon: FaGraduationCap,
     title: "Education",
     description:
       "Introduced to provide universal access to primary schooling, significantly increasing enrollment rates across all counties",
+    to: "/education", // 👈 link added
   },
 ];
 
@@ -386,7 +391,7 @@ export const opportunitiesData = [
   {
     category: "Farming",
     title: "Smart Agriculture Tech Park",
-    county: "Uasin Gishu",
+    region: "Rift Valley Region",
     description:
       "Investment in an innovation hub for agri-tech startups focusing on precision farming and sustainable practices.",
     image:
@@ -395,7 +400,7 @@ export const opportunitiesData = [
   {
     category: "Farming",
     title: "Horticulture Export Processing Zone",
-    county: "Naruku",
+    region: "Lake Region",
     description:
       "Developing advanced facilities for processing and packaging horticultural products for international markets.",
     image:
@@ -404,7 +409,7 @@ export const opportunitiesData = [
   {
     category: "Farming",
     title: "Smart Agriculture Tech Park",
-    county: "Uasin Gishu",
+    region: "Rift Valley Region",
     description:
       "Investment in an innovation hub for agri-tech startups focusing on precision farming and sustainable practices.",
     image:
@@ -413,7 +418,7 @@ export const opportunitiesData = [
   {
     category: "Health",
     title: "Smart Health & Wellness Center",
-    county: "Uasin Gishu",
+    region: "Rift Valley Region",
     description:
       "Investment in a modern healthcare hub with advanced diagnostic facilities, telemedicine services, and wellness programs to improve community health.",
     image:
@@ -422,7 +427,7 @@ export const opportunitiesData = [
   {
     category: "Sports",
     title: "Narok Sports Complex",
-    county: "Narok",
+    region: "Rift Valley Region",
     description:
       "A state-of-the-art sports complex featuring football pitches, athletics tracks, and indoor facilities to nurture local and international talent.",
     image:
@@ -431,13 +436,14 @@ export const opportunitiesData = [
   {
     category: "Education",
     title: "Uasin Gishu Smart Learning Hub",
-    county: "Uasin Gishu",
+    region: "Rift Valley Region",
     description:
       "A modern education center equipped with digital classrooms, e-learning labs, and innovation spaces to enhance skills and research opportunities.",
     image:
       "https://images.unsplash.com/photo-1588072432836-e10032774350?q=80&w=2070&auto=format&fit=crop",
   },
 ];
+
 
 export const categories = [
   "Health",
@@ -656,38 +662,45 @@ export const areas = [
     title: "Business",
     description:
       "Navigate Kenya’s vibrant commercial sector with insights into startups, SMEs, and established enterprises.",
+    link: "/opportunities",
   },
   {
     icon: "FiBookOpen",
     title: "Education",
     description:
       "Explore investment in Kenya’s burgeoning education sector, from e-learning platforms to vocational training.",
+    link: "/education",
   },
   {
     icon: "FiCpu",
-    title: "Industry",
+    title: "Tourism",
     description:
       "Discover opportunities in manufacturing, technology, infrastructure, and other key industrial segments.",
+    link: "/tourism",
   },
   {
     icon: "FiMapPin",
-    title: "Tourism",
+    title: "Agriculture",
     description:
-      "Invest in Kenya’s world-renowned tourism industry, from eco-lodges to hospitality ventures and Everything.",
+      "Invest in Kenya’s world-renowned Agriculture industry, from eco-lodges to hospitality ventures and Everything.",
+    link: "/agriculture",
   },
   {
     icon: "FiTrendingUp",
     title: "News",
     description:
       "Stay informed with the latest economic news, market trends, and expert analysis affecting Kenya.",
+    link: "/live-news",
   },
   {
     icon: "FiHeart",
     title: "Health",
     description:
       "Leverage our network to form strategic alliances and collaborate on high-impact projects across Kenya.",
+    link: "/health",
   },
 ];
+
 
 //Whyaprtner
 // utils/Data.js
@@ -721,6 +734,38 @@ export const RegionsCardData = [
     description:
       "Vast, untamed landscapes define the Northern region. Home to diverse nomadic communities, unique wildlife, and a rich tapestry of cultural heritage.",
     image: NorthernRegionImage,
+    counties: [
+      {
+        name: "Garissa",
+        description:
+          "Garissa County is a vital economic hub in Northeastern Kenya, known for its livestock trade, agricultural potential along The Tana River, and emerging opportunities in renewable energy and eco-tourism.",
+        image: "https://images.unsplash.com/photo-1578032311404-88f9e8e5c958?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Z2FyaXNzYSUyMGNvdW50eSUyMGluJTIwa2VueWF8ZW58MHwwfDB8fHwy",
+      },
+      {
+        name: "Wajir",
+        description:
+          "Wajir County boasts significant livestock resources and a growing interest in exploiting its mineral potential. The county is characterized by its landscape and rich pastoralist traditions.",
+        image: "https://images.unsplash.com/photo-1754249575614-40e79383434d?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8V2FqaXIlMjBjb3VudHklMjBpbiUyMGtlbnlhfGVufDB8MHwwfHx8Mg%3D%3D",
+      },
+      {
+        name: "Mandera",
+        description:
+          "Mandera County, situated at the border, is a strategic trade point with Somalia and Ethiopia. It’s known for its resilient communities, vibrant cross-border commerce, and efforts towards peace.",
+        image: "https://images.unsplash.com/photo-1578032311404-88f9e8e5c958?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8bWVuZGVyYSUyMGNvdW50eSUyMGluJTIwa2VueWF8ZW58MHwwfDB8fHwy",
+      },
+      {
+        name: "Marsabit",
+        description:
+          "Marsabit County is a land of natural beauty, home to Marsabit National Park known for its landscape and wildlife. It’s an eco-tourism destination with untapped potential in renewable energy and agriculture.",
+        image: "https://images.unsplash.com/photo-1687461312374-46e4799052c8?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8TWFyc2FiaXQlMjBjb3VudHklMjBpbiUyMGtlbnlhfGVufDB8MHwwfHx8Mg%3D%3D",
+      },
+      {
+        name: "Isiolo",
+        description:
+          "Isiolo County serves as a gateway to Northern Kenya, located on the LAPSSET corridor. It’s a melting pot of cultures, with opportunities in tourism, livestock, and as a transport & economic hub in the region.",
+        image: "https://images.unsplash.com/photo-1578032311404-88f9e8e5c958?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8SXNpb2xvJTIwY291bnR5JTIwaW4lMjBrZW55YXxlbnwwfDB8MHx8fDI%3D",
+      },
+    ],
   },
   {
     id: "nairobi",
@@ -1536,5 +1581,223 @@ export const opportunityData = [
     title: "Investment Process and Requirements",
     description: "Nakuru County boasts numerous agricultural success stories. For instance, 'Green Harvest Farms' saw a 300% increase in yield after adopting greenhouse technology and hydroponics systems. The 'Lakeview Dairy Cooperative', a cooperative run by local farmers, witnessed a 50% increase in milk production in just one year with private investment, now supplying milk products across the region and creating over 500 jobs.",
     imageUrl: "https://images.unsplash.com/photo-1685023620523-9c726f2c499b?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTd8fGFncmljdWx0dXJlaW4lMjBrZW55YSUyMDgwMCo0MDAlMjBzaXplfGVufDB8MHwwfHx8Mg%3D%3D"
+  }
+];
+
+//Tourism
+export const culturalData = [
+  {
+    category: "From majestic mountains to serene coastlines, Kenya offers unparalleled adventure for every explorer. Uncover hidden gems and create unforgettable memories.",
+    title: "Safari Expeditions",
+    description: "Embark on an epic safari to witness the Big Five in their natural habitat.",
+    imageUrl: "https://images.unsplash.com/photo-1709403229285-35ed7d88a79b?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8c2FmYXJpJTIwZXhwZWRpdGlvbnMlMjBrZW55YXxlbnwwfDB8MHx8fDI%3D"
+  },
+  {
+    category: "From majestic mountains to serene coastlines, Kenya offers unparalleled adventure for every explorer. Uncover hidden gems and create unforgettable memories.",
+    title: "Mount Kenya Trekking",
+    description: "Conquer Africa's second-highest peak and enjoy breathtaking views.",
+    imageUrl: "https://images.unsplash.com/photo-1659379689922-74f78efb2625?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8TW91bnQlMjBLZW55YSUyMFRyZWtraW5nfGVufDB8MHwwfHx8Mg%3D%3D"
+  },
+  {
+    category: "From majestic mountains to serene coastlines, Kenya offers unparalleled adventure for every explorer. Uncover hidden gems and create unforgettable memories.",
+    title: "Diani Beach & Watersports",
+    description: "Relax on pristine white sands or dive into exhilarating ocean adventures.",
+    imageUrl: "https://images.unsplash.com/photo-1673609497646-4026c212fcdc?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8RGlhbmklMjBCZWFjaCUyMCUyNiUyMFdhdGVyc3BvcnRzfGVufDB8MHwwfHx8Mg%3D%3D"
+  },
+  {
+    category: "From majestic mountains to serene coastlines, Kenya offers unparalleled adventure for every explorer. Uncover hidden gems and create unforgettable memories.",
+    title: "Great Rift Valley Exploration",
+    description: "Discover the geological marvels and diverse landscapes of the Rift Valley.",
+    imageUrl: "https://images.unsplash.com/photo-1535338881181-3646e5ab2ee2?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8R3JlYXQlMjBSaWZ0JTIwVmFsbGV5JTIwRXhwbG9yYXRpb258ZW58MHwwfDB8fHwy"
+  },
+  {
+    category: "Immerse yourself in the diverse cultural tapestry of Kenya, where ancient customs meet modern artistry. Discover the heart and soul of its people.",
+    title: "Swahili Heritage",
+    description: "Explore the ancient coastal towns and rich Islamic influences of the Swahili.",
+    imageUrl: "https://images.unsplash.com/photo-1682681611078-2ba8a6f6e0fa?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8U3dhaGlsaSUyMEhlcml0YWdlfGVufDB8MHwwfHx8Mg%3D%3D"
+  },
+  {
+    category: "Immerse yourself in the diverse cultural tapestry of Kenya, where ancient customs meet modern artistry. Discover the heart and soul of its people.",
+    title: "Kenyan Festivals",
+    description: "Join the celebrations, experiencing the vibrant music, dance, and food of local festivals.",
+    imageUrl: "https://images.unsplash.com/photo-1639198619528-e824d5a2f4ba?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8S2VueWFuJTIwRmVzdGl2YWxzfGVufDB8MHwwfHx8Mg%3D%3D"
+  },
+  {
+    category: "Immerse yourself in the diverse cultural tapestry of Kenya, where ancient customs meet modern artistry. Discover the heart and soul of its people.",
+    title: "Music and Dance",
+    description: "Feel the rhythm of Kenya through its diverse musical styles and energetic dance forms.",
+    imageUrl: "https://images.unsplash.com/photo-1714738045959-3bd0634bdce2?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fE11c2ljJTIwYW5kJTIwRGFuY2UlMjBrZW55YXxlbnwwfDB8MHx8fDI%3D"
+  },
+  {
+    category: "Immerse yourself in the diverse cultural tapestry of Kenya, where ancient customs meet modern artistry. Discover the heart and soul of its people.",
+    title: "Traditional Art & Crafts",
+    description: "Discover exquisite hand-made crafts, from intricate carvings to colorful beadwork.",
+    imageUrl: "https://images.unsplash.com/photo-1624791469834-9a0f742f78e5?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8VHJhZGl0aW9uYWwlMjBBcnQlMjAlMjYlMjBDcmFmdHMlMjBrZW55YXxlbnwwfDB8MHx8fDI%3D"
+  },
+  {
+    category: "Experience Kenya's lively entertainment scene and celebrate its passion for sports, from local matches to world-class events and athletic achievements.",
+    title: "Nairobi's Nightlife",
+    description: "Discover the bustling clubs, bars, and live music venues of the capital.",
+    imageUrl: "https://images.unsplash.com/photo-1688871989206-6837d08cb690?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8TmFpcm9iaSdzJTIwTmlnaHRsaWZlfGVufDB8MHwwfHx8Mg%3D%3D"
+  },
+  {
+    category: "Experience Kenya's lively entertainment scene and celebrate its passion for sports, from local matches to world-class events and athletic achievements.",
+    title: "Coastal Festivals",
+    description: "Immerse yourself in the unique cultural festivals along the Kenyan coast.",
+    imageUrl: "https://images.unsplash.com/photo-1709823760485-60b1898704c5?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Q29hc3RhbCUyMEZlc3RpdmFscyUyMGtlbnlhfGVufDB8MHwwfHx8Mg%3D%3D"
+  },
+  {
+    category: "Experience Kenya's lively entertainment scene and celebrate its passion for sports, from local matches to world-class events and athletic achievements.",
+    title: "Marathon Heritage",
+    description: "Experience Kenya's legendary long-distance runners and their incredible achievements.",
+    imageUrl: "https://images.unsplash.com/photo-1550344532-c8d65ad8c477?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8TWFyYXRob24lMjBIZXJpdGFnZSUyMGtlbnlhfGVufDB8MHwwfHx8Mg%3D%3D"
+  },
+  {
+    category: "Experience Kenya's lively entertainment scene and celebrate its passion for sports, from local matches to world-class events and athletic achievements.",
+    title: "Football Passion",
+    description: "Join in the fervent support for local and national football teams.",
+    imageUrl: "https://images.unsplash.com/photo-1626455846248-dd5876dd64f1?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8Rm9vdGJhbGwlMjBQYXNzaW9uJTIwa2VueWF8ZW58MHwwfDB8fHwy"
+  }
+];
+
+export const faqData = [
+  {
+    question: "What are the visa requirements for visiting Kenya?",
+    answer: "Most visitors to Kenya require an e-visa, which can be obtained online before travel. The requirements vary based on your country of origin, so it's best to check the official e-visa portal for specific details.",
+  },
+  {
+    question: "How can I obtain a residency permit in Kenya?",
+    answer: "Residency permits are issued by the Directorate of Immigration Services. The process and requirements depend on the category of residency you are applying for, such as employment, investment, or family ties.",
+  },
+  {
+    question: "What is the cost of living like in Kenya?",
+    answer: "The cost of living varies significantly between urban and rural areas. Major cities like Nairobi can be expensive, but overall, it's generally lower than in many Western countries, particularly for food and transportation.",
+  },
+  {
+    question: "What are the healthcare options available?",
+    answer: "Kenya has a mix of public and private healthcare facilities. Private hospitals, especially in major cities, offer high-quality care with modern facilities. Health insurance is highly recommended for all residents and visitors.",
+  }
+];
+
+//GovernmentServices
+export const Govservices = [
+  {
+    category: "Digitilization",
+    title: "E-Citizen Services Expansion",
+    description: "Access various government services online, streamlining processes for the Garissa residents.",
+    imageUrl: "https://images.unsplash.com/photo-1742302053340-b503a08f138d?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8RGlnaXRpbGl6YXRpb24lMjBFJTIwQ2l0aXplbiUyMFNlcnZpY2VzJTIwRXhwYW5zaW9uJTIwa2VueWF8ZW58MHwwfDB8fHwy"
+  },
+  {
+    category: "Health",
+    title: "Special Public Health Programs",
+    description: "New health initiatives focusing on maternal care and child vaccination launched across the county.",
+    imageUrl: "https://images.unsplash.com/photo-1666886573553-6548db92db79?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8SGVhbHRoJTIwU3BlY2lhbCUyMFB1YmxpYyUyMEhlYWx0aCUyMFByb2dyYW1zJTIwa2VueWF8ZW58MHwwfDB8fHwy"
+  },
+  {
+    category: "Community",
+    title: "Community Development Projects",
+    description: "Funding allocated for sustainable community projects, enhancing local infrastructure and livelihoods.",
+    imageUrl: "https://images.unsplash.com/photo-1667644125871-28dc320652e7?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8Q29tbXVuaXR5JTIwRGV2ZWxvcG1lbnQlMjBQcm9qZWN0cyUyMGtlbnlhfGVufDB8MHwwfHx8Mg%3D%3D"
+  },
+  {
+    category: "Infrastructure",
+    title: "Roads & County Infrastructure Projects",
+    description: "Investments in roads, water, and market infrastructure to boost connectivity and cut transport costs.",
+    imageUrl: "https://images.unsplash.com/photo-1738574138187-ae52275c61c0?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8SW5mcmFzdHJ1Y3R1cmUlMjBSb2FkcyUyMCUyNiUyMENvdW50eSUyMEluZnJhc3RydWN0dXJlJTIwUHJvamVjdHMlMjBrZW55YXxlbnwwfDB8MHx8fDI%3D"
+  },
+  {
+    category: "Social Protection",
+    title: "Cash Transfer & Social Safety Nets",
+    description: "Cash transfers, pensions, and food aid to support vulnerable households and reduce the poverty.",
+    imageUrl: "https://images.unsplash.com/photo-1655720360377-b97f6715e1ae?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8U29jaWFsJTIwUHJvdGVjdGlvbiUyMENhc2glMjBUcmFuc2ZlciUyMCUyNiUyMFNvY2lhbCUyMFNhZmV0eSUyME5ldHMlMjBrZW55YXxlbnwwfDB8MHx8fDI%3D"
+  },
+  {
+    category: "Agriculture",
+    title: "Agricultural Support & Extension Services",
+    description: "Subsidies, training, and market support to help the farmers and boost productivity as well as incomes.",
+    imageUrl: "https://images.unsplash.com/photo-1706645740814-528e6687e20d?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Z3JpY3VsdHVyYWwlMjBTdXBwb3J0JTIwJTI2JTIwRXh0ZW5zaW9uJTIwU2VydmljZXNrZW55YXxlbnwwfDB8MHx8fDI%3D"
+  }
+];
+
+export const categoriesData = [
+  {
+    title: "Business Registration & Setup",
+    items: [
+      {
+        icon: FaBuilding,
+        title: "Company Incorporation",
+        description: "Register your company quickly and efficiently online."
+      },
+      {
+        icon: FaFileAlt,
+        title: "Business Permits & Licenses",
+        description: "Access all necessary permits for legal operation."
+      },
+      {
+        icon: FaBalanceScale,
+        title: "Tax Registration (PIN/VAT)",
+        description: "Guidance on obtaining your Personal Identification Number."
+      }
+    ]
+  },
+  {
+    title: "Land & Property Services",
+    items: [
+      {
+        icon: FaLandmark,
+        title: "Land Title Acquisition",
+        description: "Assistance with securing land titles and ownership verification."
+      },
+      {
+        icon: FaMapMarkedAlt,
+        title: "Property Zoning Information",
+        description: "Access zoning regulations for industrial, commercial, and residential use."
+      },
+      {
+        icon: FaHardHat,
+        title: "Construction Permits",
+        description: "Obtain permits for new construction or development projects."
+      }
+    ]
+  },
+  {
+    title: "Investment Facilitation",
+    items: [
+      {
+        icon: FaHandshake,
+        title: "Investor Handholding Services",
+        description: "Personalized guidance from project inception to operational launch."
+      },
+      {
+        icon: FaChartLine,
+        title: "Sector-Specific Opportunities",
+        description: "Insights into high-growth sectors aligned with government priorities."
+      },
+      {
+        icon: FaGavel,
+        title: "Dispute Resolution Mechanisms",
+        description: "Fair and efficient processes for resolving business disputes."
+      }
+    ]
+  },
+  {
+    title: "Regional & Local Support",
+    items: [
+      {
+        icon: FaGift,
+        title: "County-Specific Incentives",
+        description: "Explore unique investment incentives offered by various counties."
+      },
+      {
+        icon: FaUsers,
+        title: "Local Workforce Development",
+        description: "Connect with local talent pools and training programs."
+      },
+      {
+        icon: FaRoad,
+        title: "Infrastructure Development Plans",
+        description: "Information on regional infrastructure projects impacting your investment."
+      }
+    ]
   }
 ];

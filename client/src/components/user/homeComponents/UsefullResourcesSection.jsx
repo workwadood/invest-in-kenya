@@ -1,6 +1,8 @@
 import React from "react";
 import { resourceCards, Colors } from "../../../utils/Data";
 import ResourceCard from "../../common/cards/ResourceCard";
+import { Link } from "react-router-dom";
+
 
 const UsefullResourceSection = () => {
   // Separate first three cards and the last "Explore" section
@@ -36,12 +38,14 @@ const UsefullResourceSection = () => {
               {exploreSection.title}
             </h2>
             <p className="text-gray-600 mb-6">{exploreSection.description}</p>
-            <button
-              style={{ backgroundColor: Colors.primary }}
-              className="border border-gray-400 text-white font-semibold py-2 px-6 rounded-md hover:bg-blue-700 transition-colors"
-            >
-              Explore More
-            </button>
+            <Link to="/regions">
+              <button
+                style={{ backgroundColor: Colors.primary }}
+                className="border border-gray-400 text-white font-semibold py-2 px-6 rounded-md hover:bg-blue-700 transition-colors"
+              >
+                Explore More
+              </button>
+            </Link>
           </div>
         </div>
       </div>

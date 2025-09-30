@@ -1,11 +1,13 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
-const InfoSection = ({ 
-  title, 
-  description, 
-  buttonText, 
-  buttonColor = "blue", 
-  bgColor = "bg-white" 
+const InfoSectionFooter = ({
+  title,
+  description,
+  buttonText,
+  buttonLink = "/", // default if no link is passed
+  buttonColor = "blue",
+  bgColor = "bg-white",
 }) => {
   return (
     <div className={`${bgColor} py-20 px-4`}>
@@ -22,16 +24,18 @@ const InfoSection = ({
 
         {/* Button */}
         {buttonText && (
-          <button
-            style={{ color: buttonColor }}
-            className="bg-transparent border border-gray-400 font-medium py-3 px-8 rounded-md hover:bg-gray-100"
-          >
-            {buttonText}
-          </button>
+          <Link to={buttonLink}>
+            <button
+              style={{ color: buttonColor }}
+              className="bg-transparent border border-gray-400 font-medium py-3 px-8 rounded-md hover:bg-gray-100"
+            >
+              {buttonText}
+            </button>
+          </Link>
         )}
       </div>
     </div>
   );
 };
 
-export default InfoSection;
+export default InfoSectionFooter;

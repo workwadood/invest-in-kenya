@@ -15,6 +15,7 @@ import AboutUs from "./pages/AboutUs";
 import TermOfUse from "./pages/TermOfUse";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import Regions from "./pages/Regions";
+import RegionDetail from "./pages/RegionDetail";
 import ContactUs from "./pages/ContactUs";
 import Oppurtunities from "./pages/Oppurtunities";
 import KeyOppurtunities from "./pages/KeyOppurtunities";
@@ -22,6 +23,7 @@ import Education from "./pages/Education";
 import Health from "./pages/Health";
 import Agriculture from "./pages/Agriculture";
 import Tourism from "./pages/Tourism";
+import GovernmentServices from "./pages/GovernmentServices";
 
 
 function App() {
@@ -38,6 +40,8 @@ function App() {
           <Route path="/terms-of-use" element={<TermOfUse />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/regions" element={<Regions />} />
+          <Route path="/regions/:id" element={<RegionDetail />} />
+
           <Route path="/contact-us" element={<ContactUs />} />
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
@@ -47,6 +51,7 @@ function App() {
           <Route path="/health" element={<Health />} />
           <Route path="/agriculture" element={<Agriculture />} />
           <Route path="/tourism" element={<Tourism />} />
+          <Route path="/government-services" element={<GovernmentServices />} />
 
         </Routes>
       </div>
