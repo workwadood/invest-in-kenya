@@ -5423,3 +5423,115 @@ export const usefulLinks = [
   },
 ];
 
+//news
+export const NEWS_CATEGORIES = [
+  "Select a category",
+  "Economy",
+  "Development",
+  "Health",
+  "Education",
+  "Community",
+];
+export const statusColors = {
+  Published: "bg-green-600 text-white",
+  Rejected: "bg-red-600 text-white",
+  Draft: "bg-blue-600 text-white",
+  Economy: "bg-green-700 text-white",
+};
+
+// Stats Cards Data
+export const statsCardsData = [
+  { 
+    title: "Total Investments", 
+    value: "12.5M", 
+    unit: "Ksh", 
+    change: "+15% from last month", 
+    icon: "DollarSign" // We’ll map icons in component
+  },
+  { 
+    title: "Active Opportunities", 
+    value: "2,350", 
+    change: "+20% this week", 
+    icon: "Briefcase" 
+  },
+  { 
+    title: "Submitted News", 
+    value: "124", 
+    change: "+5 articles this month", 
+    icon: "FileText" 
+  },
+];
+
+// Data.js (or separate file)
+export const promotionsCardsData = [
+  {
+    title: "Export Ready Program",
+    businessName: "Tech Co.",
+    description: "A program to help local businesses export their products globally.",
+    status: "Active",
+    validFrom: "01-10-2025",
+    validTo: "31-12-2025",
+    media: { name: "export_program.pdf", type: "document" },
+  },
+  {
+    title: "Startup Grant",
+    businessName: "Startup Hub",
+    description: "Financial support for promising startups in the tech sector.",
+    status: "Pending",
+    validFrom: "15-09-2025",
+    validTo: "15-12-2025",
+    media: { name: "startup_grant.jpg", type: "image" },
+  },
+  {
+    title: "Local Market Fair",
+    businessName: "City Market",
+    description: "Promote your products at the annual city market fair.",
+    status: "Expired",
+    validFrom: "01-06-2025",
+    validTo: "30-06-2025",
+    media: { name: "market_fair.png", type: "image" },
+  },
+  {
+    title: "Innovation Challenge",
+    businessName: "Tech Innovators",
+    description: "Compete with other startups and win funding for innovative ideas.",
+    status: "Active",
+    validFrom: "05-10-2025",
+    validTo: "05-11-2025",
+    media: { name: "innovation_challenge.pdf", type: "document" },
+  },
+  {
+    title: "SME Training Program",
+    businessName: "Biz Academy",
+    description: "Training sessions for small and medium enterprises to scale operations.",
+    status: "Pending",
+    validFrom: "10-10-2025",
+    validTo: "10-12-2025",
+    media: { name: "sme_training.docx", type: "document" },
+  }
+];
+
+// utils/Data.js
+export const settingsCardsData = [
+  {
+    title: "Total Users",
+    value: "1,245",
+    unit: "",
+    change: "+8% this month",
+    icon: "Briefcase", // maps to StatCard iconsMap
+  },
+  {
+    title: "Active Settings",
+    value: "52",
+    unit: "",
+    change: "+5% from last month",
+    icon: "FileText",
+  },
+  {
+    title: "Pending Requests",
+    value: "12",
+    unit: "",
+    change: "-3% from last week",
+    icon: "DollarSign",
+  },
+];
