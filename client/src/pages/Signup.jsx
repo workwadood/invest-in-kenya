@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Colors } from "../utils/Data";
-import { FaGoogle, FaApple, FaFacebookF } from "react-icons/fa";
+import { FiEye, FiEyeOff } from "react-icons/fi";
 
 const SignUp = () => {
   const [formData, setFormData] = useState({
@@ -8,7 +8,7 @@ const SignUp = () => {
     email: "",
     password: "",
   });
-
+  const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState({});
 
   const handleChange = (e) => {
@@ -19,21 +19,18 @@ const SignUp = () => {
   const validate = () => {
     let newErrors = {};
 
-    // Full Name validation
     if (!formData.fullName.trim()) {
       newErrors.fullName = "Full name is required";
     } else if (!/^[A-Za-z\s]+$/.test(formData.fullName)) {
       newErrors.fullName = "Full name should not contain numbers";
     }
 
-    // Email validation
     if (!formData.email.trim()) {
       newErrors.email = "Email is required";
     } else if (!/^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(formData.email)) {
       newErrors.email = "Enter a valid email address";
     }
 
-    // Password validation
     if (!formData.password.trim()) {
       newErrors.password = "Password is required";
     } else if (formData.password.length < 6) {
@@ -49,15 +46,15 @@ const SignUp = () => {
     setErrors(validationErrors);
 
     if (Object.keys(validationErrors).length === 0) {
-      console.log("Form submitted:", formData);
-      // ✅ call API or backend here
+      console.log("Sign Up submitted:", formData);
+      // ✅ call backend API here
     }
   };
 
   return (
     <div className="min-h-screen flex bg-white">
       {/* Left Side - Form */}
-      <div className="w-1/2 flex-col items-start bg-white pl-42 pr-8 py-16 space-y-8">
+      <div className="w-1/2 flex-col items-start pl-42 pr-8 py-16 space-y-8">
         <h1 className="text-center text-3xl font-bold text-gray-900 md:text-4xl">
           Create Your Account
         </h1>
@@ -68,6 +65,7 @@ const SignUp = () => {
 
         {/* Sign-up Form */}
         <form className="mt-8 space-y-5" onSubmit={handleSubmit}>
+          {/* Full Name */}
           <div>
             <input
               type="text"
@@ -85,6 +83,7 @@ const SignUp = () => {
             )}
           </div>
 
+          {/* Email */}
           <div>
             <input
               type="email"
@@ -102,9 +101,10 @@ const SignUp = () => {
             )}
           </div>
 
+          {/* Password */}
           <div className="relative">
             <input
-              type="password"
+              type={showPassword ? "text" : "password"}
               id="password"
               name="password"
               placeholder="Password"
@@ -115,14 +115,19 @@ const SignUp = () => {
                 errors.password ? "border-red-500" : "border-gray-300"
               } bg-gray-50 px-5 py-3 pr-12 text-gray-800 placeholder-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2`}
             />
-            <span className="absolute right-4 top-1/2 -translate-y-1/2 cursor-pointer text-gray-400 hover:text-gray-600">
-              👁
+
+            <span
+              className="absolute right-4 top-1/2 -translate-y-1/2 cursor-pointer text-gray-400 hover:text-gray-600"
+              onClick={() => setShowPassword((prev) => !prev)}
+            >
+              {showPassword ? <FiEyeOff size={20} /> : <FiEye size={20} />}
             </span>
             {errors.password && (
               <p className="mt-1 text-sm text-red-500">{errors.password}</p>
             )}
           </div>
 
+          {/* Submit */}
           <button
             type="submit"
             className="w-full rounded-xl py-3 text-lg font-semibold text-white transition-colors duration-300"
@@ -132,7 +137,7 @@ const SignUp = () => {
           </button>
         </form>
 
-        {/* Or sign up with */}
+        {/* Divider */}
         <div className="relative mt-8">
           <div className="absolute inset-0 flex items-center">
             <div className="w-full border-t border-gray-300"></div>
@@ -142,31 +147,19 @@ const SignUp = () => {
           </div>
         </div>
 
-        {/* Social buttons */}
-        <div className="mt-6 flex justify-center space-x-4">
-          <a
-            href="" 
-            className="flex h-12 w-12 items-center justify-center rounded-full border border-gray-300 hover:bg-gray-100"
-          >
-            <FaGoogle className="text-xl text-red-500" />
-          </a>
-
-          <a
-            href="" 
-            className="flex h-12 w-12 items-center justify-center rounded-full border border-gray-300 hover:bg-gray-100"
-          >
-            <FaApple className="text-xl text-black" />
-          </a>
-
-          <a
-            href="" 
-            className="flex h-12 w-12 items-center justify-center rounded-full border border-gray-300 hover:bg-gray-100"
-          >
-            <FaFacebookF
-              className="text-xl"
-              style={{ color: Colors.primary }}
+        {/* Google login only */}
+        <div className="mt-6">
+          <button className="w-full flex items-center justify-center gap-3 border border-gray-300 rounded-lg py-3 hover:bg-gray-100 transition">
+            {/* Official Google "G" Logo */}
+            <img
+              src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+              alt="Google logo"
+              className="w-5 h-5"
             />
-          </a>
+            <span className="text-sm font-medium text-gray-700">
+              Continue with Google
+            </span>
+          </button>
         </div>
 
         {/* Terms */}
@@ -194,7 +187,7 @@ const SignUp = () => {
       {/* Right Side */}
       <div className="w-1/2 relative">
         <div
-          className="absolute inset-y-0 right-0 w-full rounded-l-full  transform translate-x-30"
+          className="absolute inset-y-0 right-0 w-full rounded-l-full transform translate-x-30"
           style={{
             borderTopLeftRadius: "100% 100%",
             borderBottomLeftRadius: "100% 100%",

@@ -1,11 +1,8 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
 import Card from "../../common/cards/QuickLinkCard";
 import { quickLinksCards } from "../../../utils/Data";
 
 const QuickLinksSection = () => {
-  const navigate = useNavigate();
-
   return (
     <div className="max-w-7xl mx-auto px-6 sm:px-6 md:px-8 lg:px-1 py-3 mb-10">
       <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-8 sm:text-left">
@@ -15,8 +12,10 @@ const QuickLinksSection = () => {
         {quickLinksCards.map((card, index) => (
           <Card
             key={index}
-            {...card}
-            onClick={() => navigate(card.path)}
+            title={card.title}
+            description={card.description}
+            icon={card.icon}
+            to={card.path}   // ab yahan direct "to" bhej rahe hain
           />
         ))}
       </div>

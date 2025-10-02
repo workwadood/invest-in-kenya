@@ -1,25 +1,32 @@
 import React, { useState } from "react";
 import OpportunityCard from "../../common/cards/OpportunityCard";
-import { opportunitiesData, categories, Colors } from "../../../utils/Data";
+import {
+  opportunitiesData,
+  categories,
+  Colors,
+  regions,
+} from "../../../utils/Data";
+import { Link } from "react-router-dom";
 
 const WhyKenyaSection = () => {
   const [activeCategory, setActiveCategory] = useState("Farming");
-  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedRegion, setSelectedRegion] = useState("All Regions");
 
   const filteredOpportunities = opportunitiesData.filter((opportunity) => {
     const matchesCategory =
       activeCategory === null || opportunity.category === activeCategory;
-    const matchesSearch = opportunity.county
-      .toLowerCase()
-      .includes(searchQuery.toLowerCase());
-    return matchesCategory && matchesSearch;
+
+    const matchesRegion =
+      selectedRegion === "All Regions" || opportunity.region === selectedRegion;
+
+    return matchesCategory && matchesRegion;
   });
 
   return (
     <section className="bg-white py-16">
       <div className="max-w-7xl mx-auto px-6 sm:px-6 md:px-8 lg:px-1 py-3">
         <div className="text-center mb-12">
-          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900  mb-4">
+          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-4">
             Why Kenya
           </h2>
           <p className="text-lg text-gray-600">
@@ -53,15 +60,19 @@ const WhyKenyaSection = () => {
           </div>
         </div>
 
-        {/* Search Bar */}
+        {/* 🔹 Dropdown Only */}
         <div className="flex justify-center mb-12">
-          <input
-            type="text"
-            placeholder="Search County"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full max-w-xl py-3 px-6 rounded-lg border-2 border-gray-200 focus:outline-none focus:border-blue-500"
-          />
+          <select
+            value={selectedRegion}
+            onChange={(e) => setSelectedRegion(e.target.value)}
+            className="w-full max-w-xs py-3 px-4 rounded-lg border-2 border-gray-200 focus:outline-none focus:border-blue-500"
+          >
+            {regions.map((region, index) => (
+              <option key={index} value={region}>
+                {region}
+              </option>
+            ))}
+          </select>
         </div>
 
         {/* Opportunities Grid */}
@@ -72,19 +83,22 @@ const WhyKenyaSection = () => {
         </div>
 
         {/* "Explore more" button */}
+        {/* "Explore more" button */}
         <div className="flex justify-center">
-          <button
-            className="text-white py-3 px-8 rounded-lg font-semibold transition-colors"
-            style={{ backgroundColor: Colors.primary }}
-            onMouseEnter={(e) =>
-              (e.currentTarget.style.backgroundColor = "#2563eb")
-            } // example hover color
-            onMouseLeave={(e) =>
-              (e.currentTarget.style.backgroundColor = Colors.primary)
-            }
-          >
-            Explore more
-          </button>
+          <Link to="/regions">
+            <button
+              className="text-white py-3 px-8 rounded-lg font-semibold transition-colors"
+              style={{ backgroundColor: Colors.primary }}
+              onMouseEnter={(e) =>
+                (e.currentTarget.style.backgroundColor = Colors.primary)
+              }
+              onMouseLeave={(e) =>
+                (e.currentTarget.style.backgroundColor = Colors.primary)
+              }
+            >
+              Explore more
+            </button>
+          </Link>
         </div>
       </div>
     </section>
