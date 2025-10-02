@@ -1,9 +1,12 @@
-import React, { useState } from "react";
+import React from "react";
+import { useNavigate } from "react-router-dom";
 import { RegionsCardData, Colors } from "../../../utils/Data";
 
 const Regions = () => {
+  const navigate = useNavigate();
+
   const handleCardClick = (region) => {
-    console.log(`Clicked on ${region.title}`);
+    navigate(`/regions/${region.id}`); // 👈 navigate to region detail page
   };
 
   return (
@@ -21,7 +24,7 @@ const Regions = () => {
                 alt={region.title}
                 className="w-full h-56 object-cover"
                 onError={(e) => {
-                  e.target.onerror = null; // prevents infinite loop
+                  e.target.onerror = null;
                   e.target.src =
                     "https://placehold.co/600x400/E2E8F0/4A5568?text=Image+Unavailable";
                 }}
