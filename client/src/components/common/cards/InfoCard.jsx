@@ -1,4 +1,6 @@
 import React from "react";
+import { Colors } from "../../../utils/Data";
+
 
 const InfoCard = ({ title, description, link }) => {
   return (
@@ -7,7 +9,8 @@ const InfoCard = ({ title, description, link }) => {
       <p className="text-gray-600 text-sm leading-relaxed">{description}</p>
       <a
         href={link}
-        className="text-blue-500 hover:underline text-sm font-medium"
+        className="hover:underline text-sm font-medium"
+        style={{ color: Colors.primary }}
       >
         Read More &rarr;
       </a>

@@ -85,12 +85,12 @@ const WhyKenyaSection = () => {
         {/* "Explore more" button */}
         {/* "Explore more" button */}
         <div className="flex justify-center">
-          <Link to="/opportunities">
+          <Link to="/regions">
             <button
               className="text-white py-3 px-8 rounded-lg font-semibold transition-colors"
               style={{ backgroundColor: Colors.primary }}
               onMouseEnter={(e) =>
-                (e.currentTarget.style.backgroundColor = "#2563eb")
+                (e.currentTarget.style.backgroundColor = Colors.primary)
               }
               onMouseLeave={(e) =>
                 (e.currentTarget.style.backgroundColor = Colors.primary)

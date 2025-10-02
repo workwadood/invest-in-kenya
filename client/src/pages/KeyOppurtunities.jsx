@@ -27,6 +27,7 @@ const KeyOppurtunities = () => {
         buttonText="Contact Admin for Publication"
         buttonColor={Colors.primary}
         bgColor="bg-blue-50"
+        buttonLink="/contact-us" 
       />
     </div>
   );

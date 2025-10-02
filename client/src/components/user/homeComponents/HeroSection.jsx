@@ -45,8 +45,8 @@ const HeroSection = () => {
             "
           >
             Discover live news, in depth analysis and unparallel investment
-            opportunities across all 47 countries. InvestKenya is your trusted partner
-            for navigating the dynamic Kenyan market.
+            opportunities across all 47 countries. InvestKenya is your trusted
+            partner for navigating the dynamic Kenyan market.
           </p>
         </div>
 
@@ -67,11 +67,17 @@ const HeroSection = () => {
           <button
             onClick={() => navigate("/invest-in-kenya")}
             className="
-              w-[130px] px-2 py-[6px] text-[11px] ml-2  
-              sm:ml-0 sm:w-auto sm:px-4 sm:py-2 sm:text-sm  
-              md:px-6 md:py-3 md:text-base          
-              border border-white text-white rounded-md hover:bg-white hover:text-blue-600 transition
-            "
+    w-[130px] px-2 py-[6px] text-[11px] ml-2  
+    sm:ml-0 sm:w-auto sm:px-4 sm:py-2 sm:text-sm  
+    md:px-6 md:py-3 md:text-base          
+    border border-white text-white rounded-md 
+    hover:bg-white transition
+  "
+            style={{
+              "--hover-text": Colors.primary,
+            }}
+            onMouseEnter={(e) => (e.currentTarget.style.color = Colors.primary)}
+            onMouseLeave={(e) => (e.currentTarget.style.color = "white")}
           >
             Invest Now
           </button>

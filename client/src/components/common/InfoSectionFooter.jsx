@@ -27,7 +27,7 @@ const InfoSectionFooter = ({
           <Link to={buttonLink}>
             <button
               style={{ color: buttonColor }}
-              className="bg-transparent border border-gray-400 font-medium py-3 px-8 rounded-md hover:bg-gray-100"
+              className="bg-transparent border border-gray-400 font-medium py-3 px-8 rounded-md hover:bg-white transition"
             >
               {buttonText}
             </button>
