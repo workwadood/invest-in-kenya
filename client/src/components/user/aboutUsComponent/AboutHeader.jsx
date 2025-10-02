@@ -2,7 +2,6 @@ import React from "react";
 import { Colors } from "../../../utils/Data";
 import { Link } from "react-router-dom";
 
-
 const AboutHeader = () => {
   return (
     <div
@@ -29,7 +28,13 @@ const AboutHeader = () => {
             sectors, fostering sustainable growth and prosperity for all.
           </p>
           <Link to="/opportunities">
-            <button className="px-5 sm:px-6 py-2 sm:py-3 border border-white rounded-full font-medium text-xs sm:text-sm md:text-base hover:bg-white hover:text-blue-600 transition-colors duration-300">
+            <button
+              className="px-5 sm:px-6 py-2 sm:py-3 border border-white rounded-full font-medium text-xs sm:text-sm md:text-base hover:bg-white transition-colors duration-300"
+              onMouseEnter={(e) =>
+                (e.currentTarget.style.color = Colors.primary)
+              }
+              onMouseLeave={(e) => (e.currentTarget.style.color = "white")}
+            >
               Discover Opportunities
             </button>
           </Link>

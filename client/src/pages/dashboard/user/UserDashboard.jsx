@@ -4,6 +4,7 @@ import Header from './Header';
 import DashboardContent from './DashboardContent';
 import NewsManagement from './NewsManagement';
 import Promotions from './Promotions';
+import Setting from './Setting';
 
 const UserDashboard = () => {
   const [activeTab, setActiveTab] = useState(() => {
@@ -30,6 +31,8 @@ const UserDashboard = () => {
         return <NewsManagement />;
       case 'Promotions': 
         return <Promotions />;
+      case 'Settings':
+        return <Setting />;
       default: 
         return <DashboardContent />;
     }
