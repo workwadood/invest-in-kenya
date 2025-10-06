@@ -1,22 +1,34 @@
-import React, { useState, useEffect } from 'react';
-import Sidebar from './Sidebar';
-import Header from './Header';
-import DashboardContent from './DashboardContent';
-import NewsManagement from './NewsManagement';
-import Promotions from './Promotions';
-import Setting from './Setting';
+import React, { useState, useEffect } from "react";
+import {
+  HiOutlineViewGrid as LayoutDashboard,
+  HiOutlineNewspaper as Newspaper,
+  HiOutlineLightningBolt as Rocket,
+  HiOutlineCog as CogIcon
+} from "react-icons/hi";
+import Sidebar from "./Sidebar";
+import Header from "./Header";
+import DashboardContent from "./DashboardContent";
+import NewsManagement from "./NewsManagement";
+import Promotions from "./Promotions";
+import Setting from "./Setting";
 
 const UserDashboard = () => {
   const [activeTab, setActiveTab] = useState(() => {
     // Check localStorage for previously active tab, fallback to Dashboard
-    return localStorage.getItem('activeTab') || 'Dashboard';
+    return localStorage.getItem("activeTab") || "Dashboard";
   });
 
   // Save activeTab to localStorage whenever it changes
   useEffect(() => {
-    localStorage.setItem('activeTab', activeTab);
+    localStorage.setItem("activeTab", activeTab);
   }, [activeTab]);
 
+  const userMenu = [
+    { name: "Dashboard", icon: LayoutDashboard },
+    { name: "News Management", icon: Newspaper },
+    { name: "Promotions", icon: Rocket },
+    { name: "Settings", icon: CogIcon },
+  ];
   const user = {
     name: "Rida Khan",
     email: "rida@example.com",
@@ -25,24 +37,31 @@ const UserDashboard = () => {
 
   const renderContent = () => {
     switch (activeTab) {
-      case 'Dashboard': 
+      case "Dashboard":
         return <DashboardContent />;
-      case 'News Management': 
+      case "News Management":
         return <NewsManagement />;
-      case 'Promotions': 
+      case "Promotions":
         return <Promotions />;
-      case 'Settings':
+      case "Settings":
         return <Setting />;
-      default: 
+      default:
         return <DashboardContent />;
     }
   };
 
   return (
     <div className="min-h-screen bg-gray-50 flex font-inter">
-      <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} />
+      <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} menuItems={userMenu} />
       <div className="flex-1 flex flex-col">
-        <Header title={activeTab} user={user} />
+        <Header
+          title="User Dashboard"
+          user={user}
+          menuItems={[
+            { label: "Logout", href: "/logout", color: "red" },
+          ]}
+        />
+
         {renderContent()}
       </div>
     </div>

@@ -1,9 +1,14 @@
-import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
-import '@fortawesome/fontawesome-free/css/all.min.css';
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  useLocation,
+} from "react-router-dom";
+import "@fortawesome/fontawesome-free/css/all.min.css";
 
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
-import ScrollToTop from "./components/layout/ScrollToTop"; 
+import ScrollToTop from "./components/layout/ScrollToTop";
 
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
@@ -33,10 +38,13 @@ import Disclaimer from "./components/layout/Disclaimer";
 import PartnershipsPage from "./components/layout/Partnerships";
 import UsefulLinksPage from "./components/layout/UsefulLinksPage";
 import UserDashboard from "./pages/dashboard/user/UserDashboard";
+import AdminDashboard from "./pages/dashboard/admin/AdminDashboard";
 
 function AppWrapper() {
   const location = useLocation();
-  const hideLayout = location.pathname === "/user-dashboard"; // hide navbar/footer on this path
+  const hideLayout =
+    location.pathname === "/user-dashboard" ||
+    location.pathname === "/admin-dashboard";
 
   return (
     <>
@@ -58,7 +66,10 @@ function AppWrapper() {
 
           <Route path="/regions" element={<Regions />} />
           <Route path="/regions/:id" element={<RegionDetail />} />
-          <Route path="/regions/:regionId/counties/:countyName" element={<CountyInfoPage />} />
+          <Route
+            path="/regions/:regionId/counties/:countyName"
+            element={<CountyInfoPage />}
+          />
 
           <Route path="/contact-us" element={<ContactUs />} />
           <Route path="/login" element={<Login />} />
@@ -72,6 +83,7 @@ function AppWrapper() {
           <Route path="/government-services" element={<GovernmentServices />} />
 
           <Route path="/user-dashboard" element={<UserDashboard />} />
+          <Route path="/admin-dashboard" element={<AdminDashboard />} />
         </Routes>
       </div>
       {!hideLayout && <Footer />}

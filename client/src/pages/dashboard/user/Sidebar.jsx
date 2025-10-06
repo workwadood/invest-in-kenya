@@ -1,25 +1,10 @@
-// Sidebar.jsx
 import React, { useState } from "react";
-import {
-  HiOutlineViewGrid as LayoutDashboard,
-  HiOutlineNewspaper as Newspaper,
-  HiOutlineLightningBolt as Rocket,
-  HiOutlineCog as CogIcon, // ⚙️ Settings Icon
-  HiOutlineMenu as MenuIcon,
-  HiOutlineX as CloseIcon,
-} from "react-icons/hi";
+import { HiOutlineMenu as MenuIcon, HiOutlineX as CloseIcon } from "react-icons/hi";
 import { Colors } from "../../../utils/Data";
 import logo from "../../../assets/logo/LOGO.png";
 
-const Sidebar = ({ activeTab, setActiveTab }) => {
+const Sidebar = ({ activeTab, setActiveTab, menuItems }) => {
   const [isOpen, setIsOpen] = useState(false);
-
-  const menuItems = [
-    { name: "Dashboard", icon: LayoutDashboard },
-    { name: "News Management", icon: Newspaper },
-    { name: "Promotions", icon: Rocket },
-    { name: "Settings", icon: CogIcon }, // 👈 Added at the end
-  ];
 
   return (
     <>
