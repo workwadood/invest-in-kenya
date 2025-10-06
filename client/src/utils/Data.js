@@ -8,6 +8,7 @@ import {
   IoNutritionOutline,
   IoBusinessOutline,
 } from "react-icons/io5";
+import { HiOutlineDocumentText, HiOutlineUsers } from "react-icons/hi";
 import {
   FaStethoscope,
   FaPlane,
@@ -24,16 +25,9 @@ import {
   FaIndustry,
   FaHardHat,
   FaCity,
+  FaRocket, FaDollarSign,
   FaBuilding, FaFileAlt, FaBalanceScale, FaLandmark, FaMapMarkedAlt, FaHandshake, FaChartLine, FaGavel, FaGift, FaUsers, FaRoad
 } from "react-icons/fa";
-// import {
-//   FiBriefcase,
-//   FiBookOpen,
-//   FiCpu,
-//   FiMapPin,
-//   FiTrendingUp,
-//   FiHeart,
-// } from "react-icons/fi";
 
 import NorthernRegionImage from "../assets/images/NorthRegion.avif";
 import NairobiRegionImage from "../assets/images/NairobiRegion.avif";
@@ -5534,4 +5528,307 @@ export const settingsCardsData = [
     change: "-3% from last week",
     icon: "DollarSign",
   },
+];
+
+export const AdminstatsData = [
+  { title: "Pending News", value: 17, icon: HiOutlineDocumentText },
+  { title: "Pending Promotions", value: 8, icon: FaRocket },
+  { title: "Total Users", value: 851, icon: HiOutlineUsers },
+  { title: "Published News", value: 17, icon: HiOutlineDocumentText },
+  { title: "Published Promotions", value: 8, icon: FaRocket },
+  { title: "Total Investments", value: 851, icon: FaDollarSign },
+];
+
+export const pendingItemsData = [
+  { text: "New investment opportunity 'Nairobi Tech Hub' added.", time: "2 hours ago", type: "Investment" },
+  { text: "Promotion 'Export Ready Program' is pending approval.", time: "3 days ago", type: "Promotion" },
+  { text: "System update completed successfully.", time: "2 weeks ago", type: "System" },
+];
+
+//admin 
+// News List Data
+export const newsListData = [
+  {
+    id: 1,
+    title: "Kenya launches new Tech Investment Program",
+    author: "John Doe",
+    date: "Oct 2, 2025",
+    category: "Technology",
+    description:
+      "Kenya has launched a new tech investment initiative aimed at supporting emerging startups focused on AI and automation.",
+    submittedBy: "John Doe",
+    status: "Pending",
+    media: [
+      { type: "image", src: "/assets/news/tech-program.jpg" },
+      { type: "video", src: "/assets/news/tech-video.mp4" },
+    ],
+  },
+  {
+    id: 2,
+    title: "Startup Expo 2025 announced in Nairobi",
+    author: "Jane Smith",
+    date: "Sep 30, 2025",
+    category: "Business",
+    description:
+      "Nairobi will host Startup Expo 2025, bringing together over 200 startups and 100 investors from across Africa.",
+    submittedBy: "Jane Smith",
+    status: "Pending",
+    media: [{ type: "image", src: "/assets/news/startup-expo.jpg" }],
+  },
+  {
+    id: 3,
+    title: "New tax policies for foreign investors",
+    author: "Michael Lee",
+    date: "Sep 25, 2025",
+    category: "Finance",
+    description:
+      "Kenya has introduced new tax reforms to make it easier for foreign investors to operate in the country.",
+    submittedBy: "Michael Lee",
+    status: "Pending",
+    media: [{ type: "image", src: "/assets/news/tax-policy.jpg" }],
+  },
+  {
+    id: 4,
+    title: "East Africa trade agreements update",
+    author: "Admin",
+    date: "Sep 20, 2025",
+    category: "Trade",
+    description:
+      "The East African Community has announced updates to trade agreements to boost cross-border commerce.",
+    submittedBy: "Admin",
+    status: "Approved",
+    media: [{ type: "image", src: "/assets/news/trade-update.jpg" }],
+  },
+  {
+    id: 5,
+    title: "Kenya partners with global AI firms",
+    author: "Sarah Connor",
+    date: "Sep 18, 2025",
+    category: "AI",
+    description:
+      "Kenya's government partners with global AI leaders to develop machine learning programs in public education.",
+    submittedBy: "Sarah Connor",
+    status: "Pending",
+    media: [
+      { type: "image", src: "/assets/news/ai-partnership.jpg" },
+      { type: "video", src: "/assets/news/ai-collab.mp4" },
+    ],
+  },
+  {
+    id: 6,
+    title: "Green energy startups gain funding boost",
+    author: "David Kim",
+    date: "Sep 15, 2025",
+    category: "Environment",
+    description:
+      "Several green energy startups across Kenya have received government-backed funding to accelerate sustainability projects.",
+    submittedBy: "David Kim",
+    status: "Rejected",
+    media: [{ type: "image", src: "/assets/news/green-energy.jpg" }],
+  },
+  {
+    id: 7,
+    title: "Nairobi fintech firms expand to West Africa",
+    author: "Emily Wang",
+    date: "Sep 12, 2025",
+    category: "Finance",
+    description:
+      "Nairobi-based fintech firms are expanding their operations to Nigeria and Ghana as part of a major growth strategy.",
+    submittedBy: "Emily Wang",
+    status: "Approved",
+    media: [{ type: "image", src: "/assets/news/fintech.jpg" }],
+  },
+  {
+    id: 8,
+    title: "Kenya’s digital currency pilot launches",
+    author: "Mark Brown",
+    date: "Sep 10, 2025",
+    category: "Fintech",
+    description:
+      "The Central Bank of Kenya has officially launched its pilot project for a government-backed digital currency.",
+    submittedBy: "Mark Brown",
+    status: "Pending",
+    media: [
+      { type: "image", src: "/assets/news/digital-currency.jpg" },
+      { type: "video", src: "/assets/news/digital-currency-demo.mp4" },
+    ],
+  },
+  {
+    id: 9,
+    title: "African startups secure record investments",
+    author: "Alice Johnson",
+    date: "Sep 8, 2025",
+    category: "Business",
+    description:
+      "African startups have collectively secured a record $2 billion in venture capital funding this quarter.",
+    submittedBy: "Alice Johnson",
+    status: "Approved",
+    media: [{ type: "image", src: "/assets/news/investments.jpg" }],
+  },
+  {
+    id: 10,
+    title: "Kenya opens new innovation hubs in rural areas",
+    author: "Robert Wilson",
+    date: "Sep 5, 2025",
+    category: "Innovation",
+    description:
+      "Kenya’s government has opened new innovation hubs in rural regions to empower young entrepreneurs.",
+    submittedBy: "Robert Wilson",
+    status: "Pending",
+    media: [{ type: "image", src: "/assets/news/innovation-hub.jpg" }],
+  },
+];
+
+
+export const businessPromotionData = [
+  {
+    id: 1,
+    title: "Export Readiness Program",
+    company: "Global Trade Co.",
+    date: "Oct 1, 2025",
+    status: "Pending",
+    validFrom: "Oct 5, 2025",
+    validTo: "Dec 31, 2025",
+    details:
+      "A nationwide initiative to prepare SMEs for global market expansion through export training, mentorship, and trade opportunities.",
+    investmentAsk: "$25,000",
+    media: [
+      { type: "image", src: "/assets/promo1.jpg" },
+      { type: "video", src: "/assets/promo1.mp4" },
+    ],
+  },
+  {
+    id: 2,
+    title: "SME Digital Transformation",
+    company: "Tech Solutions Ltd",
+    date: "Sep 28, 2025",
+    status: "Approved",
+    validFrom: "Oct 1, 2025",
+    validTo: "Nov 30, 2025",
+    details:
+      "Empowering small and medium enterprises to adopt cloud computing, digital payment systems, and modern ERP solutions.",
+    investmentAsk: "$40,000",
+    media: [{ type: "image", src: "/assets/promo2.jpg" }],
+  },
+  {
+    id: 3,
+    title: "Green Energy Initiative Fund",
+    company: "Eco Ventures",
+    date: "Sep 25, 2025",
+    status: "Pending",
+    validFrom: "Sep 28, 2025",
+    validTo: "Dec 15, 2025",
+    details:
+      "A sustainability project focused on promoting clean energy solutions across rural areas through solar micro-grids.",
+    investmentAsk: "$50,000",
+    media: [
+      { type: "image", src: "/assets/promo3.jpg" },
+      { type: "image", src: "/assets/promo4.jpg" },
+    ],
+  },
+  {
+    id: 4,
+    title: "Agri-Tech Startup Challenge",
+    company: "Agro Innovations",
+    date: "Sep 20, 2025",
+    status: "Rejected",
+    validFrom: "Sep 25, 2025",
+    validTo: "Oct 30, 2025",
+    details:
+      "Competition for innovative Agri-Tech startups to present smart farming solutions for sustainable food production.",
+    investmentAsk: "$15,000",
+    media: [{ type: "image", src: "/assets/promo5.jpg" }],
+  },
+  {
+    id: 5,
+    title: "FinTech Accelerator Cohort 3",
+    company: "Nexus Capital",
+    date: "Sep 15, 2025",
+    status: "Pending",
+    validFrom: "Sep 20, 2025",
+    validTo: "Dec 10, 2025",
+    details:
+      "An accelerator program helping FinTech startups with mentorship, seed funding, and networking opportunities.",
+    investmentAsk: "$30,000",
+    media: [{ type: "image", src: "/assets/promo6.jpg" }],
+  },
+  {
+    id: 6,
+    title: "Women in Business Mentorship",
+    company: "Empower Foundation",
+    date: "Sep 10, 2025",
+    status: "Pending",
+    validFrom: "Sep 12, 2025",
+    validTo: "Dec 1, 2025",
+    details:
+      "A mentorship initiative designed to help women entrepreneurs develop leadership, financial, and marketing skills.",
+    investmentAsk: "$20,000",
+    media: [{ type: "image", src: "/assets/promo7.jpg" }],
+  },
+  {
+    id: 7,
+    title: "Infrastructure Bond Offering",
+    company: "National Bank",
+    date: "Sep 5, 2025",
+    status: "Pending",
+    validFrom: "Sep 6, 2025",
+    validTo: "Nov 30, 2025",
+    details:
+      "A major bond program aimed at funding national infrastructure projects, open for institutional investors.",
+    investmentAsk: "$100,000",
+    media: [{ type: "image", src: "/assets/promo8.jpg" }],
+  },
+  {
+    id: 8,
+    title: "Tourism Marketing Campaign",
+    company: "Coastline Resorts",
+    date: "Sep 1, 2025",
+    status: "Approved",
+    validFrom: "Sep 3, 2025",
+    validTo: "Nov 30, 2025",
+    details:
+      "Marketing campaign promoting Kenya’s coastal tourism destinations through international digital media.",
+    investmentAsk: "$35,000",
+    media: [{ type: "image", src: "/assets/promo9.jpg" }],
+  },
+  {
+    id: 9,
+    title: "HealthTech Pilot Program",
+    company: "MedCare Systems",
+    date: "Aug 28, 2025",
+    status: "Pending",
+    validFrom: "Sep 1, 2025",
+    validTo: "Nov 15, 2025",
+    details:
+      "Pilot project introducing AI-driven healthcare monitoring devices in community clinics.",
+    investmentAsk: "$45,000",
+    media: [{ type: "video", src: "/assets/promo10.mp4" }],
+  },
+  {
+    id: 10,
+    title: "Artisan Craft Export Subsidy",
+    company: "Creative Hub",
+    date: "Aug 20, 2025",
+    status: "Pending",
+    validFrom: "Aug 25, 2025",
+    validTo: "Dec 31, 2025",
+    details:
+      "Government-backed program offering export incentives and branding support for local artisans.",
+    investmentAsk: "$18,000",
+    media: [{ type: "image", src: "/assets/promo11.jpg" }],
+  },
+];
+
+
+export const initialUsers = [
+  { id: 1, name: "John Doe", email: "john@example.com", role: "User", status: "Active" },
+  { id: 2, name: "Jane Smith", email: "jane@example.com", role: "Admin", status: "Active" },
+  { id: 3, name: "Michael Lee", email: "michael@example.com", role: "User", status: "Blocked" },
+  { id: 4, name: "Emily Davis", email: "emily@example.com", role: "User", status: "Active" },
+  { id: 5, name: "David Wilson", email: "david@example.com", role: "Admin", status: "Blocked" },
+  { id: 6, name: "Sophia Brown", email: "sophia@example.com", role: "User", status: "Active" },
+  { id: 7, name: "James Johnson", email: "james@example.com", role: "User", status: "Active" },
+  { id: 8, name: "David Wilson", email: "david@example.com", role: "Admin", status: "Blocked" },
+  { id: 9, name: "Sophia Brown", email: "sophia@example.com", role: "User", status: "Active" },
+  { id: 10, name: "James Johnson", email: "james@example.com", role: "User", status: "Active" },
 ];
