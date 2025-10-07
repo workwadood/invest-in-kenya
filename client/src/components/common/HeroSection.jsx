@@ -1,15 +1,20 @@
 import { Link } from "react-router-dom";
 import { Colors } from "../../utils/Data";
 
-const HeroSection = ({ 
-  title, 
-  subtitle, 
-  buttonText, 
-  buttonLink, 
-  textColor = "text-white" 
+const HeroSection = ({
+  title,
+  subtitle,
+  buttonText,
+  buttonLink,
+  textColor = "text-white",
 }) => {
   return (
-    <section style={{ backgroundColor: Colors.primary }} className={`py-20 text-center`}>
+    <section
+      style={{
+        background: `linear-gradient(to right, #b54737, #3e603e)`,
+      }}
+      className="py-20 text-center"
+    >
       <div className="max-w-4xl mx-auto px-6">
         {/* Title */}
         <h1 className={`text-3xl md:text-5xl font-bold ${textColor}`}>
