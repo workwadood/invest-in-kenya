@@ -45,8 +45,8 @@ const LatestNewsSection = () => {
           <button
             style={{ backgroundColor: Colors.primary }}
             className="text-white text-sm font-semibold px-4 py-2 rounded focus:outline-none focus:ring-2"
-            onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#377fc0")}
-            onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = Colors.primary)}
+           
+            
             onClick={() => {
               navigate(`/live-news`);
             }}
