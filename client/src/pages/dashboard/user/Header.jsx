@@ -8,7 +8,7 @@ const Colors = {
 };
 
 // Dropdown Component
-const UserDropdown = ({ user }) => (
+const UserDropdown = ({ user, menuItems }) => (
   <div
     className="
       absolute right-0 mt-3 w-60 
@@ -29,23 +29,28 @@ const UserDropdown = ({ user }) => (
     </div>
 
     <nav className="mt-3 space-y-1">
-      <a
-        href="/logout"
-        className="block px-3 py-2 text-sm font-medium text-red-600 rounded-lg hover:bg-red-50 transition duration-150 text-center sm:text-left"
-      >
-        Sign Out
-      </a>
+      {menuItems?.map((item, idx) => (
+        <a
+          key={idx}
+          href={item.href}
+          className={`block px-3 py-2 text-sm font-medium rounded-lg transition duration-150 text-center sm:text-left 
+            ${item.color === "red" 
+              ? "text-red-600 hover:bg-red-50" 
+              : "text-gray-700 hover:bg-gray-50"}`}
+        >
+          {item.label}
+        </a>
+      ))}
     </nav>
   </div>
 );
 
-const Header = ({ title, user }) => {
+const Header = ({ title, user, menuItems }) => {
   const [open, setOpen] = useState(false);
   const dropdownRef = useRef(null);
 
   const toggleDropdown = () => setOpen(!open);
 
-  // Close dropdown on outside click
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
@@ -54,9 +59,7 @@ const Header = ({ title, user }) => {
     };
 
     document.addEventListener("mousedown", handleClickOutside);
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   const avatarUrl =
@@ -67,56 +70,50 @@ const Header = ({ title, user }) => {
 
   return (
     <header
-    className="
-      p-3 px-4 sm:p-4 sm:px-8 
-      bg-white shadow-lg sticky top-0 z-10 
-      flex flex-col items-center 
-      xl:flex-row xl:justify-between xl:items-center
-      border-b border-gray-100
-    "
-  >
-    {/* Page Title */}
-    <h1
       className="
-        text-center text-base font-bold text-gray-900 tracking-tight
-        md:text-center
-        lg:text-center
-        xl:text-left xl:text-2xl xl:font-extrabold
+        p-3 px-4 sm:p-4 sm:px-8 
+        bg-white shadow-lg sticky top-0 z-10 
+        flex flex-col items-center 
+        xl:flex-row xl:justify-between xl:items-center
+        border-b border-gray-100
       "
     >
-      {title}
-    </h1>
-  
-    {/* Avatar */}
-    {user && (
-      <div
+      {/* Page Title */}
+      <h1
         className="
-          relative flex justify-center mt-3 xl:mt-0 xl:justify-end
+          text-center text-base font-bold text-gray-900 tracking-tight
+          md:text-center lg:text-center
+          xl:text-left xl:text-2xl xl:font-extrabold
         "
-        ref={dropdownRef}
       >
-        <button
-          onClick={toggleDropdown}
-          className={`
-            p-0.5 rounded-full transition-all duration-300 
-            ring-2 ring-offset-2 hover:ring-offset-4
-            ${open ? "ring-blue-600" : "ring-gray-300"}
-          `}
-          aria-expanded={open}
-          aria-controls="user-dropdown-menu"
+        {title}
+      </h1>
+
+      {/* Avatar */}
+      {user && (
+        <div
+          className="relative flex justify-center mt-3 xl:mt-0 xl:justify-end"
+          ref={dropdownRef}
         >
-          <img
-            src={avatarUrl}
-            alt={user.name}
-            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover"
-          />
-        </button>
-  
-        {open && <UserDropdown user={user} />}
-      </div>
-    )}
-  </header>
-  
+          <button
+            onClick={toggleDropdown}
+            className={`
+              p-0.5 rounded-full transition-all duration-300 
+              ring-2 ring-offset-2 hover:ring-offset-4
+              ${open ? "ring-blue-600" : "ring-gray-300"}
+            `}
+          >
+            <img
+              src={avatarUrl}
+              alt={user.name}
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover"
+            />
+          </button>
+
+          {open && <UserDropdown user={user} menuItems={menuItems} />}
+        </div>
+      )}
+    </header>
   );
 };
 
