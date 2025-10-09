@@ -1,4 +1,4 @@
-import heroBg from "../../../assets/images/kenyabg.png";
+import heroBg from "../../../assets/images/kenyaBg.png";
 import { Colors } from "../../../utils/Data";
 import { useNavigate } from "react-router-dom";
 
