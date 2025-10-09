@@ -14,7 +14,7 @@ const NewsCard = ({ img, title, description, date, idx }) => {
           <span>{date}</span>
           <button
             onClick={() => navigate(`/news/${idx}`)}
-            className="inline-flex items-center text-sm font-semibold text-gray-900 hover:text-blue-600 focus:outline-none"
+            className="inline-flex items-center text-sm font-semibold text-gray-900 focus:outline-none"
           >
             Read more
             <svg

@@ -191,7 +191,7 @@ const SignUp = () => {
           style={{
             borderTopLeftRadius: "100% 100%",
             borderBottomLeftRadius: "100% 100%",
-            backgroundColor: Colors.primary,
+            background: `linear-gradient(to bottom, #b54737 5%, #3e603e 90%)`,
           }}
         ></div>
       </div>

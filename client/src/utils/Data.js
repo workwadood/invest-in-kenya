@@ -48,12 +48,15 @@ export const navbarLinks = [
 ];
 
 export const Colors = {
-  primary: "#6097D4",
-  dark: "#2E5B9A",
-  light: "#A7C8F0",
-  hover: "hover:text-[#6097D4]", // sirf hover pe primary blue
-  ring: "focus:ring-[#6097D4]", // input focus ring
+  primary: "#006400", // Green (main)
+  dark: "#000000", // Black
+  light: "#FFFFFF", // White
+  red: "#BB2025", // Red
+  gold: "#D4AF37", // Gold (for highlights/premium branding)
+  hover: "hover:text-[#006400]", // hover pe green
+  ring: "focus:ring-[#006400]", // input focus ring green
 };
+
 //Regions
 export const regions = [
   "All Regions",
