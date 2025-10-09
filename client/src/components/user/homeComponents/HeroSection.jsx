@@ -14,7 +14,7 @@ const HeroSection = () => {
         backgroundPosition: "center",
       }}
     >
-      {/* ✅ Overlay (Responsive only on Mobile) */}
+     
       <div
         className="absolute left-0 right-0 flex"
         style={{
@@ -107,7 +107,7 @@ const HeroSection = () => {
           <button
             onClick={() => navigate("/opportunities")}
             className="
-              max-w-xs w-20px sm:w-auto                              /* ⚡️ MOBILE CHANGE: Added max-w-xs to limit mobile width */
+              max-w-xs w-20px sm:w-auto                             
               px-3 py-2 sm:px-6 sm:py-3 
               text-xs sm:text-base 
               bg-white text-black 
@@ -123,7 +123,7 @@ const HeroSection = () => {
           <button
             onClick={() => navigate("/invest-in-kenya")}
             className="
-              max-w-xs w-20px sm:w-auto                              /* ⚡️ MOBILE CHANGE: Added max-w-xs to limit mobile width */
+              max-w-xs w-20px sm:w-auto                            
               px-3 py-2 sm:px-6 sm:py-3 
               text-xs sm:text-base 
               border border-white text-white 

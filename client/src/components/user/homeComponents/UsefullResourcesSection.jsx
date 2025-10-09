@@ -1,8 +1,7 @@
 import React from "react";
 import { resourceCards, Colors } from "../../../utils/Data";
-import ResourceCard from "../../common/cards/ResourceCard";
+import ResourceCard from "../../cards/user/ResourceCard";
 import { Link } from "react-router-dom";
-
 
 const UsefullResourceSection = () => {
   // Separate first three cards and the last "Explore" section
