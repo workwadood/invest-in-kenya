@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import OpportunityCard from "../../common/cards/OpportunityCard";
+import OpportunityCard from "../../cards/user/OpportunityCard";
 import {
   opportunitiesData,
   categories,

@@ -8,7 +8,10 @@ const TermsOfUseChanges = () => {
       <div className="max-w-7xl mx-auto rounded-xl p-8 border border-green-300 shadow-sm">
         <div className="flex items-center mb-8">
           {/* React Icon */}
-          <FiClock className="h-10 w-10 mr-4" style={{ color: Colors.primary }} />
+          <FiClock
+            className="h-10 w-10 mr-4"
+            style={{ color: Colors.primary }}
+          />
           <h2 className="text-3xl font-bold text-gray-800">
             Changes to Terms of Use
           </h2>

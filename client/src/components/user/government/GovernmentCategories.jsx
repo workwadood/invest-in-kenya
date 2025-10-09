@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 import { categoriesData, Colors } from "../../../utils/Data";
 
 const GovernmentCategories = () => {
@@ -29,7 +29,9 @@ const GovernmentCategories = () => {
                       <h3 className="text-lg font-semibold text-gray-900">
                         {item.title}
                       </h3>
-                      <p className="text-sm text-gray-700">{item.description}</p>
+                      <p className="text-sm text-gray-700">
+                        {item.description}
+                      </p>
                     </div>
                   </div>
                 ))}

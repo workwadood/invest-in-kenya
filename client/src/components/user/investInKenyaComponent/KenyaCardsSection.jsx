@@ -1,5 +1,5 @@
 import React from "react";
-import Card from "../../common/cards/QuickLinkCard"; // Adjust the import path as needed
+import Card from "../../cards/user/QuickLinkCard"; // Adjust the import path as needed
 
 import { cardData } from "../../../utils/Data";
 

@@ -9,23 +9,25 @@ import {
   Tooltip,
   Legend,
 } from "chart.js";
-import { enrollmentData, statsData, Colors, chartLabels, chartOptions } from "../../../utils/Data";
+import {
+  enrollmentData,
+  statsData,
+  Colors,
+  chartLabels,
+  chartOptions,
+  chartData,
+} from "../../../utils/Data";
 
-ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
+ChartJS.register(
+  CategoryScale,
+  LinearScale,
+  BarElement,
+  Title,
+  Tooltip,
+  Legend
+);
 
 const KeyEducationSection = ({ selectedRegion }) => {
-  const chartData = {
-    labels: chartLabels,
-    datasets: [
-      {
-        label: "Enrollment Overview",
-        data: enrollmentData[selectedRegion] || enrollmentData["All Regions"],
-        backgroundColor: Colors.primary,
-        borderRadius: 8,
-      },
-    ],
-  };
-
   const stats = statsData[selectedRegion] || statsData["All Regions"];
 
   return (

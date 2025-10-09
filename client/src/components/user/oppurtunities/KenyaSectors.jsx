@@ -2,9 +2,9 @@
 import React, { useState } from "react";
 import { sectorData, Colors } from "../../../utils/Data";
 import { regions } from "../../../utils/Data";
-import SectorCard from "../../common/cards/SectorCard";
+import SectorCard from "../../cards/user/SectorCard";
 import { Link } from "react-router-dom";
-import { FiChevronDown } from "react-icons/fi"; // ✅ React Icon for dropdown
+import { FiChevronDown } from "react-icons/fi"; 
 
 const KenyaSectors = () => {
   const [open, setOpen] = useState(false);

@@ -1,7 +1,7 @@
 // FocusArea.jsx
 import React from "react";
 import { areas } from "../../../utils/Data";
-import FocusAreaCard from "../../../components/common/cards/FocusAreaCard";
+import FocusAreaCard from "../../cards/user/FocusAreaCard";
 
 export const FocusArea = () => {
   const handleExploreClick = (area) => {

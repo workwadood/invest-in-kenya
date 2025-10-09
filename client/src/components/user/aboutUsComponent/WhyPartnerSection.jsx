@@ -1,7 +1,7 @@
 // WhyPartner.jsx
 import React from "react";
 import { reasons, Colors } from "../../../utils/Data";
-import * as FiIcons from "react-icons/fi"; 
+import * as FiIcons from "react-icons/fi";
 
 const iconMap = {
   Building: FiIcons.FiLayers,
