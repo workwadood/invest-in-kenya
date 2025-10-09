@@ -98,7 +98,7 @@ const ContactUs = () => {
       {/* Hero Section */}
       <div
         className="relative text-white py-24 px-4 sm:px-6 lg:px-8"
-        style={{ backgroundColor: Colors.primary }}
+        style={{  background: `linear-gradient(to right, #b54737, #3e603e)`, }}
       >
         <div className="relative max-w-3xl mx-auto text-center">
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-4">

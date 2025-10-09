@@ -6,7 +6,7 @@ import { Colors } from "../../utils/Data";
 const Footer = () => {
   return (
     <footer
-      style={{ backgroundColor: Colors.primary }}
+      style={{ background: `linear-gradient(to bottom, #b54737 5%, #3e603e 90%)`, }}
       className="text-white px-4 py-8 md:px-8 md:py-16"
     >
       <div className="max-w-7xl mx-auto px-6 sm:px-6 md:px-8 lg:px-1 py-3">

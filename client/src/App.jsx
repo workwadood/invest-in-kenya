@@ -42,15 +42,24 @@ import AdminDashboard from "./pages/dashboard/admin/AdminDashboard";
 
 function AppWrapper() {
   const location = useLocation();
+
   const hideLayout =
     location.pathname === "/user-dashboard" ||
     location.pathname === "/admin-dashboard";
+
+  const isHomePage = location.pathname === "/";
 
   return (
     <>
       <ScrollToTop />
       {!hideLayout && <Navbar />}
-      <div className={!hideLayout ? "mt-16 sm:mt-18 md:mt-22 lg:mt-24" : ""}>
+      <div
+        className={
+          !hideLayout && !isHomePage
+            ? "mt-16 sm:mt-18 md:mt-22 lg:mt-24"
+            : ""
+        }
+      >
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/invest-in-kenya" element={<InvestInKenya />} />
@@ -90,6 +99,7 @@ function AppWrapper() {
     </>
   );
 }
+
 
 function App() {
   return (

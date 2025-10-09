@@ -6,11 +6,11 @@ const AboutHeader = () => {
   return (
     <div
       className="flex justify-center items-center min-h-screen px-4 sm:px-6 md:px-8 py-6"
-      style={{ backgroundColor: Colors.primary }}
+      style={{ background: `linear-gradient(to bottom, #b54737 5%, #3e603e 90%)`, }}
     >
       <div
         className="rounded-3xl px-4 sm:px-6 md:px-8 py-6 flex flex-col lg:flex-row items-center space-y-8 lg:space-y-0 lg:space-x-12 max-w-7xl mx-auto"
-        style={{ backgroundColor: Colors.primary }}
+       
       >
         {/* Left Content Section */}
         <div className="flex-1 text-white text-center lg:text-left">
