@@ -1,27 +1,50 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { navbarLinks, Colors } from "../../../utils/Data";
 import logo from "../../../assets/logo/LOGO.png";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const menuRef = useRef(null);
+  const location = useLocation();
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (menuRef.current && !menuRef.current.contains(event.target)) {
+        setIsOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   return (
-    <nav className="w-full bg-white shadow-sm fixed top-0 left-0 z-50 ">
-      <div className="max-w-7xl mx-auto flex items-center justify-between py-3 px-6 lg:px-0">
-        {/* Logo */}
+    <nav className="w-full bg-white shadow-sm fixed top-0 left-0 z-50">
+      <div className="max-w-7xl mx-auto flex items-center justify-between py-3 px-4 sm:px-6 md:px-8 lg:px-0">
         <div className="flex">
-          <Link to="/" className="flex items-center space-x-2">
-            <img src={logo} alt="Kenya Logo" className="h-16 lg:h-18 w-auto" />
+          <Link className="flex items-center space-x-2">
+            <img
+              src={logo}
+              alt="Kenya Logo"
+              className="h-14 md:h-16 lg:h-18 w-auto"
+            />
           </Link>
         </div>
 
-        {/* Desktop Links (lg aur upar) */}
-        <ul className="hidden lg:flex space-x-6 xl:space-x-8 font-medium">
+        {/* Desktop Links */}
+        <ul className="hidden xl:flex space-x-6 xl:space-x-8 font-medium">
           {navbarLinks.map((link) => (
             <li key={link.id}>
-              <Link to={link.path} className={`transition ${Colors.hover}`}>
+              <Link
+                to={link.path}
+                style={
+                  location.pathname === link.path
+                    ? { backgroundColor: Colors.primary, color: "white", padding: "0.5rem 0.75rem", borderRadius: "0.375rem" }
+                    : {}
+                }
+                className={`transition ${location.pathname !== link.path ? Colors.hover : ""}`}
+              >
                 {link.title}
               </Link>
             </li>
@@ -29,7 +52,7 @@ const Navbar = () => {
         </ul>
 
         {/* Desktop Login + Sign Up */}
-        <div className="hidden lg:flex gap-3">
+        <div className="hidden xl:flex gap-3">
           <Link
             to="/login"
             style={{ backgroundColor: Colors.primary }}
@@ -45,31 +68,40 @@ const Navbar = () => {
           </Link>
         </div>
 
-        {/* Mobile + Tablet Menu Button */}
+        {/* Hamburger */}
         <button
-          className="lg:hidden p-2 text-gray-700"
+          className="xl:hidden p-2 text-gray-700"
           onClick={() => setIsOpen(!isOpen)}
         >
           {isOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
 
-      {/* Mobile + Tablet Menu */}
+      {/* Mobile Menu */}
       {isOpen && (
-        <div className="lg:hidden bg-white border-t border-gray-200 px-6 py-4 space-y-4">
+        <div
+          ref={menuRef}
+          className="xl:hidden bg-white border-t border-gray-200 px-6 py-4 space-y-4"
+        >
           {navbarLinks.map((link) => (
             <Link
               key={link.id}
               to={link.path}
-              className={`block text-gray-800 ${Colors.hover}`}
+              style={
+                location.pathname === link.path
+                  ? { backgroundColor: Colors.primary, color: "white", padding: "0.5rem 0.75rem", borderRadius: "0.375rem" }
+                  : {}
+              }
+              className={`block px-3 py-2 rounded-md transition duration-200 ${
+                location.pathname !== link.path ? "text-gray-800 hover:text-blue-600" : ""
+              }`}
               onClick={() => setIsOpen(false)}
             >
               {link.title}
             </Link>
           ))}
 
-          {/* Login + Sign Up on mobile + tablet */}
-          <div className="flex gap-3">
+          <div className="flex flex-col gap-3">
             <Link
               to="/login"
               style={{ backgroundColor: Colors.primary }}

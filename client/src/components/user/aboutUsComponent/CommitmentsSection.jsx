@@ -2,16 +2,15 @@ import React from "react";
 import { missionText, visionText, values, Colors } from "../../../utils/Data";
 import { FiLock, FiUsers, FiZap } from "react-icons/fi";
 
-// map string names to actual components
+
 const iconMap = {
   FiLock: <FiLock className="h-10 w-10" style={{ color: Colors.primary }} />,
   FiUsers: <FiUsers className="h-10 w-10" style={{ color: Colors.primary }} />,
   FiZap: <FiZap className="h-10 w-10" style={{ color: Colors.primary }} />,
 };
-
 const CommitmentsSection = () => {
   return (
-    <div className="bg-blue-50 py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
+    <div className="bg-gray-100 py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto text-center">
         <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 mb-8 sm:mb-12">
           Our Commitments & Core Values

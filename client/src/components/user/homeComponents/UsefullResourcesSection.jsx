@@ -4,14 +4,14 @@ import ResourceCard from "../../cards/user/ResourceCard";
 import { Link } from "react-router-dom";
 
 const UsefullResourceSection = () => {
-  // Separate first three cards and the last "Explore" section
+ 
   const mainResources = resourceCards.slice(0, 3);
   const exploreSection = resourceCards[3];
 
   return (
     <div className="max-w-7xl mx-auto px-6 sm:px-6 md:px-8 lg:px-1 py-3 mb-10">
       <div className="max-w-7xl mx-auto">
-        {/* Useful Resources Section */}
+      
         <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-8 sm:text-left">
           Useful Resources
         </h2>

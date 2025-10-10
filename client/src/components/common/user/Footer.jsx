@@ -1,41 +1,67 @@
-// Footer.jsx
 import React from "react";
 import { Link } from "react-router-dom";
 import { Colors } from "../../../utils/Data";
+import logo from "../../../assets/logo/LOGO.png";
+import {
+  FaFacebookF,
+  FaInstagram,
+  FaLinkedinIn,
+  FaTwitter,
+  FaGlobeAmericas,
+} from "react-icons/fa";
 
 const Footer = () => {
   return (
     <footer
-      style={{
-        background: `linear-gradient(to bottom, #b54737 5%, #3e603e 90%)`,
-      }}
-      className="text-white px-4 py-8 md:px-8 md:py-16"
+      style={{ backgroundColor: "#F9F9F9" }}
+      className="text-gray-800 px-4 md:px-8 py-8 md:py-16"
     >
-      <div className="max-w-7xl mx-auto px-6 sm:px-6 md:px-8 lg:px-1 py-3">
-        {/* Grid Layout */}
+      <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-8 mb-12">
           {/* Logo + Social Media */}
-          <div className="col-span-1 sm:col-span-2 md:col-span-1">
-            <div className="text-2xl md:text-3xl font-semibold mb-6">
-              INVEST
-              <br />
-              in Kenya
-            </div>
-            <div className="flex space-x-4 text-xl -ml-2 sm:flex md:hidden lg:flex">
-              <a href="#" aria-label="Facebook">
-                <i className="fab fa-facebook-f"></i>
+          <div className="col-span-1 sm:col-span-2 md:col-span-1 flex flex-col items-start">
+            <Link to="/" className="mb-6">
+              <img
+                src={logo}
+                alt="Invest in Kenya Logo"
+                className="h-16 md:h-20 lg:h-24 w-auto"
+              />
+            </Link>
+            <div className="flex space-x-4 text-xl text-gray-800">
+              <a
+                href="#"
+                aria-label="Facebook"
+                className="hover:text-blue-600 transition"
+              >
+                <FaFacebookF />
               </a>
-              <a href="#" aria-label="Instagram">
-                <i className="fab fa-instagram"></i>
+              <a
+                href="#"
+                aria-label="Instagram"
+                className="hover:text-pink-500 transition"
+              >
+                <FaInstagram />
               </a>
-              <a href="#" aria-label="LinkedIn">
-                <i className="fab fa-linkedin-in"></i>
+              <a
+                href="#"
+                aria-label="LinkedIn"
+                className="hover:text-blue-700 transition"
+              >
+                <FaLinkedinIn />
               </a>
-              <a href="#" aria-label="Twitter">
-                <i className="fab fa-twitter"></i>
+              <a
+                href="#"
+                aria-label="Twitter"
+                className="hover:text-blue-400 transition"
+              >
+                <FaTwitter />
               </a>
-              <a href="#" aria-label="Website">
-                <i className="fa-solid fa-earth-americas"></i>
+              <a
+                href="#"
+                aria-label="Website"
+                className="hover:text-green-600 transition"
+              >
+                <FaGlobeAmericas />
               </a>
             </div>
           </div>
@@ -43,24 +69,39 @@ const Footer = () => {
           {/* Quick Links */}
           <div>
             <h4 className="text-lg font-semibold mb-4">Quick Links</h4>
-            <ul className="space-y-2 text-sm text-gray-200">
+            <ul className="space-y-2 text-sm text-gray-700">
               <li>
-                <Link to="/">Home</Link>
+                <Link to="/" className="hover:text-primary transition">
+                  {/* Colors.primary */}Home
+                </Link>
               </li>
               <li>
-                <Link to="/live-news">News</Link>
+                <Link to="/live-news" className="hover:text-primary transition">
+                  News
+                </Link>
               </li>
               <li>
-                <Link to="/opportunities">Business</Link>
+                <Link
+                  to="/opportunities"
+                  className="hover:text-primary transition"
+                >
+                  Business
+                </Link>
               </li>
               <li>
-                <Link to="/education">Education</Link>
+                <Link to="/education" className="hover:text-primary transition">
+                  Education
+                </Link>
               </li>
               <li>
-                <Link to="/health">Health</Link>
+                <Link to="/health" className="hover:text-primary transition">
+                  Health
+                </Link>
               </li>
               <li>
-                <Link to="/regions">Regions</Link>
+                <Link to="/regions" className="hover:text-primary transition">
+                  Regions
+                </Link>
               </li>
             </ul>
           </div>
@@ -68,18 +109,35 @@ const Footer = () => {
           {/* Resources */}
           <div>
             <h4 className="text-lg font-semibold mb-4">Resources</h4>
-            <ul className="space-y-2 text-sm text-gray-200">
+            <ul className="space-y-2 text-sm text-gray-700">
               <li>
-                <Link to="/government-services">Government Services</Link>
+                <Link
+                  to="/government-services"
+                  className="hover:text-primary transition"
+                >
+                  Government Services
+                </Link>
               </li>
               <li>
-                <Link to="/invest-in-kenya">Invest in Kenya</Link>
+                <Link
+                  to="/invest-in-kenya"
+                  className="hover:text-primary transition"
+                >
+                  Invest in Kenya
+                </Link>
               </li>
               <li>
-                <Link to="/useful-links">Useful Links</Link>
+                <Link
+                  to="/useful-links"
+                  className="hover:text-primary transition"
+                >
+                  Useful Links
+                </Link>
               </li>
               <li>
-                <Link to="/faqs">FAQs</Link>
+                <Link to="/faqs" className="hover:text-primary transition">
+                  FAQs
+                </Link>
               </li>
             </ul>
           </div>
@@ -87,15 +145,30 @@ const Footer = () => {
           {/* Legal */}
           <div>
             <h4 className="text-lg font-semibold mb-4">Legal</h4>
-            <ul className="space-y-2 text-sm text-gray-200">
+            <ul className="space-y-2 text-sm text-gray-700">
               <li>
-                <Link to="/privacy-policy">Privacy Policy</Link>
+                <Link
+                  to="/privacy-policy"
+                  className="hover:text-primary transition"
+                >
+                  Privacy Policy
+                </Link>
               </li>
               <li>
-                <Link to="/terms-of-use">Terms & Conditions</Link>
+                <Link
+                  to="/terms-of-use"
+                  className="hover:text-primary transition"
+                >
+                  Terms & Conditions
+                </Link>
               </li>
               <li>
-                <Link to="/disclaimer">Disclaimer</Link>
+                <Link
+                  to="/disclaimer"
+                  className="hover:text-primary transition"
+                >
+                  Disclaimer
+                </Link>
               </li>
             </ul>
           </div>
@@ -103,23 +176,46 @@ const Footer = () => {
           {/* Contact */}
           <div>
             <h4 className="text-lg font-semibold mb-4">Contact</h4>
-            <ul className="space-y-2 text-sm text-gray-200">
+            <ul className="space-y-2 text-sm text-gray-700">
               <li>
-                <Link to="/contact-us">General Inquiries</Link>
+                <Link
+                  to="/contact-us"
+                  className="hover:text-primary transition"
+                >
+                  General Inquiries
+                </Link>
               </li>
               <li>
-                <Link to="/support">Support</Link>
+                <Link to="/support" className="hover:text-primary transition">
+                  Support
+                </Link>
               </li>
               <li>
-                <Link to="/partnerships">Partnerships</Link>
+                <Link
+                  to="/partnerships"
+                  className="hover:text-primary transition"
+                >
+                  Partnerships
+                </Link>
               </li>
             </ul>
           </div>
         </div>
 
         {/* Copyright */}
-        <div className="border-t border-gray-400 pt-6 text-center text-xs sm:text-sm text-gray-200 mt-8">
-          © 2025 Invest in Kenya. All rights reserved.
+        <div className="border-t border-gray-400 pt-6 flex flex-col sm:flex-row justify-between text-xs sm:text-sm text-gray-700 mt-8">
+          <span>© 2025 Invest in Kenya. All rights reserved.</span>
+          <div className="flex space-x-4 mt-2 sm:mt-0">
+            <Link
+              to="/privacy-policy"
+              className="hover:text-primary transition"
+            >
+              Privacy Policy
+            </Link>
+            <Link to="/terms-of-use" className="hover:text-primary transition">
+              Terms & Conditions
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

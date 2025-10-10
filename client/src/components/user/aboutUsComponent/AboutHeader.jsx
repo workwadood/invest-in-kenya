@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 const AboutHeader = () => {
   return (
     <div
-      className="flex justify-center items-center min-h-screen px-4 sm:px-6 md:px-8 py-6"
+      className="flex justify-center items-center  px-4 sm:px-6 md:px-8 py-6"
       style={{
         background: `linear-gradient(to bottom, #b54737 5%, #3e603e 90%)`,
       }}

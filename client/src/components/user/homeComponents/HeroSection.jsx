@@ -14,7 +14,6 @@ const HeroSection = () => {
         backgroundPosition: "center",
       }}
     >
-     
       <div
         className="absolute left-0 right-0 flex"
         style={{
@@ -24,14 +23,14 @@ const HeroSection = () => {
       >
         <div
           className="
-            absolute left-0 top-1/2 -translate-y-1/2 
-            w-[250vw] h-[210vw]
-            sm:w-[150vw] sm:h-[130vw]
-            md:w-3/4 md:h-[100vw]
-            lg:w-[200vw] lg:h-[60vw]
-            rounded-r-full -translate-x-2/3
-            transition-all duration-500 ease-in-out
-          "
+    absolute left-0 top-1/2 -translate-y-1/2 
+    w-[250vw] h-[210vw]          /* mobile default */
+    sm:w-[150vw] sm:h-[130vw]    /* small screens */
+    md:w-[250vw] md:h-[120vw]     /* tablet fix */
+    lg:w-[200vw] lg:h-[60vw]     /* desktop */
+    rounded-r-full -translate-x-2/3
+    transition-all duration-500 ease-in-out
+  "
           style={{
             background: `linear-gradient(to bottom, #b54737 10%, #3e603e 90%)`,
             zIndex: 0,
@@ -44,7 +43,7 @@ const HeroSection = () => {
       <div
         className="
           relative z-10 w-full 
-          px-4 sm:px-6 md:px-10 lg:px-34 
+          px-4 sm:px-6 md:px-10 lg:px-18 
           text-left text-white 
           flex flex-col justify-center
         "

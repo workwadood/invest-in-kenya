@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Colors, KenyaInfo } from "../../../utils/Data";
 
 const InfoSection = ({
-  bgColor = "bg-blue-50",
+  bgColor = "bg-gradient-to-b from-[#e6f3ea] to-[#cde8d5]",
   textColor = "text-gray-600",
 }) => {
   const [expanded, setExpanded] = useState(false);
