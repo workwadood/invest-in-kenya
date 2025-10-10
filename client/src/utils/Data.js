@@ -93,6 +93,14 @@ export const regions = [
   "Mountain Region",
   "Coast Region",
 ];
+export const REGION_DISPLAY_NAMES = {
+  northernregion: "Northern Region",
+  coastregion: "Coast Region",
+  lakeregion: "Lake Region",
+  riftvalleyregion: "Rift Valley Region",
+  nairobregion: "Nairobi Region",
+  mountainregion: "Mountain Region",
+};
 //LatestNews
 
 export const newsItems = [

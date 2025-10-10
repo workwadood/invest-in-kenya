@@ -15,7 +15,7 @@ const QuickLinksSection = () => {
             title={card.title}
             description={card.description}
             icon={card.icon}
-            to={card.path} // ab yahan direct "to" bhej rahe hain
+            to={card.path} 
           />
         ))}
       </div>

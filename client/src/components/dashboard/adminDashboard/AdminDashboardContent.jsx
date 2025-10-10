@@ -3,8 +3,8 @@ import { AdminstatsData, pendingItemsData, Colors } from "../../../utils/Data";
 
 const AdminDashboardContent = () => {
   return (
-    <div className="min-h-screen bg-gray-50 p-4 sm:p-6 md:p-8 lg:p-10">
-      {/* Page Title */}
+    <div className="min-h-screen bg-gray-50 p-4 sm:p-6 md:p-8 lg:p-10 transition-all duration-300">
+      {/* 🏷️ Page Title */}
       <h1 className="text-xl sm:text-2xl font-bold text-gray-800 mb-6 sm:mb-8 text-center sm:text-left">
         Admin Dashboard
       </h1>
@@ -14,7 +14,8 @@ const AdminDashboardContent = () => {
         {AdminstatsData.map((stat, index) => (
           <div
             key={index}
-            className="bg-white p-5 sm:p-6 rounded-2xl shadow-lg border border-gray-100 transform transition duration-300 hover:shadow-xl hover:scale-[1.02] cursor-pointer"
+            className="bg-white p-5 sm:p-6 rounded-2xl shadow-lg border border-gray-100 
+              transform transition-all duration-300 hover:shadow-xl hover:-translate-y-1 cursor-pointer"
           >
             <div className="flex items-center justify-between flex-wrap gap-3">
               {/* Icon */}
@@ -26,7 +27,7 @@ const AdminDashboardContent = () => {
               </div>
 
               {/* Value */}
-              <p className="text-2xl sm:text-3xl font-extrabold text-gray-800">
+              <p className="text-2xl sm:text-3xl font-extrabold text-gray-800 leading-tight">
                 {stat.value}
               </p>
             </div>
@@ -37,22 +38,24 @@ const AdminDashboardContent = () => {
         ))}
       </div>
 
-      {/* ⚡ Recent Pending Items */}
-      <div className="bg-white p-5 sm:p-8 rounded-2xl shadow-lg border border-gray-100">
+      {/* ⚡ Pending Items Section */}
+      <div className="bg-white p-5 sm:p-8 rounded-2xl shadow-lg border border-gray-100 transition-all duration-300">
         <h2 className="text-lg sm:text-xl font-bold text-gray-800 mb-5 sm:mb-6 text-center sm:text-left">
           Action Center & Recent Activity
         </h2>
 
         {pendingItemsData.length === 0 ? (
           <p className="text-gray-500 text-center py-6 text-sm sm:text-base">
-            🎉 No pending actions. Everything looks good!
+            🎉 No pending actions — everything looks great!
           </p>
         ) : (
           <div className="space-y-4">
             {pendingItemsData.map((item, index) => (
               <div
                 key={index}
-                className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-gray-100 pb-4 sm:py-4 last:border-0 last:pb-0"
+                className="flex flex-col sm:flex-row sm:items-center justify-between 
+                  border-b border-gray-100 pb-4 sm:py-4 last:border-0 last:pb-0
+                  hover:bg-gray-50 transition-all duration-200 rounded-lg"
               >
                 {/* Left Section */}
                 <div className="flex-1 min-w-0 pr-0 sm:pr-4 mb-3 sm:mb-0">
@@ -61,7 +64,7 @@ const AdminDashboardContent = () => {
                   </p>
                   <div className="flex flex-wrap items-center mt-1 gap-2">
                     <span
-                      className="text-xs font-semibold px-2.5 py-0.5 rounded-full"
+                      className="text-xs font-semibold px-2.5 py-0.5 rounded-full capitalize"
                       style={{
                         backgroundColor: Colors.light,
                         color: Colors.dark,
@@ -73,10 +76,11 @@ const AdminDashboardContent = () => {
                   </div>
                 </div>
 
-                {/* Right Section - Button */}
+                {/* Right Section */}
                 {item.type !== "System" && (
                   <button
-                    className="w-full sm:w-auto px-4 sm:px-5 py-2 text-xs sm:text-sm font-medium rounded-full shadow-md transition duration-200 transform hover:scale-[1.05] focus:outline-none"
+                    className="w-full sm:w-auto px-4 sm:px-5 py-2 text-xs sm:text-sm font-medium rounded-full shadow-md 
+                      transition-all duration-200 transform hover:scale-[1.05] hover:shadow-lg focus:outline-none"
                     style={{
                       backgroundColor: Colors.primary,
                       color: "#fff",

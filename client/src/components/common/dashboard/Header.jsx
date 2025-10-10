@@ -2,16 +2,20 @@ import React, { useState, useEffect, useRef } from "react";
 
 const UserDropdown = ({ user, menuItems }) => (
   <div
-    className="
-      absolute right-0 mt-3 w-60 
+    role="menu"
+    aria-label="User menu"
+    className={`
+      absolute right-0 mt-3 w-60 sm:w-64 
       bg-white border border-gray-100 rounded-xl shadow-2xl p-4 
-      transition-all z-50
-      sm:w-64
+      transition-all duration-200 ease-out z-50
       max-sm:w-[90vw] max-sm:right-2
-    "
+      animate-fadeIn
+    `}
   >
+    {/* Dropdown Arrow */}
     <div className="absolute top-[-6px] right-4 w-0 h-0 border-l-8 border-l-transparent border-r-8 border-r-transparent border-b-8 border-b-white shadow-md max-sm:hidden"></div>
 
+    {/* User Info */}
     <div className="text-center pb-3 border-b border-gray-100">
       <p className="text-base font-semibold text-gray-900 truncate">
         {user.name}
@@ -19,11 +23,13 @@ const UserDropdown = ({ user, menuItems }) => (
       <p className="text-xs text-gray-500 truncate">{user.email}</p>
     </div>
 
+    {/* Menu Items */}
     <nav className="mt-3 space-y-1">
       {menuItems?.map((item, idx) => (
         <a
           key={idx}
           href={item.href}
+          role="menuitem"
           className={`block px-3 py-2 text-sm font-medium rounded-lg transition duration-150 text-center sm:text-left 
             ${
               item.color === "red"
@@ -42,7 +48,7 @@ const Header = ({ title, user, menuItems }) => {
   const [open, setOpen] = useState(false);
   const dropdownRef = useRef(null);
 
-  const toggleDropdown = () => setOpen(!open);
+  const toggleDropdown = () => setOpen((prev) => !prev);
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -51,15 +57,24 @@ const Header = ({ title, user, menuItems }) => {
       }
     };
 
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
   }, []);
 
   const avatarUrl =
     user?.avatar ||
-    "https://ui-avatars.com/api/?name=" +
-      (user?.name || "User") +
-      "&background=random&color=fff";
+    `https://ui-avatars.com/api/?name=${encodeURIComponent(
+      user?.name || "User"
+    )}&background=random&color=fff`;
 
   return (
     <header
@@ -82,7 +97,7 @@ const Header = ({ title, user, menuItems }) => {
         {title}
       </h1>
 
-      {/* Avatar */}
+      {/* Avatar + Dropdown */}
       {user && (
         <div
           className="relative flex justify-center mt-3 xl:mt-0 xl:justify-end"
@@ -90,9 +105,12 @@ const Header = ({ title, user, menuItems }) => {
         >
           <button
             onClick={toggleDropdown}
+            aria-haspopup="menu"
+            aria-expanded={open}
+            aria-label="User menu"
             className={`
               p-0.5 rounded-full transition-all duration-300 
-              ring-2 ring-offset-2 hover:ring-offset-4
+              ring-2 ring-offset-2 hover:ring-offset-4 focus:outline-none
               ${open ? "ring-blue-600" : "ring-gray-300"}
             `}
           >
@@ -103,6 +121,7 @@ const Header = ({ title, user, menuItems }) => {
             />
           </button>
 
+          {/* Animated Dropdown */}
           {open && <UserDropdown user={user} menuItems={menuItems} />}
         </div>
       )}

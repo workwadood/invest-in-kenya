@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import NewsCard from "../../cards/user/LatestNewsCard"; // Adjust the import path as needed
+import NewsCard from "../../cards/user/LatestNewsCard";
 import { newsData, Colors, filterButtons } from "../../../utils/Data";
 
 const LatestInvestmentNewsSection = () => {
@@ -17,15 +17,15 @@ const LatestInvestmentNewsSection = () => {
           Latest Investment News
         </h2>
 
-        {/* 🔹 Filter Buttons */}
         <div className="mb-8">
-          {/* Mobile: horizontal scroll | Desktop/Tablet: normal flex-wrap */}
           <div className="flex gap-2 overflow-x-auto md:overflow-visible md:flex-wrap justify-start md:justify-center px-2 md:px-0 scrollbar-hide">
             {filterButtons.map((filter) => (
               <button
                 key={filter}
                 onClick={() => setActiveFilter(filter)}
-                className={`flex-shrink-0 py-2 px-6 rounded-full text-sm font-medium transition-colors duration-200 ease-in-out ${
+                className={`flex-shrink-0 py-2 px-6 rounded-full text-sm font-medium transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[${
+                  Colors.primary
+                }] ${
                   activeFilter === filter
                     ? "text-white"
                     : "bg-gray-200 text-gray-700 hover:bg-gray-300"
