@@ -1,6 +1,6 @@
 import React from "react";
 import { KeyOppurtunitiesSections } from "../../../utils/Data";
-import InfoCard from "../../common/cards/InfoCard";
+import InfoCard from "../../cards/user/InfoCard";
 
 const BusinessDataSection = ({ selectedRegion }) => {
   return (

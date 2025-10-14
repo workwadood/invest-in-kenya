@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { initiatives } from '../../../utils/Data';
+import React, { useState } from "react";
+import { initiatives } from "../../../utils/Data";
 
 const GovernmentInitiativeSection = () => {
   const [activeInitiative, setActiveInitiative] = useState(null);

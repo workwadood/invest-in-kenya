@@ -1,64 +1,97 @@
-import React from 'react';
-import { regionCountyData } from '../../../utils/Data';
+import React, { useCallback } from "react";
+import {
+  regionCountyData,
+  Colors,
+  REGION_DISPLAY_NAMES,
+} from "../../../utils/Data";
 
-const LeftPanel = ({ selectedRegion, setSelectedRegion, selectedCounty, setSelectedCounty }) => {
+const getRegionName = (key) => REGION_DISPLAY_NAMES[key] || key;
 
-  const getRegionName = (key) => {
-    switch (key) {
-      case 'northernregion': return 'Northern Region';
-      case 'coastregion': return 'Coast Region';
-      case 'lakeregion': return 'Lake Region';
-      case 'riftvalleyregion': return 'Rift Valley Region';
-      case 'nairobregion': return 'Nairobi Region';
-      case 'mountainregion': return 'Mountain Region';
-      default: return '';
-    }
-  };
+const LeftPanel = ({
+  selectedRegion,
+  setSelectedRegion,
+  selectedCounty,
+  setSelectedCounty,
+}) => {
+  const handleRegionClick = useCallback(
+    (region) => {
+      if (selectedRegion === region) {
+        setSelectedRegion(null);
+        setSelectedCounty(null);
+      } else {
+        setSelectedRegion(region);
+        setSelectedCounty(null);
+      }
+    },
+    [selectedRegion, setSelectedRegion, setSelectedCounty]
+  );
 
-  const handleRegionClick = (region) => {
-    // toggle region, reset county if region changes
-    if (selectedRegion === region) {
-      setSelectedRegion(null);
-      setSelectedCounty(null);
-    } else {
-      setSelectedRegion(region);
-      setSelectedCounty(null);
-    }
-  };
+  const handleCountyClick = useCallback(
+    (county) => {
+      setSelectedCounty(selectedCounty === county ? null : county);
+    },
+    [selectedCounty, setSelectedCounty]
+  );
 
   return (
-    <div className="bg-gray-100 p-6 rounded-3xl shadow-md min-w-[300px] max-w-sm h-full">
-      <h2 className="text-xl font-bold mb-6 text-gray-800 text-center">Select Region & County</h2>
-      {Object.keys(regionCountyData).map((regionKey) => (
-        <div key={regionKey} className="border-b border-gray-200 last:border-b-0">
-          <button
-            onClick={() => handleRegionClick(regionKey)}
-            className={`w-full flex justify-between items-center text-left py-4 font-medium transition-colors duration-200 ${
-              selectedRegion === regionKey ? 'text-blue-600 bg-gray-200' : 'text-gray-700 hover:text-blue-600'
-            }`}
-          >
-            {getRegionName(regionKey)}
-            <span>{selectedRegion === regionKey ? '-' : '+'}</span>
-          </button>
+    <div className="bg-white p-6 rounded-3xl shadow-xl min-w-[300px] max-w-sm h-full">
+      <h2 className="text-xl font-bold mb-6 text-gray-800 text-center">
+        Select Region & County
+      </h2>
+      <div className="space-y-1">
+        {Object.keys(regionCountyData).map((regionKey) => {
+          const isRegionSelected = selectedRegion === regionKey;
 
-          {/* Show counties only if this region is selected */}
-          {selectedRegion === regionKey && (
-            <div className="bg-white">
-              {regionCountyData[regionKey].map((county) => (
-                <button
-                  key={county}
-                  className={`w-full text-left pl-6 py-2 text-sm transition-colors duration-200 ${
-                    selectedCounty === county ? 'text-blue-600 font-semibold' : 'text-gray-600 hover:text-blue-600'
-                  }`}
-                  onClick={() => setSelectedCounty(county)}
-                >
-                  {county}
-                </button>
-              ))}
+          return (
+            <div
+              key={regionKey}
+              className="border border-gray-100 rounded-lg overflow-hidden"
+            >
+              {/* Region Button */}
+              <button
+                onClick={() => handleRegionClick(regionKey)}
+                style={{
+                  backgroundColor: isRegionSelected ? Colors.primary : "white",
+                  color: isRegionSelected ? "white" : "inherit",
+                }}
+                className={`w-full flex justify-between items-center text-left px-4 py-3 font-semibold transition-all duration-200 ${
+                  !isRegionSelected ? "text-gray-700 hover:bg-gray-50" : ""
+                }`}
+              >
+                {getRegionName(regionKey)}
+                <span className="text-lg font-normal ml-2">
+                  {isRegionSelected ? "−" : "+"}
+                </span>
+              </button>
+
+              {/* Counties List */}
+              {isRegionSelected && (
+                <div className="bg-gray-50/70 p-1">
+                  {regionCountyData[regionKey].map((county) => {
+                    const isCountySelected = selectedCounty === county;
+
+                    return (
+                      <button
+                        key={county}
+                        onClick={() => handleCountyClick(county)}
+                        style={{
+                          backgroundColor: isCountySelected
+                            ? `${Colors.primary}1A` // light tint
+                            : "transparent",
+                          color: isCountySelected ? Colors.primary : "#4B5563", // gray-600
+                        }}
+                        className="w-full text-left pl-8 pr-4 py-2 text-sm transition-colors duration-200 rounded-md block hover:bg-white hover:text-[var(--primary-color)]"
+                      >
+                        {county}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </div>
-          )}
-        </div>
-      ))}
+          );
+        })}
+      </div>
     </div>
   );
 };

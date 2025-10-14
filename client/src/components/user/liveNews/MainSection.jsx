@@ -1,19 +1,23 @@
-import React, { useState } from 'react';
-import Header from './HeaderSection';
-import LeftPanel from './LeftPanel';
-import RightPanel from './RightPanel';
-import { allContent } from '../../../utils/Data';
+import React, { useState } from "react";
+import Header from "./HeaderSection";
+import LeftPanel from "./LeftPanel";
+import RightPanel from "./RightPanel";
+import { allContent } from "../../../utils/Data";
 
 const MainSection = () => {
-  const [activeTab, setActiveTab] = useState('counties');
+  const [activeTab, setActiveTab] = useState("counties");
   const [selectedRegion, setSelectedRegion] = useState(null);
   const [selectedCounty, setSelectedCounty] = useState(null);
 
   // Filter logic: by tab, region, and county
-  const filteredContent = allContent.filter(item => {
-    const tabMatch = activeTab === 'counties' || item.category === activeTab;
-    const regionMatch = !selectedRegion || item.region.toLowerCase() === selectedRegion.toLowerCase();
-    const countyMatch = !selectedCounty || item.county?.toLowerCase() === selectedCounty.toLowerCase();
+  const filteredContent = allContent.filter((item) => {
+    const tabMatch = activeTab === "counties" || item.category === activeTab;
+    const regionMatch =
+      !selectedRegion ||
+      item.region.toLowerCase() === selectedRegion.toLowerCase();
+    const countyMatch =
+      !selectedCounty ||
+      item.county?.toLowerCase() === selectedCounty.toLowerCase();
     return tabMatch && regionMatch && countyMatch;
   });
 

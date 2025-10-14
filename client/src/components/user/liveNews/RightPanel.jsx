@@ -1,27 +1,36 @@
-import React from 'react';
+import React from "react";
 
-const RightPanel = ({ content }) => {
+const RightPanel = ({ content = [] }) => {
   return (
-    <div className="md:ml-4 mt-4 md:mt-0 flex-grow grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-10 auto-rows-max">
-      {content.map((item) => (
-        <div
-          key={item.id}
-          className="bg-white rounded-xl shadow-md overflow-hidden transform transition-transform duration-200 hover:scale-[1.03] cursor-pointer p-4"
-        >
-          <img
-            src={item.image}
-            alt={item.title}
-            className="w-full h-44 object-cover rounded-lg mb-4"
-          />
-          <div>
-            <h3 className="text-lg font-semibold text-gray-900 mb-2">{item.title}</h3>
-            <p className="text-sm text-gray-600 mb-3">{item.description}</p>
-            <p className="text-xs text-gray-400 font-medium">{item.time}</p>
+    <div className="md:ml-4 mt-4 md:mt-0 flex-grow grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-8 auto-rows-max transition-all duration-300 ease-in-out">
+      {content.length > 0 ? (
+        content.map((item) => (
+          <div
+            key={item.id}
+            className="bg-white rounded-2xl shadow-md overflow-hidden transform transition-all duration-300 ease-in-out hover:shadow-xl hover:scale-[1.03] hover:-translate-y-1 cursor-pointer group"
+          >
+            <div className="overflow-hidden rounded-t-2xl">
+              <img
+                src={item.image}
+                alt={item.title}
+                loading="lazy"
+                className="w-full h-48 object-cover rounded-t-2xl transition-transform duration-500 ease-in-out group-hover:scale-105"
+              />
+            </div>
+
+            <div className="p-4">
+              <h3 className="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">
+                {item.title}
+              </h3>
+              <p className="text-sm text-gray-600 mb-3 line-clamp-3">
+                {item.description}
+              </p>
+              <p className="text-xs text-gray-400 font-medium">{item.time}</p>
+            </div>
           </div>
-        </div>
-      ))}
-      {content.length === 0 && (
-        <p className="text-center text-gray-500 col-span-full py-10">
+        ))
+      ) : (
+        <p className="text-center text-gray-500 col-span-full py-16 text-sm sm:text-base">
           No content available for this selection.
         </p>
       )}

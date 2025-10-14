@@ -1,6 +1,14 @@
-import React from 'react';
-import { futureDevelopments } from '../../../utils/Data';
-import { FaStethoscope, FaHospitalUser, FaHeartbeat, FaPills, FaUserMd, FaClinicMedical } from 'react-icons/fa';
+import React from "react";
+import { futureDevelopments } from "../../../utils/Data";
+import {
+  FaStethoscope,
+  FaHospitalUser,
+  FaHeartbeat,
+  FaPills,
+  FaUserMd,
+  FaClinicMedical,
+} from "react-icons/fa";
+import DevelopmentCard from "../../cards/user/DevelopmentCard";
 
 const icons = [
   <FaStethoscope className="text-green-500 text-2xl" />,
@@ -10,18 +18,6 @@ const icons = [
   <FaUserMd className="text-green-500 text-2xl" />,
   <FaClinicMedical className="text-green-500 text-2xl" />,
 ];
-
-const DevelopmentCard = ({ icon, title, description }) => {
-  return (
-    <div className="bg-white rounded-lg shadow-md p-6 border border-gray-300 transition-colors duration-200 ease-in-out hover:border-green-500">
-      <div className="flex items-center gap-3 mb-4">
-        <div className="bg-green-100 p-3 rounded-full">{icon}</div>
-        <h3 className="text-xl font-semibold text-gray-900">{title}</h3>
-      </div>
-      <p className="text-sm text-gray-600 leading-relaxed">{description}</p>
-    </div>
-  );
-};
 
 const FutureDevelopments = () => {
   return (
@@ -33,9 +29,13 @@ const FutureDevelopments = () => {
             Developments in Future
           </h2>
         </div>
+
         <p className="text-lg md:text-xl text-gray-700 leading-relaxed max-w-4xl mb-12">
-          Discover Kenya's vision for a healthier tomorrow. Explore upcoming initiatives and strategic plans to revolutionize our health sector, county by county.
+          Discover Kenya's vision for a healthier tomorrow. Explore upcoming
+          initiatives and strategic plans to revolutionize our health sector,
+          county by county.
         </p>
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {futureDevelopments.map((item, index) => (
             <DevelopmentCard
