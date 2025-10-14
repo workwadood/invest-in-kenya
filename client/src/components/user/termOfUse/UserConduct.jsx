@@ -23,10 +23,11 @@ const UserConduct = () => {
             User Responsibility
           </h3>
           <p className="text-gray-600 leading-relaxed text-sm sm:text-base">
-            You agree to use the Invest in Kenya website and services only for lawful purposes and in a manner that
-            does not infringe the rights of, restrict, or inhibit anyone else's use and enjoyment of the site. You are
-            solely responsible for your conduct and any content that you submit, post, or display on or through our
-            platform.
+            You agree to use the Invest in Kenya website and services only for
+            lawful purposes and in a manner that does not infringe the rights
+            of, restrict, or inhibit anyone else's use and enjoyment of the
+            site. You are solely responsible for your conduct and any content
+            that you submit, post, or display on or through our platform.
           </p>
         </div>
 
@@ -36,7 +37,8 @@ const UserConduct = () => {
             Prohibited Activities
           </h3>
           <p className="text-gray-600 leading-relaxed mb-4 text-sm sm:text-base">
-            You agree not to engage in any of the following prohibited activities:
+            You agree not to engage in any of the following prohibited
+            activities:
           </p>
           <ul className="list-none space-y-3 text-gray-600 text-sm sm:text-base">
             {[

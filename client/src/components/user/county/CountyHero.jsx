@@ -44,9 +44,7 @@ const CountyHero = ({ county }) => {
         </div>
 
         {/* Target Section */}
-        <div ref={infoRef} id="information" className="pt-20">
-          
-        </div>
+        <div ref={infoRef} id="information" className="pt-20"></div>
       </div>
     </>
   );

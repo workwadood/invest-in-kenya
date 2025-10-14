@@ -1,5 +1,5 @@
-import React from 'react';
-import { institutionsData, Colors } from '../../../utils/Data';
+import React from "react";
+import { institutionsData, Colors } from "../../../utils/Data";
 
 const EducationInstitutions = ({ selectedRegion }) => {
   let institutions = [];
@@ -27,16 +27,16 @@ const EducationInstitutions = ({ selectedRegion }) => {
             >
               {/* Image */}
               <div className="mb-4 rounded-md overflow-hidden">
-                <img 
-                  src={institution.image} 
-                  alt={institution.name} 
-                  className="w-full h-40 sm:h-48 md:h-56 lg:h-48 object-cover" 
+                <img
+                  src={institution.image}
+                  alt={institution.name}
+                  className="w-full h-40 sm:h-48 md:h-56 lg:h-48 object-cover"
                 />
               </div>
 
               {/* Type + Name */}
               <div className="mb-2">
-                <span 
+                <span
                   className="text-white text-xs sm:text-sm font-semibold px-2 py-1 rounded-full inline-block mb-2"
                   style={{ backgroundColor: Colors.primary }}
                 >
@@ -48,7 +48,9 @@ const EducationInstitutions = ({ selectedRegion }) => {
               </div>
 
               {/* City */}
-              <p className="text-gray-500 text-xs sm:text-sm mb-2">{institution.city}</p>
+              <p className="text-gray-500 text-xs sm:text-sm mb-2">
+                {institution.city}
+              </p>
 
               {/* Description */}
               <p className="text-sm sm:text-base text-gray-700 leading-relaxed">

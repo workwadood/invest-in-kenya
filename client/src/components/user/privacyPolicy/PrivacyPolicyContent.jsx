@@ -60,19 +60,34 @@ const PrivacyPolicyContent = () => {
 
         <ul className="list-none space-y-2">
           <li className="flex items-start">
-            <span className="text-primary mr-2" style={{ color: Colors.primary }}>&#9632;</span>
+            <span
+              className="text-primary mr-2"
+              style={{ color: Colors.primary }}
+            >
+              &#9632;
+            </span>
             <p className="text-gray-700">
               To provide and maintain our services.
             </p>
           </li>
           <li className="flex items-start">
-            <span className="text-primary mr-2" style={{ color: Colors.primary }}>&#9632;</span>
+            <span
+              className="text-primary mr-2"
+              style={{ color: Colors.primary }}
+            >
+              &#9632;
+            </span>
             <p className="text-gray-700">
               To personalize your experience on our website.
             </p>
           </li>
           <li className="flex items-start">
-            <span className="text-primary mr-2" style={{ color: Colors.primary }}>&#9632;</span>
+            <span
+              className="text-primary mr-2"
+              style={{ color: Colors.primary }}
+            >
+              &#9632;
+            </span>
             <p className="text-gray-700">
               To send you newsletters, marketing, or promotional materials and
               other information that may be of interest to you, with your
@@ -80,14 +95,24 @@ const PrivacyPolicyContent = () => {
             </p>
           </li>
           <li className="flex items-start">
-            <span className="text-primary mr-2" style={{ color: Colors.primary }}>&#9632;</span>
+            <span
+              className="text-primary mr-2"
+              style={{ color: Colors.primary }}
+            >
+              &#9632;
+            </span>
             <p className="text-gray-700">
               To monitor the usage of our service and to detect, prevent, and
               address technical issues.
             </p>
           </li>
           <li className="flex items-start">
-            <span className="text-primary mr-2" style={{ color: Colors.primary }}>&#9632;</span>
+            <span
+              className="text-primary mr-2"
+              style={{ color: Colors.primary }}
+            >
+              &#9632;
+            </span>
             <p className="text-gray-700">
               To improve our website content, features, and overall user
               experience.

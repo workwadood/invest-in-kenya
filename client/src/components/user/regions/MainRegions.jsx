@@ -6,7 +6,7 @@ const Regions = () => {
   const navigate = useNavigate();
 
   const handleCardClick = (region) => {
-    navigate(`/regions/${region.id}`); // 👈 navigate to region detail page
+    navigate(`/regions/${region.id}`); 
   };
 
   return (

@@ -13,7 +13,8 @@ const HealthcareSection = ({ selectedRegion, setSelectedRegion }) => {
         {/* Subtext */}
         <p className="text-base md:text-lg text-gray-600 leading-relaxed mb-8 px-2">
           Explore Kenya's leading hospitals and stay informed with the latest
-          developments in our vibrant health sector. Your well-being is our priority.
+          developments in our vibrant health sector. Your well-being is our
+          priority.
         </p>
 
         {/* Region Dropdown */}

@@ -1,36 +1,21 @@
 import { useState, useEffect } from "react";
-import { Colors } from "../../../utils/Data";
+import { Colors, KenyaInfo } from "../../../utils/Data";
 
 const InfoSection = ({
-  bgColor = "bg-blue-50",
+  bgColor = "bg-gradient-to-b from-[#e6f3ea] to-[#cde8d5]",
   textColor = "text-gray-600",
 }) => {
   const [expanded, setExpanded] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
 
-  // Detect screen size
   useEffect(() => {
-    const checkScreen = () => setIsMobile(window.innerWidth < 768); // md breakpoint
+    const checkScreen = () => setIsMobile(window.innerWidth < 768);
     checkScreen();
     window.addEventListener("resize", checkScreen);
     return () => window.removeEventListener("resize", checkScreen);
   }, []);
 
-  const fullText = `Kenya is a land of limitless opportunities, where tradition meets progress
-  and potential thrives across every sector. From its rapidly growing
-  business landscape and innovative start-ups to a strong agricultural
-  backbone that feeds both the nation and international markets, Kenya
-  is emerging as a hub for sustainable growth. The country's expanding
-  healthcare and education systems continue to empower its people, while
-  tourism flourishes through breathtaking landscapes, world-renowned
-  wildlife, and a rich cultural heritage that captivates millions of
-  visitors each year. With a dynamic workforce, strategic location, and
-  an environment that welcomes investment, Kenya offers unmatched
-  prospects for those seeking to grow in fields such as trade,
-  agriculture, healthcare, education, and tourism. Investing in Kenya
-  means not only tapping into a thriving economy but also becoming part
-  of a vibrant culture that values innovation, resilience, and progress.`;
-
+  const fullText = KenyaInfo.fullText;
   const shortText = fullText.slice(0, 200) + "...";
 
   return (
@@ -43,7 +28,6 @@ const InfoSection = ({
           {isMobile && !expanded ? shortText : fullText}
         </p>
 
-        {/* Show button only on mobile */}
         {isMobile && (
           <div className="flex justify-center mt-4">
             <button

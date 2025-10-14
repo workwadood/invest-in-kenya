@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { regions } from "../../../utils/Data";
-import { FiChevronDown } from "react-icons/fi"; // ✅ React Icon for dropdown
+import { FiChevronDown } from "react-icons/fi"; 
 
 const BusinessGrowthSection = ({ selectedRegion, setSelectedRegion }) => {
   const [open, setOpen] = useState(false);
@@ -52,16 +52,15 @@ const BusinessGrowthSection = ({ selectedRegion, setSelectedRegion }) => {
           </h1>
           <p className="text-base md:text-lg text-gray-700 leading-relaxed">
             Kenya offers a dynamic and promising environment for investment and
-            business expansion. Understanding the core components of its business
-            ecosystem is crucial for success. From regulatory frameworks to
-            available incentives, this section provides a comprehensive overview
-            designed to guide your journey.
+            business expansion. Understanding the core components of its
+            business ecosystem is crucial for success. From regulatory
+            frameworks to available incentives, this section provides a
+            comprehensive overview designed to guide your journey.
           </p>
         </div>
       </div>
     </div>
   );
 };
-
 
 export default BusinessGrowthSection;
