@@ -14,6 +14,9 @@ const NewsFormModal = ({ isOpen, onClose, onSubmit }) => {
     media: null,
   });
 
+  // State to track validation errors
+  const [errors, setErrors] = useState({});
+
   const handleChange = (e) => {
     const { name, value, files } = e.target;
     if (name === "media" && files) {
@@ -21,12 +24,32 @@ const NewsFormModal = ({ isOpen, onClose, onSubmit }) => {
     } else {
       setFormData({ ...formData, [name]: value });
     }
+
+    // Clear the error for the field being changed
+    if (errors[name]) {
+      setErrors((prevErrors) => ({ ...prevErrors, [name]: "" }));
+    }
+  };
+
+  // New validation logic
+  const validate = () => {
+    let newErrors = {};
+    if (!formData.title.trim()) {
+      newErrors.title = "Article Title is required.";
+    }
+    if (!formData.content.trim()) {
+      newErrors.content = "News Content is required.";
+    }
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0; // Returns true if no errors
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!formData.title || !formData.content) {
-      console.error("Please fill in the title and content fields.");
+
+    if (!validate()) {
+      // If validation fails, stop the submission
+      console.error("Please fill in the required fields.");
       return;
     }
 
@@ -38,6 +61,7 @@ const NewsFormModal = ({ isOpen, onClose, onSubmit }) => {
 
     onSubmit(dataToSend);
 
+    // Reset form data and errors upon successful submission
     setFormData({
       title: "",
       category: NEWS_CATEGORIES[0],
@@ -46,6 +70,7 @@ const NewsFormModal = ({ isOpen, onClose, onSubmit }) => {
       date: "",
       media: null,
     });
+    setErrors({}); // Clear errors
 
     onClose();
   };
@@ -65,7 +90,7 @@ const NewsFormModal = ({ isOpen, onClose, onSubmit }) => {
               htmlFor="title"
               className="block text-xs sm:text-sm font-semibold text-gray-800 mb-1.5 sm:mb-2"
             >
-              Article Title
+              Article Title <span className="text-red-500">*</span>
             </label>
             <input
               type="text"
@@ -74,9 +99,19 @@ const NewsFormModal = ({ isOpen, onClose, onSubmit }) => {
               placeholder="e.g., Economic Report Findings"
               value={formData.title}
               onChange={handleChange}
-              required
-              className="w-full border border-gray-300 rounded-lg px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition duration-150 shadow-sm"
+              // The 'required' attribute is kept for screen readers/fallback,
+              // but the JS validation handles the error display.
+              // We remove 'required' to prevent the browser's default validation message
+              // from interfering with our custom one.
+              // required 
+              className={`w-full border rounded-lg px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base focus:outline-none focus:ring-1 transition duration-150 shadow-sm 
+                ${errors.title ? 'border-red-500 focus:border-red-500 focus:ring-red-500' : 'border-gray-300 focus:border-blue-500 focus:ring-blue-500'}`}
             />
+            {errors.title && (
+              <p className="text-red-500 text-xs sm:text-sm mt-1.5">
+                {errors.title}
+              </p>
+            )}
           </div>
 
           {/* Category Field */}
@@ -116,7 +151,7 @@ const NewsFormModal = ({ isOpen, onClose, onSubmit }) => {
             htmlFor="content"
             className="block text-xs sm:text-sm font-semibold text-gray-800 mb-1.5 sm:mb-2"
           >
-            News Content/Description
+            News Content/Description <span className="text-red-500">*</span>
           </label>
           <textarea
             id="content"
@@ -125,9 +160,15 @@ const NewsFormModal = ({ isOpen, onClose, onSubmit }) => {
             value={formData.content}
             onChange={handleChange}
             rows={4}
-            required
-            className="w-full border border-gray-300 rounded-lg px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition duration-150 resize-y shadow-sm"
+            // required 
+            className={`w-full border rounded-lg px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base focus:outline-none focus:ring-1 transition duration-150 resize-y shadow-sm 
+              ${errors.content ? 'border-red-500 focus:border-red-500 focus:ring-red-500' : 'border-gray-300 focus:border-blue-500 focus:ring-blue-500'}`}
           />
+          {errors.content && (
+            <p className="text-red-500 text-xs sm:text-sm mt-1.5">
+              {errors.content}
+            </p>
+          )}
         </div>
 
         {/* Media Upload */}

@@ -6558,21 +6558,8 @@ export const AdminstatsData = [
 ];
 
 export const pendingItemsData = [
-  {
-    text: "New investment opportunity 'Nairobi Tech Hub' added.",
-    time: "2 hours ago",
-    type: "Investment",
-  },
-  {
-    text: "Promotion 'Export Ready Program' is pending approval.",
-    time: "3 days ago",
-    type: "Promotion",
-  },
-  {
-    text: "System update completed successfully.",
-    time: "2 weeks ago",
-    type: "System",
-  },
+  { title: "New feature added", category: "News", date: "Oct 14, 2025" },
+  { title: "Special Offer", category: "Promotion", date: "Oct 13, 2025" },
 ];
 
 //admin
