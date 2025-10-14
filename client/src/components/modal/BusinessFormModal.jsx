@@ -9,6 +9,9 @@ import {
 
 const BusinessFormModal = ({ isOpen, onClose, onSubmit }) => {
   const [formData, setFormData] = useState(businessFormInitialValues);
+  // State for managing validation errors
+  const [errors, setErrors] = useState({});
+  // Assuming businessFormStyle.uploadIcon is a React component
   const UploadIcon = businessFormStyle.uploadIcon;
 
   const handleChange = (e) => {
@@ -17,25 +20,56 @@ const BusinessFormModal = ({ isOpen, onClose, onSubmit }) => {
       ...formData,
       [name]: name === "media" ? files[0] : value,
     });
+
+    // Clear the error for the field being changed
+    if (errors[name]) {
+      setErrors((prevErrors) => ({ ...prevErrors, [name]: "" }));
+    }
+  };
+
+  // Validation function
+  const validate = () => {
+    let newErrors = {};
+    if (!formData.title.trim()) {
+      newErrors.title = "Promotion title is required.";
+    }
+    if (!formData.businessName.trim()) {
+      newErrors.businessName = "Business name is required.";
+    }
+    if (!formData.description.trim()) {
+      newErrors.description = "Promotion details are required.";
+    }
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0; // True if no errors
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!formData.title || !formData.businessName || !formData.description)
+    
+    if (!validate()) {
+      console.error("Please fill in all required fields.");
       return;
+    }
+
     onSubmit(formData);
     setFormData(businessFormInitialValues);
+    setErrors({}); // Clear errors on success
     onClose();
   };
 
+  // Helper to determine if a field is required
+  const isRequired = (name) => ["title", "businessName"].includes(name);
+
   return (
+    // Note: The actual modal height may also be controlled by the `Modal` component's CSS.
     <Modal isOpen={isOpen} onClose={onClose} title="Add Business Promotion">
-      <form onSubmit={handleSubmit} className="space-y-3">
+      {/* Changed space-y-3 to space-y-2 for tighter vertical spacing */}
+      <form onSubmit={handleSubmit} className="space-y-2"> 
         {businessFormFields.map(
           ({ label, name, placeholder, type = "text" }) => (
             <div key={name}>
               <label className="block text-sm font-semibold mb-1">
-                {label}
+                {label} {isRequired(name) && <span className="text-red-500">*</span>}
               </label>
               <input
                 type={type}
@@ -43,29 +77,46 @@ const BusinessFormModal = ({ isOpen, onClose, onSubmit }) => {
                 value={formData[name]}
                 onChange={handleChange}
                 placeholder={placeholder}
-                required
-                className="w-full border rounded-md px-3 py-2 text-sm focus:outline-none focus:border-blue-500"
+                // Removed 'required' attribute to use custom validation
+                className={`w-full border rounded-md px-3 py-2 text-sm focus:outline-none focus:border-blue-500
+                  ${errors[name] ? 'border-red-500 focus:border-red-500 focus:ring-1 focus:ring-red-500' : 'border-gray-300 focus:border-blue-500'}`
+                }
               />
+              {errors[name] && (
+                <p className="text-red-500 text-xs mt-1">
+                  {errors[name]}
+                </p>
+              )}
             </div>
           )
         )}
 
+        {/* Description Field */}
         <div>
           <label className="block text-sm font-semibold mb-1">
-            Promotion Details
+            Promotion Details <span className="text-red-500">*</span>
           </label>
           <textarea
             name="description"
-            rows={3}
+            rows={3} // Keeping rows=3 is good for a compact size
             value={formData.description}
             onChange={handleChange}
             placeholder="Describe your promotion..."
-            required
-            className="w-full border rounded-md px-3 py-2 text-sm focus:outline-none focus:border-blue-500"
+            // Removed 'required' attribute to use custom validation
+            className={`w-full border rounded-md px-3 py-2 text-sm focus:outline-none focus:border-blue-500
+              ${errors.description ? 'border-red-500 focus:border-red-500 focus:ring-1 focus:ring-red-500' : 'border-gray-300 focus:border-blue-500'}`
+            }
           />
+          {errors.description && (
+            <p className="text-red-500 text-xs mt-1">
+              {errors.description}
+            </p>
+          )}
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
+        {/* Dates Field */}
+        {/* Changed gap-3 to gap-2 for tighter spacing */}
+        <div className="grid grid-cols-2 gap-2"> 
           {dateFields.map(({ name, label }) => (
             <div key={name}>
               <label className="block text-sm font-semibold mb-1">
@@ -76,21 +127,24 @@ const BusinessFormModal = ({ isOpen, onClose, onSubmit }) => {
                 name={name}
                 value={formData[name]}
                 onChange={handleChange}
-                className="w-full border rounded-md px-3 py-2 text-sm focus:outline-none focus:border-blue-500"
+                className="w-full border rounded-md px-3 py-2 text-sm focus:outline-none focus:border-blue-500 border-gray-300"
               />
             </div>
           ))}
         </div>
 
+        {/* Media Upload */}
         <div>
           <label className="block text-sm font-semibold mb-1">
             Media (Optional)
           </label>
+          {/* Changed p-3 to p-2 for a smaller upload box */}
           <label
             htmlFor="upload"
-            className="w-full border-2 border-dashed rounded-md p-3 flex flex-col items-center text-gray-500 cursor-pointer hover:border-blue-500 bg-gray-50"
+            className="w-full border-2 border-dashed rounded-md p-2 flex flex-col items-center text-gray-500 cursor-pointer hover:border-blue-500 bg-gray-50 border-gray-300"
           >
-            <UploadIcon className="w-5 h-5 text-blue-400 mb-1" />
+            {/* Kept icon size the same for visibility */}
+            <UploadIcon className="w-5 h-5 text-blue-400 mb-1" /> 
             <span className="text-xs">Click to upload media</span>
             {formData.media && (
               <span className="text-xs text-blue-600 mt-1">
@@ -108,17 +162,21 @@ const BusinessFormModal = ({ isOpen, onClose, onSubmit }) => {
           />
         </div>
 
-        <div className="flex justify-end gap-2 pt-2 border-t">
+        {/* Buttons */}
+        {/* Changed pt-2 to pt-1 for slightly less padding above buttons */}
+        <div className="flex justify-end gap-2 pt-1 border-t"> 
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-1.5 text-sm border rounded-md text-gray-700 hover:bg-gray-100"
+            // Kept button padding the same for good click area
+            className="px-4 py-1.5 text-sm border rounded-md text-gray-700 hover:bg-gray-100" 
           >
             Cancel
           </button>
           <button
             type="submit"
-            className="px-4 py-1.5 text-sm text-white rounded-md"
+            // Kept button padding the same for good click area
+            className="px-4 py-1.5 text-sm text-white rounded-md" 
             style={{ backgroundColor: businessFormStyle.colors }}
           >
             Submit

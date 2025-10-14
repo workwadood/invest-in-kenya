@@ -124,15 +124,30 @@ export const validateEmail = (email) => {
 };
 
 // ✅ Validate passwords
-export const validatePasswords = ({
-  currentPassword,
-  newPassword,
-  confirmPassword,
-}) => {
-  if (!currentPassword.trim()) return "Current password is required.";
-  if (!newPassword.trim()) return "New password is required.";
-  if (newPassword.length < 8)
-    return "Password must be at least 8 characters long.";
-  if (newPassword !== confirmPassword) return "Passwords do not match.";
-  return "";
+export const validatePasswords = (data) => {
+  const errors = {};
+  if (!data.currentPassword) errors.currentPassword = "Current password is required.";
+  if (data.newPassword.length < 8) {
+    errors.newPassword = "New password must be at least 8 characters.";
+  }
+  if (data.newPassword !== data.confirmPassword) {
+    errors.confirmPassword = "Passwords do not match.";
+  }
+  return Object.keys(errors).length > 0 ? errors : null;
+};
+
+export const validatePassword = (password) => {
+  if (!password) {
+    return "Password is required!";
+  }
+  if (password.length < 6) {
+    return "Password must be at least 6 characters long.";
+  }
+  if (!/[A-Z]/.test(password)) {
+    return "Password must contain at least one uppercase letter.";
+  }
+  if (!/[0-9]/.test(password)) {
+    return "Password must contain at least one number.";
+  }
+  return ""; // no errors
 };

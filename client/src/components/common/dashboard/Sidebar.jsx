@@ -9,7 +9,7 @@ import logo from "../../../assets/logo/LOGO.png";
 const Sidebar = ({ activeTab, setActiveTab, menuItems }) => {
   const [isOpen, setIsOpen] = useState(false);
 
-  // Close sidebar with ESC key
+  
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === "Escape") setIsOpen(false);

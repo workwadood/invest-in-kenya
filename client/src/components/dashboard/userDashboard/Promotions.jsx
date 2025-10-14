@@ -4,14 +4,15 @@ import { PlusIcon } from "@heroicons/react/24/outline";
 import {
   Colors,
   statsCardsData,
-  statusColors,
   businessPromotionData,
 } from "../../../utils/Data";
 import StatCard from "../../cards/dashboard/StatCard";
+import PromotionItem from "./PromotionItem";
 
 const Promotions = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [promotionsList, setPromotionsList] = useState(businessPromotionData);
+  const [selectedPromo, setSelectedPromo] = useState(null); // 👈 new state
 
   const handleAddPromotion = (promoData) => {
     const newPromo = {
@@ -23,32 +24,11 @@ const Promotions = () => {
       validTo: promoData.validTo || "N/A",
       media: promoData.media || null,
     };
-    setPromotionsList([newPromo, ...promotionsList]);
+    setPromotionsList((prevList) => [newPromo, ...prevList]);
     setIsModalOpen(false);
   };
 
   const primaryColor = Colors.primary || "#4F46E5";
-
-  // ✅ color classes for fixed-size badges
-  const getStatusColorClasses = (status) => {
-    switch (status) {
-      case "Active":
-        return "bg-green-100 text-green-800 ring-1 ring-inset ring-green-200";
-      case "Pending":
-        return "bg-blue-100 text-blue-800 ring-1 ring-inset ring-blue-200"; // same as Approved
-      case "Approved":
-        return "bg-blue-100 text-blue-800 ring-1 ring-inset ring-blue-200";
-      case "Draft":
-        return "bg-gray-100 text-gray-800 ring-1 ring-inset ring-gray-200";
-      case "Expired":
-        return "bg-red-100 text-red-800 ring-1 ring-inset ring-red-200";
-      default:
-        return (
-          statusColors[status] ||
-          "bg-indigo-100 text-indigo-800 ring-1 ring-inset ring-indigo-200"
-        );
-    }
-  };
 
   return (
     <div className="p-4 sm:p-6 lg:p-8 w-full max-w-8xl mx-auto min-h-screen bg-gray-50 font-sans">
@@ -58,8 +38,7 @@ const Promotions = () => {
           Business Promotions Management
         </h1>
         <p className="text-base sm:text-lg text-gray-500 mt-1">
-          Oversee and manage all active, pending, and draft promotional
-          programs.
+          Oversee and manage all active, pending, and draft promotional programs.
         </p>
       </header>
 
@@ -109,7 +88,7 @@ const Promotions = () => {
         </div>
       </div>
 
-      {/* ✅ Scrollable Promotions List */}
+      {/* Scrollable Promotions List */}
       <div className="bg-white rounded-xl shadow-2xl overflow-hidden">
         {promotionsList.length === 0 ? (
           <div className="p-10 text-center text-gray-500 text-lg">
@@ -120,48 +99,62 @@ const Promotions = () => {
           <div className="max-h-[500px] overflow-y-auto custom-scrollbar">
             <ul className="divide-y divide-gray-100">
               {promotionsList.map((promo, idx) => (
-                <li
+                <PromotionItem
                   key={idx}
-                  className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-4 px-4 sm:px-6 py-4 transition duration-150 ease-in-out hover:bg-indigo-50/50 cursor-pointer"
-                >
-                  {/* Left side */}
-                  <div className="flex-1 min-w-0">
-                    <p className="font-semibold text-base sm:text-lg text-gray-900 truncate">
-                      {promo.title}
-                    </p>
-                    <p className="text-sm text-gray-500 mt-0.5 truncate">
-                      {promo.businessName}
-                    </p>
-                  </div>
-
-                  {/* ✅ Fixed-size Status Badge + Date */}
-                  <div className="flex flex-wrap sm:flex-nowrap justify-between sm:justify-end items-center gap-2 sm:gap-4 w-full sm:w-auto">
-                    <span
-                      className={`inline-flex items-center justify-center w-28 h-8 text-xs sm:text-sm font-medium rounded-full ${getStatusColorClasses(
-                        promo.status
-                      )}`}
-                    >
-                      {promo.status}
-                    </span>
-
-                    <div className="text-xs sm:text-sm text-gray-700 font-medium">
-                      Valid Till:{" "}
-                      {promo.validTo === "N/A" ? "Ongoing" : promo.validTo}
-                    </div>
-                  </div>
-                </li>
+                  promo={promo}
+                  onClick={() => setSelectedPromo(promo)} // 👈 handle click
+                />
               ))}
             </ul>
           </div>
         )}
       </div>
 
-      {/* Modal */}
+      {/* Add Promotion Modal */}
       <BusinessFormModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         onSubmit={handleAddPromotion}
       />
+
+      {/* View Promotion Modal */}
+      {selectedPromo && (
+        <div className="fixed inset-0 flex items-center justify-center bg-black/50 z-50">
+          <div className="bg-white p-6 rounded-xl w-96 relative">
+            <button
+              onClick={() => setSelectedPromo(null)}
+              className="absolute top-2 right-2 text-gray-500 hover:text-gray-800 font-bold text-lg"
+            >
+              ✕
+            </button>
+            <h2 className="text-xl font-bold mb-2">{selectedPromo.title}</h2>
+            <p className="mb-1">
+              <strong>Business:</strong> {selectedPromo.businessName}
+            </p>
+            <p className="mb-1">
+              <strong>Status:</strong> {selectedPromo.status}
+            </p>
+            <p className="mb-1">
+              <strong>Valid From:</strong> {selectedPromo.validFrom}
+            </p>
+            <p className="mb-1">
+              <strong>Valid To:</strong> {selectedPromo.validTo}
+            </p>
+            {selectedPromo.description && (
+              <p className="mt-2">
+                <strong>Description:</strong> {selectedPromo.description}
+              </p>
+            )}
+            {selectedPromo.media && (
+              <img
+                src={selectedPromo.media}
+                alt={selectedPromo.title}
+                className="mt-2 rounded-md"
+              />
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 };
