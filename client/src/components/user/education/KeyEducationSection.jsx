@@ -10,10 +10,8 @@ import {
   Legend,
 } from "chart.js";
 import {
-  enrollmentData,
   statsData,
   Colors,
-  chartLabels,
   chartOptions,
   chartData,
 } from "../../../utils/Data";

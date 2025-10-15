@@ -1,7 +1,6 @@
-// src/pages/Sectors/KenyaSectors.jsx
+
 import React, { useState } from "react";
-import { sectorData, Colors } from "../../../utils/Data";
-import { regions } from "../../../utils/Data";
+import { sectorData, Colors,regions } from "../../../utils/Data";
 import SectorCard from "../../cards/user/SectorCard";
 import { Link } from "react-router-dom";
 import { FiChevronDown } from "react-icons/fi"; 
