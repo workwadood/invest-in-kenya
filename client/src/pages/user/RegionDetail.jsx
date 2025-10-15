@@ -1,10 +1,10 @@
 import React from "react";
 import { useParams } from "react-router-dom";
-import { RegionsCardData } from "../../utils/Data";
+import { RegionsCardData,Colors } from "../../utils/Data";
 import HeroSection from "../../components/common/user/HeroSection";
 import RegionCounties from "../../components/user/regions/RegionCounties";
 import InfoSection from "../../components/common/user/InfoSectionFooter";
-import { Colors } from "../../utils/Data";
+
 
 const RegionDetail = () => {
   const { id } = useParams();
