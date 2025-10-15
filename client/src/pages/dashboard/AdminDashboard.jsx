@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import Header from "../../components/common/Dashboard/Header";
-import Sidebar from "../../components/common/Dashboard/Sidebar";
+import Header from "../../components/common/dashboard/Header";
+import Sidebar from "../../components/common/dashboard/Sidebar";
 import AdminDashboardContent from "../../components/dashboard/adminDashboard/AdminDashboardContent";
 import ReviewNews from "../../components/dashboard/adminDashboard/ReviewNews";
 import ReviewBusinessPromotion from "../../components/dashboard/adminDashboard/ReviewBusinessPromotion";
@@ -16,18 +16,15 @@ const AdminDashboard = () => {
     return localStorage.getItem("adminActiveTab") || "Dashboard";
   });
 
-  // 🩵 Handle navigation from other components
   useEffect(() => {
     if (location.state?.targetTab) {
       setActiveTab(location.state.targetTab);
       localStorage.setItem("adminActiveTab", location.state.targetTab);
 
-      // 👇 Clear the state so it doesn’t override next refresh
       navigate(location.pathname, { replace: true });
     }
   }, [location.state, location.pathname, navigate]);
 
-  // 🧠 Keep track of manually selected tab too
   useEffect(() => {
     localStorage.setItem("adminActiveTab", activeTab);
   }, [activeTab]);

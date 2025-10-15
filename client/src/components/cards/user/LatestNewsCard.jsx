@@ -1,7 +1,7 @@
 import React from "react";
 import { Colors } from "../../../utils/Data";
 
-const NewsCard = ({ source, title, description, image, category }) => {
+const NewsCard = ({ source, title, description, image }) => {
   return (
     <a
       href="#"
@@ -16,7 +16,6 @@ const NewsCard = ({ source, title, description, image, category }) => {
         />
       </div>
       <div className="p-6">
-
         <div
           className="inline-block py-1 px-3 rounded-full text-xs font-semibold text-white mb-4"
           style={{ backgroundColor: Colors.primary }}

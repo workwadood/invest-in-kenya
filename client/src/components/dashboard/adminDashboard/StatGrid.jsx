@@ -1,5 +1,5 @@
 import React from "react";
-import { motion } from "framer-motion";
+// import { motion } from "framer-motion";
 import StatCard from "../../cards/dashboard/AdminStatCard";
 
 const StatGrid = ({ stats }) => {
