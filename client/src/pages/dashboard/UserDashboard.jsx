@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
-import Sidebar from "../../components/common/Dashboard/Sidebar";
-import Header from "../../components/common/Dashboard/Header";
+import Sidebar from "../../components/common/dashboard/Sidebar";
+import Header from "../../components/common/dashboard/Header";
 import DashboardContent from "../../components/dashboard/userDashboard/DashboardContent";
 import NewsManagement from "../../components/dashboard/userDashboard/NewsManagement";
 import Promotions from "../../components/dashboard/userDashboard/Promotions";

@@ -1,5 +1,4 @@
 import React from "react";
-import { motion } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
 import { Colors } from "../../../utils/Data";
 import { useNavigate } from "react-router-dom";
@@ -14,10 +13,9 @@ const PendingItems = ({ items }) => {
         : category === "Promotion"
         ? "Review Promotion"
         : "Dashboard";
-  
+
     navigate("/admin-dashboard", { state: { targetTab } });
   };
-  
 
   return (
     <div className="bg-white p-5 sm:p-8 rounded-2xl shadow-lg border border-gray-100 transition-all duration-300">
@@ -34,7 +32,7 @@ const PendingItems = ({ items }) => {
         </div>
       ) : (
         <div className="space-y-4">
-          {items.map(({ id, title, category, date }, index) => (
+          {items.map(({ title, category, date }, index) => (
             <motion.div
               key={index}
               initial={{ opacity: 0, y: 10 }}
