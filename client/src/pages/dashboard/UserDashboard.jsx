@@ -5,23 +5,31 @@ import DashboardContent from "../../components/dashboard/userDashboard/Dashboard
 import NewsManagement from "../../components/dashboard/userDashboard/NewsManagement";
 import Promotions from "../../components/dashboard/userDashboard/Promotions";
 import Setting from "../../components/dashboard/userDashboard/Setting";
-import { user, userMenu } from "../../utils/Data";
+import { userMenu } from "../../utils/Data";
 import { useLocation, useNavigate } from "react-router-dom";
+import { useSelector, useDispatch } from "react-redux";
+import { logoutUserThunk, clearUser } from "../../redux/slices/userSlice";
 
 const UserDashboard = () => {
   const location = useLocation();
   const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const reduxUser = useSelector((state) => state.user.user);
 
   const [activeTab, setActiveTab] = useState(() => {
     return localStorage.getItem("adminActiveTab") || "Dashboard";
   });
+
+  const menuItems = [
+    
+    { label: "Logout", color: "red" },
+  ];
 
   useEffect(() => {
     if (location.state?.targetTab) {
       const target = location.state.targetTab;
       setActiveTab(target);
       localStorage.setItem("adminActiveTab", target);
-
       navigate(location.pathname, { replace: true });
     }
   }, [location.state, location.pathname, navigate]);
@@ -55,8 +63,8 @@ const UserDashboard = () => {
       <div className="flex-1 flex flex-col">
         <Header
           title="User Dashboard"
-          user={user}
-          menuItems={[{ label: "Logout", href: "/logout", color: "red" }]}
+          user={reduxUser}
+          menuItems={menuItems}
         />
         {renderContent()}
       </div>

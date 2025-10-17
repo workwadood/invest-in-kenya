@@ -1,6 +1,10 @@
 import React, { useState, useEffect, useRef } from "react";
+import { useSelector, useDispatch } from "react-redux";
+import { logoutUserThunk, clearUser } from "../../../redux/slices/userSlice";
+import { useNavigate } from "react-router-dom";
 
-const UserDropdown = ({ user, menuItems }) => (
+// 🔹 User Dropdown Component
+const UserDropdown = ({ user, menuItems, handleLogout }) => (
   <div
     role="menu"
     aria-label="User menu"
@@ -25,30 +29,58 @@ const UserDropdown = ({ user, menuItems }) => (
 
     {/* Menu Items */}
     <nav className="mt-3 space-y-1">
-      {menuItems?.map((item, idx) => (
-        <a
-          key={idx}
-          href={item.href}
-          role="menuitem"
-          className={`block px-3 py-2 text-sm font-medium rounded-lg transition duration-150 text-center sm:text-left 
-            ${
-              item.color === "red"
-                ? "text-red-600 hover:bg-red-50"
-                : "text-gray-700 hover:bg-gray-50"
-            }`}
-        >
-          {item.label}
-        </a>
-      ))}
+      {menuItems?.map((item, idx) =>
+        item.label === "Logout" ? (
+          <button
+            key={idx}
+            onClick={handleLogout}
+            className="w-full block px-3 py-2 text-sm font-medium rounded-lg text-red-600 hover:bg-red-50 transition duration-150 text-center sm:text-left"
+          >
+            Logout
+          </button>
+        ) : (
+          <a
+            key={idx}
+            href={item.href}
+            role="menuitem"
+            className={`block px-3 py-2 text-sm font-medium rounded-lg transition duration-150 text-center sm:text-left 
+              ${
+                item.color === "red"
+                  ? "text-red-600 hover:bg-red-50"
+                  : "text-gray-700 hover:bg-gray-50"
+              }`}
+          >
+            {item.label}
+          </a>
+        )
+      )}
     </nav>
   </div>
 );
 
-const Header = ({ title, user, menuItems }) => {
+// 🔹 Main Header Component
+const Header = ({ title, menuItems }) => {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
   const [open, setOpen] = useState(false);
   const dropdownRef = useRef(null);
 
+  const user = useSelector(state => state.user.user); // user info must be here
+
   const toggleDropdown = () => setOpen((prev) => !prev);
+
+  const handleLogout = async () => {
+    try {
+      await dispatch(logoutUserThunk()).unwrap();
+      alert("Logged out successfully");
+    } catch (err) {
+      console.error("Logout error:", err);
+    } finally {
+      dispatch(clearUser());
+      navigate("/login");
+    }
+  };
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -56,14 +88,11 @@ const Header = ({ title, user, menuItems }) => {
         setOpen(false);
       }
     };
-
     const handleKeyDown = (e) => {
       if (e.key === "Escape") setOpen(false);
     };
-
     document.addEventListener("mousedown", handleClickOutside);
     document.addEventListener("keydown", handleKeyDown);
-
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
       document.removeEventListener("keydown", handleKeyDown);
@@ -78,22 +107,13 @@ const Header = ({ title, user, menuItems }) => {
 
   return (
     <header
-      className="
-        p-3 px-4 sm:p-4 sm:px-8 
-        bg-white shadow-lg sticky top-0 z-10 
-        flex flex-col items-center 
-        xl:flex-row xl:justify-between xl:items-center
-        border-b border-gray-100
-      "
+      className="p-3 px-4 sm:p-4 sm:px-8 bg-white shadow-lg sticky top-0 z-10 
+      flex flex-col items-center xl:flex-row xl:justify-between xl:items-center
+      border-b border-gray-100"
     >
       {/* Page Title */}
-      <h1
-        className="
-          text-center text-base font-bold text-gray-900 tracking-tight
-          md:text-center lg:text-center
-          xl:text-left xl:text-2xl xl:font-extrabold
-        "
-      >
+      <h1 className="text-center text-base font-bold text-gray-900 tracking-tight
+        md:text-center lg:text-center xl:text-left xl:text-2xl xl:font-extrabold">
         {title}
       </h1>
 
@@ -121,8 +141,13 @@ const Header = ({ title, user, menuItems }) => {
             />
           </button>
 
-          {/* Animated Dropdown */}
-          {open && <UserDropdown user={user} menuItems={menuItems} />}
+          {open && (
+            <UserDropdown
+              user={user}
+              menuItems={menuItems}
+              handleLogout={handleLogout}
+            />
+          )}
         </div>
       )}
     </header>

@@ -1,9 +1,16 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
 import { Colors } from "../../utils/Data";
 import { FiEye, FiEyeOff } from "react-icons/fi";
-import { validateSignUp } from "../../utils/validation"; // ✅ imported validation helper
+import { validateSignUp } from "../../utils/validation";
+import { registerUser } from "../../redux/slices/userSlice";
 
 const SignUp = () => {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const { loading, error, auth, message } = useSelector((state) => state.user);
+
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
@@ -19,14 +26,39 @@ const SignUp = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const validationErrors = validateSignUp(formData); // ✅ use imported validation
+    const validationErrors = validateSignUp(formData);
     setErrors(validationErrors);
 
     if (Object.keys(validationErrors).length === 0) {
-      console.log("Sign Up submitted:", formData);
-      
+      dispatch(
+        registerUser({
+          name: formData.fullName,
+          email: formData.email,
+          password: formData.password,
+          confirmPassword: formData.password,
+          gender: "female",
+        })
+      );
     }
   };
+
+  // Redirect after successful signup (manual or Google)
+  useEffect(() => {
+    if (message && !loading && !error) {
+      alert(message); // show success
+      navigate("/login"); // redirect to login page
+    }
+  }, [message, loading, error, navigate]);
+  
+
+  // If user comes back from Google signup callback
+  useEffect(() => {
+    const query = new URLSearchParams(window.location.search);
+    const googleSignup = query.get("googleSignup");
+    if (googleSignup === "true") {
+      alert("Signup successful via Google!");
+    }
+  }, [navigate]);
 
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-white">
@@ -92,7 +124,6 @@ const SignUp = () => {
                 errors.password ? "border-red-500" : "border-gray-300"
               } bg-gray-50 px-5 py-3 pr-12 text-gray-800 placeholder-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2`}
             />
-
             <span
               className="absolute right-4 top-1/2 -translate-y-1/2 cursor-pointer text-gray-400 hover:text-gray-600"
               onClick={() => setShowPassword((prev) => !prev)}
@@ -110,8 +141,10 @@ const SignUp = () => {
             className="w-full rounded-xl py-3 text-lg font-semibold text-white transition-colors duration-300"
             style={{ backgroundColor: Colors.primary }}
           >
-            Sign up
+            {loading ? "Registering..." : "Sign up"}
           </button>
+
+          {error && <p className="mt-2 text-red-500">{error}</p>}
         </form>
 
         {/* Divider */}
@@ -124,17 +157,21 @@ const SignUp = () => {
           </div>
         </div>
 
-        {/* Google login only */}
+        {/* Google signup */}
         <div className="mt-6">
-          <button className="w-full flex items-center justify-center gap-3 border border-gray-300 rounded-lg py-3 hover:bg-gray-100 transition">
+          <button
+            onClick={() => {
+              window.location.href =
+                "http://localhost:5000/api/auth/google?signup=true";
+            }}
+            className="w-full flex items-center justify-center gap-3 border rounded-lg py-3 hover:bg-gray-100"
+          >
             <img
               src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
-              alt="Google logo"
+              alt="Google"
               className="w-5 h-5"
             />
-            <span className="text-sm font-medium text-gray-700">
-              Continue with Google
-            </span>
+            Continue with Google
           </button>
         </div>
 
