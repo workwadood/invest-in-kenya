@@ -33,6 +33,10 @@ import FAQPage from "../../pages/user/FAQ";
 import Disclaimer from "../../pages/user/Disclaimer";
 import PartnershipsPage from "../../pages/user/Partnerships";
 import UsefulLinksPage from "../../pages/user/UsefulLinksPage";
+import AuthSuccess from "../../components/common/user/AuthSuccess";
+import ForgotPassword from "../../pages/auth/ForgotPassword";
+import VerifyOtp from "../../pages/auth/VerifyOtp";
+import ResetPassword from "../../pages/auth/ResetPassword";
 
 import UserDashboard from "../../pages/dashboard/UserDashboard";
 import AdminDashboard from "../../pages/dashboard/AdminDashboard";
@@ -85,6 +89,10 @@ const AppWrapper = () => {
           <Route path="/agriculture" element={<Agriculture />} />
           <Route path="/tourism" element={<Tourism />} />
           <Route path="/government-services" element={<GovernmentServices />} />
+          <Route path="/auth/success" element={<AuthSuccess />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="/verify-otp" element={<VerifyOtp />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
 
           <Route path="/user-dashboard" element={<UserDashboard />} />
           <Route path="/admin-dashboard" element={<AdminDashboard />} />
