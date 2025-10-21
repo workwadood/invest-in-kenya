@@ -78,8 +78,8 @@ const WhyKenyaSection = () => {
 
         {/* 🔹 Opportunities Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mb-12">
-          {filteredOpportunities.map((opportunity) => (
-            <OpportunityCard key={opportunity.id} {...opportunity} />
+          {filteredOpportunities.map((item, index) => (
+            <OpportunityCard key={item.id || index} data={item} />
           ))}
         </div>
 

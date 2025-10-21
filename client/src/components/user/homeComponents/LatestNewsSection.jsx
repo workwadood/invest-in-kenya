@@ -1,30 +1,28 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { newsItems, Colors, regions } from "../../../utils/Data";
 import NewsCard from "../../cards/user/NewsCard";
+import { Colors } from "../../../utils/Data";
 
 const LatestNewsSection = () => {
-  const [selectedRegion, setSelectedRegion] = useState("All Regions");
-  const [visibleNews, setVisibleNews] = useState(newsItems);
+  const [visibleNews, setVisibleNews] = useState([]);
   const navigate = useNavigate();
 
-  // Filter news by selected region
+  // Fetch published news from backend
   useEffect(() => {
-    const handleResize = () => {
-      let filtered =
-        selectedRegion === "All Regions"
-          ? newsItems
-          : newsItems.filter((item) => item.region === selectedRegion);
-
-      if (window.innerWidth < 768) filtered = filtered.slice(0, 3);
-
-      setVisibleNews(filtered);
+    const fetchNews = async () => {
+      try {
+        const res = await fetch("http://localhost:5000/api/news/world-wide-news");
+        const data = await res.json();
+        console.log("Fetched Data:", data);
+        setVisibleNews((data.articles || []).slice(0, 6)); // show only first 6
+      } catch (error) {
+        console.error("Error fetching news:", error);
+      }
     };
+    
 
-    handleResize();
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, [selectedRegion]);
+    fetchNews();
+  }, []);
 
   return (
     <div className="max-w-7xl mx-auto px-6 sm:px-6 md:px-8 lg:px-1 py-3 mb-10">
@@ -33,34 +31,26 @@ const LatestNewsSection = () => {
         <h2 className="text-2xl sm:text-3xl font-bold text-gray-900">
           Latest News
         </h2>
-        <div className="flex items-center space-x-4">
-          <select
-            value={selectedRegion}
-            onChange={(e) => setSelectedRegion(e.target.value)}
-            className="border border-gray-300 rounded px-3 py-1 text-gray-600 text-sm cursor-pointer focus:ring-2 focus:ring-blue-400 focus:outline-none"
-          >
-            {regions.map((region, idx) => (
-              <option key={idx} value={region}>
-                {region}
-              </option>
-            ))}
-          </select>
-          <button
-            style={{ backgroundColor: Colors.primary }}
-            className="text-white text-sm font-semibold px-4 py-2 rounded focus:outline-none focus:ring-2"
-            onClick={() => {
-              navigate(`/live-news`);
-            }}
-          >
-            View All News
-          </button>
-        </div>
+        <button
+          style={{ backgroundColor: Colors.primary }}
+          className="text-white text-sm font-semibold px-4 py-2 rounded focus:outline-none focus:ring-2"
+          onClick={() => navigate(`/livePage`)}
+        >
+          View All News
+        </button>
       </div>
 
       {/* News Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-        {visibleNews.map((item, idx) => (
-          <NewsCard key={idx} {...item} idx={idx} />
+        {visibleNews.map((item) => (
+          <NewsCard
+            key={item.id}
+            img={item.image}
+            title={item.title}
+            description={(item.description || "").substring(0, 100) + "..."}
+            date={new Date(item.publishedAt).toLocaleDateString()}
+            idx={item.link} // since external, use link
+          />
         ))}
       </div>
     </div>
