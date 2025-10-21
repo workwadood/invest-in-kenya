@@ -93,6 +93,22 @@ export const regions = [
   "Mountain Region",
   "Coast Region",
 ];
+export const kenyaRegions = {
+  "Northern Region": ["Garissa", "Wajir", "Mandera", "Isiolo", "Marsabit"],
+  "Coast Region": ["Mombasa", "Kwale", "Kilifi", "Tana River", "Lamu", "Taita"],
+  "Lake Region": ["Kisumu", "Homa Bay", "Migori", "Kisii", "Nyamira"],
+  "Rift Valley Region": [
+    "Kakamega", "Vihiga", "Bungoma", "Busia", "Siaya", "Kisumu",
+    "Uasin Gishu", "Elgeyo Marakwet", "Nandi", "Baringo", "Nakuru",
+    "Narok", "Kajiado", "Kericho", "Bomet", "Nairobi"
+  ],
+  "Nairobi Region": ["Nairobi"],
+  "Mountain Region": [
+    "Meru", "Tharaka-Nithi", "Embu", "Kitui", "Machakos", "Makueni",
+    "Nyandarua", "Nyeri", "Kirinyaga", "Muranga", "Kiambu", "Laikipia"
+  ],
+};
+
 export const REGION_DISPLAY_NAMES = {
   northernregion: "Northern Region",
   coastregion: "Coast Region",

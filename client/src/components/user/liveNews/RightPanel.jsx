@@ -10,12 +10,8 @@ const RightPanel = ({ content = [] }) => {
             className="bg-white rounded-2xl shadow-md overflow-hidden transform transition-all duration-300 ease-in-out hover:shadow-xl hover:scale-[1.03] hover:-translate-y-1 cursor-pointer group"
           >
             <div className="overflow-hidden rounded-t-2xl">
-              <img
-                src={item.image}
-                alt={item.title}
-                loading="lazy"
-                className="w-full h-48 object-cover rounded-t-2xl transition-transform duration-500 ease-in-out group-hover:scale-105"
-              />
+            <img src={item.image} alt={item.title} className="w-full h-48 object-cover" />
+
             </div>
 
             <div className="p-4">
