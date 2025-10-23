@@ -44,26 +44,25 @@ const LatestInvestmentNewsSection = () => {
           <>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {displayedNews.length > 0 ? (
-                displayedNews.map((news, index) => {
-                  const image =
-                    news.image && news.image.trim() !== ""
-                      ? news.image
-                      : "https://t4.ftcdn.net/jpg/07/91/22/59/240_F_791225927_caRPPH99D6D1iFonkCRmCGzkJPf36QDw.jpg";
-
-                  return (
-                    <NewsCard
-                      key={index}
-                      image={image}
-                      title={news.title || "Untitled News"}
-                      description={
-                        (
-                          news.description || "No description available."
-                        ).substring(0, 100) + "..."
-                      }
-                      link={news.link}
-                    />
-                  );
-                })
+             displayedNews.map((news, index) => {
+              const image =
+                typeof news.image === "string" && news.image.trim() !== ""
+                  ? news.image
+                  : "https://t4.ftcdn.net/jpg/07/91/22/59/240_F_791225927_caRPPH99D6D1iFonkCRmCGzkJPf36QDw.jpg";
+            
+              return (
+                <NewsCard
+                  key={index}
+                  image={image}
+                  title={news.title || "Untitled News"}
+                  description={
+                    (news.description || "No description available.").substring(0, 100) + "..."
+                  }
+                  link={news.link}
+                />
+              );
+            })
+            
               ) : (
                 <p className="text-center text-gray-500 col-span-full">
                   No Kenya news available right now.

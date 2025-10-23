@@ -45,9 +45,16 @@ import AdminDashboard from "../../pages/dashboard/AdminDashboard";
 const AppWrapper = () => {
   const location = useLocation();
 
+  
   const hideLayout =
-    location.pathname === "/user-dashboard" ||
-    location.pathname === "/admin-dashboard";
+  location.pathname === "/user-dashboard" ||
+  location.pathname === "/admin-dashboard" ||
+  location.pathname === "/login" ||
+  location.pathname === "/signup" ||
+  location.pathname === "/forgot-password" ||
+  location.pathname === "/verify-otp" ||
+  location.pathname === "/reset-password";
+
 
   const isHomePage = location.pathname === "/";
 
