@@ -10,8 +10,19 @@ const RightPanel = ({ content = [] }) => {
             className="bg-white rounded-2xl shadow-md overflow-hidden transform transition-all duration-300 ease-in-out hover:shadow-xl hover:scale-[1.03] hover:-translate-y-1 cursor-pointer group"
           >
             <div className="overflow-hidden rounded-t-2xl">
-            <img src={item.image} alt={item.title} className="w-full h-48 object-cover" />
-
+              <img
+                src={
+                  item.image ||
+                  "https://t4.ftcdn.net/jpg/07/91/22/59/240_F_791225927_caRPPH99D6D1iFonkCRmCGzkJPf36QDw.jpg"
+                }
+                alt={item.title}
+                className="w-full h-48 object-cover"
+                onError={(e) => {
+                  e.target.onerror = null;
+                  e.target.src =
+                    "https://t4.ftcdn.net/jpg/07/91/22/59/240_F_791225927_caRPPH99D6D1iFonkCRmCGzkJPf36QDw.jpg";
+                }}
+              />
             </div>
 
             <div className="p-4">

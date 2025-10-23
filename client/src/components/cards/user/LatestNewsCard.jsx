@@ -12,9 +12,17 @@ const NewsCard = ({ title, description, image, link }) => {
     >
       <div className="relative overflow-hidden rounded-t-xl h-48 md:h-56">
         <img
-          src={image}
+          src={
+            image ||
+            "https://t4.ftcdn.net/jpg/07/91/22/59/240_F_791225927_caRPPH99D6D1iFonkCRmCGzkJPf36QDw.jpg"
+          }
           alt={title}
           className="absolute inset-0 w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500 ease-in-out"
+          onError={(e) => {
+            e.target.onerror = null;
+            e.target.src =
+              "https://t4.ftcdn.net/jpg/07/91/22/59/240_F_791225927_caRPPH99D6D1iFonkCRmCGzkJPf36QDw.jpg";
+          }}
         />
       </div>
       <div className="p-6">
@@ -24,6 +32,5 @@ const NewsCard = ({ title, description, image, link }) => {
     </a>
   );
 };
-
 
 export default NewsCard;
