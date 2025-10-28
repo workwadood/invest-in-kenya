@@ -1,11 +1,13 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import API from "../../api/axios";
 
+const storedUser = localStorage.getItem("userData");
+
 const initialState = {
-  user: null,
+  user: storedUser ? JSON.parse(storedUser) : null,
   loading: false,
   error: null,
-  auth: false,
+  auth: !!storedUser,
 };
 
 // 🧠 Signup Thunk
@@ -62,9 +64,7 @@ export const logoutUserThunk = createAsyncThunk(
     } catch (err) {
       return rejectWithValue(err.response?.data?.message || "Logout failed");
     }
-
   }
-  
 );
 
 // 1️⃣ Send OTP to email
@@ -75,7 +75,9 @@ export const forgotPassword = createAsyncThunk(
       const res = await API.post("/api/auth/password/forgot", { email });
       return res.data;
     } catch (error) {
-      return rejectWithValue(error.response?.data?.message || "Something went wrong");
+      return rejectWithValue(
+        error.response?.data?.message || "Something went wrong"
+      );
     }
   }
 );
@@ -103,11 +105,12 @@ export const resetPassword = createAsyncThunk(
       });
       return res.data;
     } catch (error) {
-      return rejectWithValue(error.response?.data?.message || "Password reset failed");
+      return rejectWithValue(
+        error.response?.data?.message || "Password reset failed"
+      );
     }
   }
 );
-
 
 export const fetchCurrentUser = createAsyncThunk(
   "user/fetchCurrent",
@@ -116,12 +119,12 @@ export const fetchCurrentUser = createAsyncThunk(
       const res = await API.get("/api/auth/me"); // ✅ check this path
       return res.data.user;
     } catch (err) {
-      return rejectWithValue(err.response?.data?.message || "Failed to fetch user");
+      return rejectWithValue(
+        err.response?.data?.message || "Failed to fetch user"
+      );
     }
   }
 );
-
-
 
 // 🧩 Slice
 const userSlice = createSlice({
@@ -141,6 +144,7 @@ const userSlice = createSlice({
       localStorage.removeItem("accessToken");
       localStorage.removeItem("userRole");
       localStorage.removeItem("userEmail");
+      localStorage.removeItem("userData"); // ✅ add this
     },
   },
   extraReducers: (builder) => {
@@ -162,7 +166,6 @@ const userSlice = createSlice({
         state.loading = false;
         state.error = action.payload;
       })
-      
 
       // LOGIN
       .addCase(loginUser.pending, (state) => {
@@ -173,6 +176,10 @@ const userSlice = createSlice({
         state.user = action.payload.user;
         state.auth = true;
         state.error = null;
+
+        // ✅ Save to localStorage (for refresh persistence)
+        localStorage.setItem("token", action.payload.token);
+        localStorage.setItem("userData", JSON.stringify(action.payload.user));
       })
       .addCase(loginUser.rejected, (state, action) => {
         state.loading = false;
@@ -219,7 +226,6 @@ const userSlice = createSlice({
         state.user = null;
         state.auth = false;
       });
-      
   },
 });
 

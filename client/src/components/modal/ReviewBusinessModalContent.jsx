@@ -7,65 +7,74 @@ const ReviewBusinessModalContent = ({ promo, onApprove, onReject }) => {
   return (
     <div className="p-3 sm:p-5 space-y-4 max-h-[80vh] overflow-y-auto custom-scrollbar">
       {/* Title */}
-      <h3 className="text-base sm:text-xl font-semibold text-gray-800 text-center sm:text-left break-words overflow-wrap-anywhere">
+      <h3 className="text-base sm:text-xl font-semibold text-gray-800 text-center sm:text-left break-words">
         {promo.title}
       </h3>
 
-      {/* Company Info */}
+      {/* Business Name */}
       <p className="text-xs sm:text-sm text-gray-600 break-words">
-        <span className="font-semibold text-gray-800">🏢 Company:</span>{" "}
-        {promo.company || "N/A"}
+        <span className="font-semibold text-gray-800">🏢 Business Name:</span>{" "}
+        {promo.businessName || "N/A"}
       </p>
 
       {/* Validity Dates */}
       <div className="flex flex-wrap items-center text-xs sm:text-sm text-gray-600">
         <span className="font-semibold text-gray-800">📅 Valid From:</span>
-        <span className="ml-1">{promo.validFrom || "N/A"}</span>
+        <span className="ml-1">
+          {promo.validFrom
+            ? new Date(promo.validFrom).toLocaleDateString()
+            : "N/A"}
+        </span>
         <span className="mx-2 text-gray-400">→</span>
         <span className="font-semibold text-gray-800">Valid To:</span>
-        <span className="ml-1">{promo.validTo || "N/A"}</span>
+        <span className="ml-1">
+          {promo.validTo ? new Date(promo.validTo).toLocaleDateString() : "N/A"}
+        </span>
       </div>
 
-      {/* Details */}
+      {/* Description / Content */}
       <p className="text-sm sm:text-base text-gray-700 leading-relaxed break-words">
-        {promo.details || "No additional details provided."}
+        {promo.content || "No details provided."}
       </p>
 
-      {/* Media Section */}
-      {promo.media && promo.media.length > 0 ? (
-        <div className="space-y-3">
-          {promo.media.map((item, i) =>
-            item.type === "image" ? (
-              <img
-                key={i}
-                src={item.src}
-                alt="promotion media"
-                className="rounded-xl w-full max-h-52 sm:max-h-64 object-cover shadow-md"
-              />
-            ) : (
-              <video
-                key={i}
-                controls
-                className="rounded-xl w-full max-h-52 sm:max-h-64 object-cover shadow-md"
-              >
-                <source src={item.src} type="video/mp4" />
-              </video>
-            )
-          )}
-        </div>
+      {/* Image */}
+      {promo.image && promo.image.url ? (
+        <img
+          src={promo.image.url}
+          alt="promotion media"
+          className="rounded-xl w-full max-h-64 object-cover shadow-md"
+        />
       ) : (
         <p className="text-gray-500 italic text-center">
-          No media uploaded for this promotion.
+          No image uploaded for this promotion.
         </p>
       )}
 
-      {/* Investment Ask */}
+      {/* Investment Amount */}
       <p className="text-sm sm:text-base text-gray-800 font-semibold mt-3 sm:mt-4">
         💰 Investment Ask:{" "}
         <span className="text-gray-700 font-medium">
-          {promo.investmentAsk || "Not specified"}
+          {promo.investmentAmount || "Not specified"}
         </span>
       </p>
+
+      {/* Category */}
+      <p className="text-sm sm:text-base text-gray-800 font-semibold">
+        🏷️ Category:{" "}
+        <span className="text-gray-700 font-medium">
+          {promo.category || "N/A"}
+        </span>
+      </p>
+
+      {/* Author */}
+      {promo.author && (
+        <p className="text-sm sm:text-base text-gray-800 font-semibold">
+          👤 Posted by:{" "}
+          <span className="text-gray-700 font-medium">
+            {promo.author.name || promo.author.email || "Unknown User"}
+          </span>
+        </p>
+      )}
 
       {/* Approve / Reject Buttons */}
       <div className="flex flex-col sm:flex-row justify-center sm:justify-end gap-2 sm:gap-4 pt-4 sm:pt-6">

@@ -6958,12 +6958,13 @@ export const iconsMap = {
 export const businessFormInitialValues = {
   title: "",
   businessName: "",
-  investment: "",
   description: "",
+  investmentAmount: "",
   validFrom: "",
   validTo: "",
-  media: null,
+  image: null, // file
 };
+
 
 export const businessFormFields = [
   {
@@ -6978,7 +6979,7 @@ export const businessFormFields = [
   },
   {
     label: "Investment Amount",
-    name: "investment",
+    name: "investmentAmount", // ✅ changed
     placeholder: "e.g., 50000",
     type: "number",
   },
