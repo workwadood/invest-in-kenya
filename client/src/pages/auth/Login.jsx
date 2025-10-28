@@ -47,150 +47,166 @@ const Login = () => {
   };
 
   // Login submit
-  const handleLoginSubmit = (e) => {
+  const handleLoginSubmit = async (e) => {
     e.preventDefault();
     const validationErrors = validateLogin(formData);
     setErrors(validationErrors);
-
+  
     if (Object.keys(validationErrors).length === 0) {
-      dispatch(loginUser(formData));
+      try {
+        const res = await dispatch(loginUser(formData)).unwrap(); 
+  
+        // ✅ Save token and user data to localStorage
+        localStorage.setItem("token", res.token); 
+        localStorage.setItem("userData", JSON.stringify(res.user));
+  
+        alert("Login successful!");
+  
+        // ✅ Navigate based on role
+        if (res.user.role === "user") navigate("/user-dashboard");
+        else navigate("/admin-dashboard");
+      } catch (err) {
+        console.error("Login error:", err);
+        alert("Login failed! Please check credentials.");
+      }
     }
   };
-  // Add this before return()
-  const socialIconStyle = {
-    facebook: { backgroundColor: "rgba(59, 89, 152, 0.2)" },
-    twitter: { backgroundColor: "rgba(29, 161, 242, 0.2)" },
-    google: { backgroundColor: "rgba(219, 68, 55, 0.2)" },
-    linkedin: { backgroundColor: "rgba(0, 119, 181, 0.2)" },
-  };
+  
+
+  // // Add this before return()
+  // const socialIconStyle = {
+  //   facebook: { backgroundColor: "rgba(59, 89, 152, 0.2)" },
+  //   twitter: { backgroundColor: "rgba(29, 161, 242, 0.2)" },
+  //   google: { backgroundColor: "rgba(219, 68, 55, 0.2)" },
+  //   linkedin: { backgroundColor: "rgba(0, 119, 181, 0.2)" },
+  // };
 
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-white">
       {/* Left Form Section */}
       <div className="w-full md:w-1/2 flex flex-col justify-center items-center px-6 sm:px-10 md:px-16 lg:px-20 py-12 bg-white relative">
-  {/* Optional subtle gradient pattern */}
-  <div
-    className="absolute inset-0 opacity-[0.06] pointer-events-none"
-    style={{
-      background:
-        "radial-gradient(circle at 20% 30%, #D4AF37 0%, transparent 50%), radial-gradient(circle at 80% 70%, #ffb400 0%, transparent 50%)",
-    }}
-  ></div>
+        {/* Optional subtle gradient pattern */}
+        <div
+          className="absolute inset-0 opacity-[0.06] pointer-events-none"
+          style={{
+            background:
+              "radial-gradient(circle at 20% 30%, #D4AF37 0%, transparent 50%), radial-gradient(circle at 80% 70%, #ffb400 0%, transparent 50%)",
+          }}
+        ></div>
 
-  <div className="w-full max-w-md bg-white rounded-2xl shadow-lg p-8 sm:p-10 relative z-10">
-    {/* Logo */}
-    <div className="flex justify-center mb-6">
-      <img
-        src={logo}
-        alt="Invest in Kenya Logo"
-        className="h-22 w-auto object-contain"
-      />
-    </div>
+        <div className="w-full max-w-md bg-white rounded-2xl shadow-lg p-8 sm:p-10 relative z-10">
+          {/* Logo */}
+          <div className="flex justify-center mb-6">
+            <img
+              src={logo}
+              alt="Invest in Kenya Logo"
+              className="h-22 w-auto object-contain"
+            />
+          </div>
 
-    <p className="text-center text-gray-500 text-base sm:text-lg mb-8">
-      Login to{" "}
-      <span className="text-[#D4AF37] font-medium">Invest in Kenya</span>
-    </p>
+          <p className="text-center text-gray-500 text-base sm:text-lg mb-8">
+            Login to{" "}
+            <span className="text-[#D4AF37] font-medium">Invest in Kenya</span>
+          </p>
 
-    {error && <p className="text-center text-red-500">{error}</p>}
+          {error && <p className="text-center text-red-500">{error}</p>}
 
-    <form className="space-y-5" onSubmit={handleLoginSubmit}>
-      {/* Email */}
-      <div>
-        <input
-          type="email"
-          name="email"
-          placeholder="Email address"
-          value={formData.email}
-          onChange={handleChange}
-          className={`w-full rounded-xl border ${
-            errors.email ? "border-red-500" : "border-gray-300"
-          } bg-gray-50 px-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#D4AF37]`}
-        />
-        {errors.email && (
-          <p className="mt-1 text-sm text-red-500">{errors.email}</p>
-        )}
+          <form className="space-y-5" onSubmit={handleLoginSubmit}>
+            {/* Email */}
+            <div>
+              <input
+                type="email"
+                name="email"
+                placeholder="Email address"
+                value={formData.email}
+                onChange={handleChange}
+                className={`w-full rounded-xl border ${
+                  errors.email ? "border-red-500" : "border-gray-300"
+                } bg-gray-50 px-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#D4AF37]`}
+              />
+              {errors.email && (
+                <p className="mt-1 text-sm text-red-500">{errors.email}</p>
+              )}
+            </div>
+
+            {/* Password */}
+            <div className="relative">
+              <input
+                type={showPassword ? "text" : "password"}
+                name="password"
+                placeholder="Password"
+                value={formData.password}
+                onChange={handleChange}
+                className={`w-full rounded-xl border ${
+                  errors.password ? "border-red-500" : "border-gray-300"
+                } bg-gray-50 px-4 py-3 pr-12 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#D4AF37]`}
+              />
+              <span
+                className="absolute right-4 top-[30%] -translate-y-1/2 cursor-pointer text-gray-400 hover:text-gray-600"
+                onClick={() => setShowPassword((prev) => !prev)}
+              >
+                {showPassword ? <FiEyeOff size={20} /> : <FiEye size={20} />}
+              </span>
+              {errors.password && (
+                <p className="mt-1 text-sm text-red-500">{errors.password}</p>
+              )}
+              {/* Forgot Password */}
+              <Link
+                to="/forgot-password"
+                className="block text-right mt-2 text-sm text-gray-500 hover:text-[#D4AF37] transition"
+              >
+                Forgot Password?
+              </Link>
+            </div>
+
+            {/* Submit */}
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full rounded-xl py-3 text-lg font-semibold text-white transition-transform duration-300 hover:scale-[1.02] shadow-md"
+              style={{
+                background: `${Colors.primary}`,
+              }}
+            >
+              {loading ? "Logging in..." : "Log in"}
+            </button>
+          </form>
+
+          {/* Divider */}
+          <div className="flex items-center justify-center my-6">
+            <span className="w-1/5 border-t border-gray-300"></span>
+            <span className="mx-3 text-gray-400 text-sm">or</span>
+            <span className="w-1/5 border-t border-gray-300"></span>
+          </div>
+
+          {/* Google Signup */}
+          <button
+            onClick={() => {
+              window.location.href =
+                "http://localhost:5000/api/auth/google?signup=true";
+            }}
+            className="w-full flex items-center justify-center gap-3 border border-gray-300 bg-white hover:bg-gray-50 text-gray-800 rounded-lg py-3 transition-all duration-300"
+          >
+            <img
+              src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+              alt="Google"
+              className="w-5 h-5"
+            />
+            Continue with Google
+          </button>
+
+          {/* ✅ Mobile Only Sign Up Link */}
+          <p className="text-center text-gray-500 text-sm mt-6 md:hidden">
+            Don’t have an account?{" "}
+            <Link
+              to="/signup"
+              className="text-[#D4AF37] font-medium hover:underline transition"
+            >
+              Sign up
+            </Link>
+          </p>
+        </div>
       </div>
-
-      {/* Password */}
-      <div className="relative">
-        <input
-          type={showPassword ? "text" : "password"}
-          name="password"
-          placeholder="Password"
-          value={formData.password}
-          onChange={handleChange}
-          className={`w-full rounded-xl border ${
-            errors.password ? "border-red-500" : "border-gray-300"
-          } bg-gray-50 px-4 py-3 pr-12 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#D4AF37]`}
-        />
-        <span
-          className="absolute right-4 top-[30%] -translate-y-1/2 cursor-pointer text-gray-400 hover:text-gray-600"
-          onClick={() => setShowPassword((prev) => !prev)}
-        >
-          {showPassword ? <FiEyeOff size={20} /> : <FiEye size={20} />}
-        </span>
-        {errors.password && (
-          <p className="mt-1 text-sm text-red-500">{errors.password}</p>
-        )}
-        {/* Forgot Password */}
-        <Link
-          to="/forgot-password"
-          className="block text-right mt-2 text-sm text-gray-500 hover:text-[#D4AF37] transition"
-        >
-          Forgot Password?
-        </Link>
-      </div>
-
-      {/* Submit */}
-      <button
-        type="submit"
-        disabled={loading}
-        className="w-full rounded-xl py-3 text-lg font-semibold text-white transition-transform duration-300 hover:scale-[1.02] shadow-md"
-        style={{
-          background: `${Colors.primary}`,
-        }}
-      >
-        {loading ? "Logging in..." : "Log in"}
-      </button>
-    </form>
-
-    {/* Divider */}
-    <div className="flex items-center justify-center my-6">
-      <span className="w-1/5 border-t border-gray-300"></span>
-      <span className="mx-3 text-gray-400 text-sm">or</span>
-      <span className="w-1/5 border-t border-gray-300"></span>
-    </div>
-
-    {/* Google Signup */}
-    <button
-      onClick={() => {
-        window.location.href =
-          "http://localhost:5000/api/auth/google?signup=true";
-      }}
-      className="w-full flex items-center justify-center gap-3 border border-gray-300 bg-white hover:bg-gray-50 text-gray-800 rounded-lg py-3 transition-all duration-300"
-    >
-      <img
-        src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
-        alt="Google"
-        className="w-5 h-5"
-      />
-      Continue with Google
-    </button>
-
-    {/* ✅ Mobile Only Sign Up Link */}
-    <p className="text-center text-gray-500 text-sm mt-6 md:hidden">
-      Don’t have an account?{" "}
-      <Link
-        to="/signup"
-        className="text-[#D4AF37] font-medium hover:underline transition"
-      >
-        Sign up
-      </Link>
-    </p>
-  </div>
-</div>
-
 
       {/* Right Gradient Section */}
       <div

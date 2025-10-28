@@ -1,7 +1,6 @@
 import React from "react";
 import { UserCircleIcon, KeyIcon } from "@heroicons/react/24/outline";
 import { Colors, settingsSections } from "../../../utils/Data";
-import ProfileForm from "./ProfileForm";
 import PasswordForm from "./PasswordForm";
 
 const Settings = () => {
@@ -16,8 +15,8 @@ const Settings = () => {
         </p>
       </header>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <ProfileForm section={settingsSections.profile} />
+      <div className="">
+      
         <PasswordForm section={settingsSections.security} />
       </div>
     </div>

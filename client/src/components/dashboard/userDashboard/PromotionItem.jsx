@@ -1,36 +1,62 @@
-import { statusColors } from "../../../utils/Data";
+import React, { useState } from "react";
+import axios from "axios";
+import { Colors } from "../../../utils/Data";
 
-const getStatusColorClasses = (status) =>
-  statusColors[status] ||
-  `bg-indigo-100 text-indigo-800 ring-1 ring-inset ring-indigo-200`;
+const PromotionItem = ({ promo }) => {
+  const [paymentStatus, setPaymentStatus] = useState(promo.paymentStatus);
 
-const PromotionItem = ({ promo, onClick }) => (
-  <li
-    onClick={onClick}
-    className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-4 px-4 sm:px-6 py-4 transition duration-150 ease-in-out hover:bg-indigo-50/50 cursor-pointer"
-  >
-    <div className="flex-1 min-w-0">
-      <p className="font-semibold text-base sm:text-lg text-gray-900 truncate">
-        {promo.title}
-      </p>
-      <p className="text-sm text-gray-500 mt-0.5 truncate">
-        {promo.businessName}
-      </p>
-    </div>
+  const handlePayNow = async () => {
+    try {
+      const response = await axios.post(
+        "http://localhost:5000/api/payment/create-checkout-session",
+        {
+          promotionId: promo._id,
+          amount: promo.investmentAmount || 1000,
+        },
+        { withCredentials: true } // ✅ send cookie for auth
+      );
 
-    <div className="flex flex-wrap sm:flex-nowrap justify-between sm:justify-end items-center gap-2 sm:gap-4 w-full sm:w-auto">
-      <span
-        className={`inline-flex items-center justify-center w-28 h-8 text-xs sm:text-sm font-medium rounded-full ${getStatusColorClasses(
-          promo.status
-        )}`}
-      >
-        {promo.status}
-      </span>
-      <div className="text-xs sm:text-sm text-gray-700 font-medium">
-        Valid Till: {promo.validTo === "N/A" ? "Ongoing" : promo.validTo}
+      // Redirect to Stripe checkout
+      window.location.href = response.data.url;
+    } catch (err) {
+      console.error("Payment error:", err.response?.data || err.message);
+      alert("Error initiating payment. Make sure you are logged in.");
+    }
+  };
+
+  return (
+    <li className="p-6 bg-white rounded-xl shadow-lg flex justify-between items-center space-x-6 border border-gray-100">
+      <div className="flex flex-col space-y-2">
+        <h4 className="text-lg font-bold text-gray-900">{promo.title}</h4>
+        <p className="text-sm text-gray-500">{promo.businessName}</p>
+        <div className="text-sm flex flex-wrap gap-2">
+          <span className="bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full font-medium">
+            Status: {promo.status}
+          </span>
+          <span
+            className={`px-2 py-0.5 rounded-full font-medium ${
+              paymentStatus === "Paid"
+                ? "bg-green-100 text-green-800"
+                : "bg-red-100 text-red-700"
+            }`}
+          >
+            {paymentStatus || "Unpaid"}
+          </span>
+        </div>
       </div>
-    </div>
-  </li>
-);
+
+      {promo.status?.toLowerCase() === "approved" &&
+        paymentStatus !== "Paid" && (
+          <button
+            onClick={handlePayNow}
+            className="px-5 py-2 text-white font-semibold rounded-lg shadow-md hover:opacity-90 transition"
+            style={{ backgroundColor: Colors.primary }}
+          >
+            Pay Now
+          </button>
+        )}
+    </li>
+  );
+};
 
 export default PromotionItem;

@@ -125,7 +125,7 @@ const PasswordForm = ({
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-white shadow-xl rounded-2xl p-8 border border-gray-200 flex flex-col"
+      className="bg-white shadow-xl rounded-2xl p-8 border border-gray-200 "
     >
       {/* Toast Notification using transition classes for fade-in/out */}
       {successMessage && (

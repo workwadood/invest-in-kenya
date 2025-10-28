@@ -1,5 +1,7 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import "@fortawesome/fontawesome-free/css/all.min.css";
 import "@fortawesome/fontawesome-free/css/all.min.css";
 
 import Navbar from "../common/user/Navbar";
@@ -41,20 +43,30 @@ import LiveNewsPage from "../../components/user/homeComponents/LiveNewsPage";
 
 import UserDashboard from "../../pages/dashboard/UserDashboard";
 import AdminDashboard from "../../pages/dashboard/AdminDashboard";
+import { setUser } from "../../redux/slices/userSlice";
+import PaymentSuccess from "../../components/common/dashboard/PaymentSuccess";
+
 
 const AppWrapper = () => {
   const location = useLocation();
+  const dispatch = useDispatch();
 
-  
+
+  useEffect(() => {
+    const storedUser = localStorage.getItem("userData");
+    if (storedUser) {
+      dispatch(setUser(JSON.parse(storedUser)));
+    }
+  }, [dispatch]);
+
   const hideLayout =
-  location.pathname === "/user-dashboard" ||
-  location.pathname === "/admin-dashboard" ||
-  location.pathname === "/login" ||
-  location.pathname === "/signup" ||
-  location.pathname === "/forgot-password" ||
-  location.pathname === "/verify-otp" ||
-  location.pathname === "/reset-password";
-
+    location.pathname === "/user-dashboard" ||
+    location.pathname === "/admin-dashboard" ||
+    location.pathname === "/login" ||
+    location.pathname === "/signup" ||
+    location.pathname === "/forgot-password" ||
+    location.pathname === "/verify-otp" ||
+    location.pathname === "/reset-password";
 
   const isHomePage = location.pathname === "/";
 
@@ -103,6 +115,8 @@ const AppWrapper = () => {
           <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/verify-otp" element={<VerifyOtp />} />
           <Route path="/reset-password" element={<ResetPassword />} />
+          <Route path="/payment-success" element={<PaymentSuccess />} />
+
 
           <Route path="/user-dashboard" element={<UserDashboard />} />
           <Route path="/admin-dashboard" element={<AdminDashboard />} />
