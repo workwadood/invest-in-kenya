@@ -1,0 +1,233 @@
+import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import API from "../../api/axios";
+
+const storedUser = localStorage.getItem("userData");
+
+const initialState = {
+  user: storedUser ? JSON.parse(storedUser) : null,
+  loading: false,
+  error: null,
+  auth: !!storedUser,
+};
+
+// 🧠 Signup Thunk
+export const registerUser = createAsyncThunk(
+  "user/register",
+  async (formData, { rejectWithValue }) => {
+    try {
+      const res = await API.post("/api/auth/register", formData);
+      return {
+        user: res.data.user,
+        message: res.data.message || "Signup successful",
+      };
+    } catch (err) {
+      return rejectWithValue(err.response?.data?.message || "Signup failed");
+    }
+  }
+);
+
+// 🔑 Login Thunk
+export const loginUser = createAsyncThunk(
+  "user/login",
+  async (formData, { rejectWithValue }) => {
+    try {
+      const res = await API.post("/api/auth/login", formData);
+      return res.data;
+    } catch (err) {
+      return rejectWithValue(err.response?.data?.message || "Login failed");
+    }
+  }
+);
+
+// 🌐 Google Login Thunk
+export const loginWithGoogle = createAsyncThunk(
+  "user/google",
+  async (token, { rejectWithValue }) => {
+    try {
+      const res = await API.post("/api/auth/google/callback", { token });
+      return res.data; // { user, token, message? }
+    } catch (err) {
+      return rejectWithValue(
+        err.response?.data?.message || "Google login failed"
+      );
+    }
+  }
+);
+
+// 🚪 Logout Thunk
+export const logoutUserThunk = createAsyncThunk(
+  "user/logout",
+  async (_, { rejectWithValue }) => {
+    try {
+      const res = await API.post("/api/auth/logout");
+      return res.data;
+    } catch (err) {
+      return rejectWithValue(err.response?.data?.message || "Logout failed");
+    }
+  }
+);
+
+// 1️⃣ Send OTP to email
+export const forgotPassword = createAsyncThunk(
+  "user/forgotPassword",
+  async (email, { rejectWithValue }) => {
+    try {
+      const res = await API.post("/api/auth/password/forgot", { email });
+      return res.data;
+    } catch (error) {
+      return rejectWithValue(
+        error.response?.data?.message || "Something went wrong"
+      );
+    }
+  }
+);
+
+// 2️⃣ Verify OTP
+export const verifyOtp = createAsyncThunk(
+  "user/verifyOtp",
+  async ({ email, otp }, { rejectWithValue }) => {
+    try {
+      const res = await API.post("/api/auth/verify/otp", { email, otp });
+      return res.data;
+    } catch (error) {
+      return rejectWithValue(error.response?.data?.message || "Invalid OTP");
+    }
+  }
+);
+
+export const resetPassword = createAsyncThunk(
+  "user/resetPassword",
+  async ({ email, newPassword }, { rejectWithValue }) => {
+    try {
+      const res = await API.post("/api/auth/reset/password", {
+        email,
+        password: newPassword, // match backend field name
+      });
+      return res.data;
+    } catch (error) {
+      return rejectWithValue(
+        error.response?.data?.message || "Password reset failed"
+      );
+    }
+  }
+);
+
+export const fetchCurrentUser = createAsyncThunk(
+  "user/fetchCurrent",
+  async (_, { rejectWithValue }) => {
+    try {
+      const res = await API.get("/api/auth/me"); // ✅ check this path
+      return res.data.user;
+    } catch (err) {
+      return rejectWithValue(
+        err.response?.data?.message || "Failed to fetch user"
+      );
+    }
+  }
+);
+
+// 🧩 Slice
+const userSlice = createSlice({
+  name: "user",
+  initialState,
+  reducers: {
+    // ✅ set user manually (e.g., after Google Auth redirect)
+    setUser: (state, action) => {
+      state.user = action.payload;
+      state.auth = true;
+    },
+
+    // ✅ local logout (without hitting API)
+    clearUser: (state) => {
+      state.user = null;
+      state.auth = false;
+      localStorage.removeItem("accessToken");
+      localStorage.removeItem("userRole");
+      localStorage.removeItem("userEmail");
+      localStorage.removeItem("userData"); // ✅ add this
+    },
+  },
+  extraReducers: (builder) => {
+    builder
+      // REGISTER
+      .addCase(registerUser.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+        state.message = null;
+      })
+      .addCase(registerUser.fulfilled, (state, action) => {
+        state.loading = false;
+        state.auth = false; // user not logged in yet
+        state.user = null; // don't log in automatically
+        state.message = action.payload.message || "Registration successful!";
+        state.error = null;
+      })
+      .addCase(registerUser.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+
+      // LOGIN
+      .addCase(loginUser.pending, (state) => {
+        state.loading = true;
+      })
+      .addCase(loginUser.fulfilled, (state, action) => {
+        state.loading = false;
+        state.user = action.payload.user;
+        state.auth = true;
+        state.error = null;
+
+        // ✅ Save to localStorage (for refresh persistence)
+        localStorage.setItem("token", action.payload.token);
+        localStorage.setItem("userData", JSON.stringify(action.payload.user));
+      })
+      .addCase(loginUser.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+
+      // GOOGLE LOGIN
+      .addCase(loginWithGoogle.pending, (state) => {
+        state.loading = true;
+      })
+      .addCase(loginWithGoogle.fulfilled, (state, action) => {
+        state.loading = false;
+        state.user = action.payload.user;
+        state.auth = true;
+        state.error = null;
+      })
+      .addCase(loginWithGoogle.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+
+      // LOGOUT THUNK
+      // .addCase(logoutUserThunk.fulfilled, (state) => {
+      //   state.user = null;
+      //   state.auth = false;
+      //   state.loading = false;
+      //   state.error = null;
+      // })
+      .addCase(logoutUserThunk.fulfilled, (state) => {
+        state.user = null;
+        state.auth = false;
+        state.loading = false;
+        state.error = null;
+      })
+      .addCase(logoutUserThunk.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+      .addCase(fetchCurrentUser.fulfilled, (state, action) => {
+        state.user = action.payload;
+        state.auth = true;
+      })
+      .addCase(fetchCurrentUser.rejected, (state) => {
+        state.user = null;
+        state.auth = false;
+      });
+  },
+});
+
+export const { setUser, clearUser } = userSlice.actions;
+export default userSlice.reducer;

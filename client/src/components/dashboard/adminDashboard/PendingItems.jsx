@@ -2,6 +2,8 @@ import React from "react";
 import { CheckCircle2 } from "lucide-react";
 import { Colors } from "../../../utils/Data";
 import { useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
+
 
 const PendingItems = ({ items }) => {
   const navigate = useNavigate();

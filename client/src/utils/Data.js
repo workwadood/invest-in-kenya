@@ -93,6 +93,36 @@ export const regions = [
   "Mountain Region",
   "Coast Region",
 ];
+export const kenyaRegions = {
+  // 🇰🇪 The 47 Kenyan Counties grouped into 8 common geographic/economic regions.
+  "Coast Region": [
+      "Mombasa", "Kwale", "Kilifi", "Tana River", "Lamu", "Taita/Taveta"
+  ],
+  "North Eastern Region": [
+      "Garissa", "Wajir", "Mandera"
+  ],
+  "Eastern Region": [
+      "Isiolo", "Marsabit", "Meru", "Tharaka-Nithi", "Embu", "Kitui", "Machakos", "Makueni"
+  ],
+  "Central Region": [
+      "Nyandarua", "Nyeri", "Kirinyaga", "Murang'a", "Kiambu"
+  ],
+  "Rift Valley Region": [
+      "Turkana", "West Pokot", "Samburu", "Trans Nzoia", "Uasin Gishu", 
+      "Elgeyo/Marakwet", "Nandi", "Baringo", "Laikipia", "Nakuru", 
+      "Narok", "Kajiado", "Kericho", "Bomet"
+  ],
+  "Western Region": [
+      "Kakamega", "Vihiga", "Bungoma", "Busia"
+  ],
+  "Nyanza Region": [
+      "Siaya", "Kisumu", "Homa Bay", "Migori", "Kisii", "Nyamira"
+  ],
+  "Nairobi Region": [
+      "Nairobi"
+  ],
+};
+
 export const REGION_DISPLAY_NAMES = {
   northernregion: "Northern Region",
   coastregion: "Coast Region",
@@ -6942,12 +6972,13 @@ export const iconsMap = {
 export const businessFormInitialValues = {
   title: "",
   businessName: "",
-  investment: "",
   description: "",
+  investmentAmount: "",
   validFrom: "",
   validTo: "",
-  media: null,
+  image: null, // file
 };
+
 
 export const businessFormFields = [
   {
@@ -6962,7 +6993,7 @@ export const businessFormFields = [
   },
   {
     label: "Investment Amount",
-    name: "investment",
+    name: "investmentAmount", // ✅ changed
     placeholder: "e.g., 50000",
     type: "number",
   },

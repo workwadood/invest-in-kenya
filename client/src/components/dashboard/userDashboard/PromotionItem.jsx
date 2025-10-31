@@ -1,36 +1,79 @@
-import { statusColors } from "../../../utils/Data";
+import React, { useState } from "react";
+import axios from "axios";
+import { Colors } from "../../../utils/Data";
 
-const getStatusColorClasses = (status) =>
-  statusColors[status] ||
-  `bg-indigo-100 text-indigo-800 ring-1 ring-inset ring-indigo-200`;
+const PromotionItem = ({ promo }) => {
+  const [paymentStatus, setPaymentStatus] = useState(promo.paymentStatus);
 
-const PromotionItem = ({ promo, onClick }) => (
-  <li
-    onClick={onClick}
-    className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-4 px-4 sm:px-6 py-4 transition duration-150 ease-in-out hover:bg-indigo-50/50 cursor-pointer"
-  >
-    <div className="flex-1 min-w-0">
-      <p className="font-semibold text-base sm:text-lg text-gray-900 truncate">
-        {promo.title}
-      </p>
-      <p className="text-sm text-gray-500 mt-0.5 truncate">
+  const handlePayNow = async () => {
+    try {
+      const response = await axios.post(
+        "http://localhost:5000/api/payment/create-checkout-session",
+        {
+          promotionId: promo._id,
+          amount: promo.investmentAmount || 1000,
+        },
+        { withCredentials: true }
+      );
+      window.location.href = response.data.url; // 🔗 Redirect to Stripe checkout
+    } catch (err) {
+      console.error("Payment error:", err.response?.data || err.message);
+      alert("Error initiating payment. Make sure you are logged in.");
+    }
+  };
+
+  return (
+    <tr className="hover:bg-gray-50 transition">
+      {/* Business Name */}
+      <td className="px-6 py-3 text-gray-800 font-medium">
         {promo.businessName}
-      </p>
-    </div>
+      </td>
+      {/* Title */}
+      <td className="px-6 py-3 text-gray-700">{promo.title}</td>
 
-    <div className="flex flex-wrap sm:flex-nowrap justify-between sm:justify-end items-center gap-2 sm:gap-4 w-full sm:w-auto">
-      <span
-        className={`inline-flex items-center justify-center w-28 h-8 text-xs sm:text-sm font-medium rounded-full ${getStatusColorClasses(
-          promo.status
-        )}`}
-      >
-        {promo.status}
-      </span>
-      <div className="text-xs sm:text-sm text-gray-700 font-medium">
-        Valid Till: {promo.validTo === "N/A" ? "Ongoing" : promo.validTo}
-      </div>
-    </div>
-  </li>
-);
+      {/* Status */}
+      <td className="px-6 py-3">
+        <span
+          className={`px-3 py-1 rounded-full text-xs font-semibold ${
+            promo.status === "Approved"
+              ? "bg-green-100 text-green-700"
+              : promo.status === "Pending"
+              ? "bg-yellow-100 text-yellow-700"
+              : "bg-gray-100 text-gray-700"
+          }`}
+        >
+          {promo.status}
+        </span>
+      </td>
+
+      {/* Payment Status */}
+      <td className="px-6 py-3">
+        <span
+          className={`font-semibold ${
+            paymentStatus === "Paid" ? "text-green-600" : "text-red-500"
+          }`}
+        >
+          {paymentStatus || "Unpaid"}
+        </span>
+      </td>
+
+      {/* Action */}
+      <td className="px-6 py-3 text-center">
+        {promo.status?.toLowerCase() === "approved" &&
+        paymentStatus !== "Paid" ? (
+          <button
+            onClick={handlePayNow}
+            className="px-4 py-1.5 text-sm font-semibold rounded-lg shadow-md hover:shadow-lg transition"
+            style={{ backgroundColor: Colors.primary, color: "#fff" }}
+          >
+            Pay Now
+          </button>
+        ) : (
+          <span className="text-gray-400 text-sm">—</span>
+        )}
+      </td>
+    </tr>
+  );
+};
 
 export default PromotionItem;

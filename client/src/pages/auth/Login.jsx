@@ -1,61 +1,128 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { loginUser } from "../../redux/slices/userSlice";
+import { useNavigate, Link } from "react-router-dom";
 import { Colors } from "../../utils/Data";
-import { FcGoogle } from "react-icons/fc";
 import { FiEye, FiEyeOff } from "react-icons/fi";
-import { Link } from "react-router-dom";
 import { validateLogin } from "../../utils/validation";
+import {
+  FaFacebookF,
+  FaGooglePlusG,
+  FaTwitter,
+  FaLinkedinIn,
+} from "react-icons/fa"; // Icons for social login
+import logo from "../../assets/logo/LOGO.png";
 
 const Login = () => {
-  const [formData, setFormData] = useState({
-    email: "",
-    password: "",
-  });
-
+  const [formData, setFormData] = useState({ email: "", password: "" });
   const [errors, setErrors] = useState({});
   const [showPassword, setShowPassword] = useState(false);
+
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const { loading, error, user } = useSelector((state) => state.user);
+
+  // Redirect after successful login
+  useEffect(() => {
+    if (user && !loading) {
+      // alert("Login successful!");
+      if (user.role === "user") navigate("/user-dashboard");
+      else navigate("/admin-dashboard");
+    }
+  }, [user, loading, navigate]);
+
+  // Google signup success alert
+  useEffect(() => {
+    const query = new URLSearchParams(window.location.search);
+    const googleSignup = query.get("googleSignup");
+    if (googleSignup === "true") {
+      alert("Signup successful via Google!");
+      navigate("/login"); // optional redirect
+    }
+  }, [navigate]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  // Login submit
+  const handleLoginSubmit = async (e) => {
     e.preventDefault();
-    const validationErrors = validateLogin(formData); // ✅ using external function
+    const validationErrors = validateLogin(formData);
     setErrors(validationErrors);
-
+  
     if (Object.keys(validationErrors).length === 0) {
-      console.log("Login submitted:", formData);
-      // 🔥 API call / backend login here
+      try {
+        const res = await dispatch(loginUser(formData)).unwrap(); 
+  
+        // ✅ Save token and user data to localStorage
+        localStorage.setItem("token", res.token); 
+        localStorage.setItem("userData", JSON.stringify(res.user));
+  
+        alert("Login successful!");
+  
+        // ✅ Navigate based on role
+        if (res.user.role === "user") navigate("/user-dashboard");
+        else navigate("/admin-dashboard");
+      } catch (err) {
+        console.error("Login error:", err);
+        alert("Login failed! Please check credentials.");
+      }
     }
   };
+  
+
+  // // Add this before return()
+  // const socialIconStyle = {
+  //   facebook: { backgroundColor: "rgba(59, 89, 152, 0.2)" },
+  //   twitter: { backgroundColor: "rgba(29, 161, 242, 0.2)" },
+  //   google: { backgroundColor: "rgba(219, 68, 55, 0.2)" },
+  //   linkedin: { backgroundColor: "rgba(0, 119, 181, 0.2)" },
+  // };
 
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-white">
-      {/* Left Side (Form) */}
-      <div className="w-full md:w-1/2 flex flex-col justify-center items-center px-6 sm:px-10 md:px-16 lg:px-20 py-12">
-        <div className="w-full max-w-md space-y-6">
-          <h1 className="text-center text-3xl sm:text-4xl font-bold text-gray-900">
-            Welcome Back
-          </h1>
+      {/* Left Form Section */}
+      <div className="w-full md:w-1/2 flex flex-col justify-center items-center px-6 sm:px-10 md:px-16 lg:px-20 py-12 bg-white relative">
+        {/* Optional subtle gradient pattern */}
+        <div
+          className="absolute inset-0 opacity-[0.06] pointer-events-none"
+          style={{
+            background:
+              "radial-gradient(circle at 20% 30%, #D4AF37 0%, transparent 50%), radial-gradient(circle at 80% 70%, #ffb400 0%, transparent 50%)",
+          }}
+        ></div>
 
-          <p className="text-center text-gray-500 text-base sm:text-lg">
-            Login to Invest in Kenya
+        <div className="w-full max-w-md bg-white rounded-2xl shadow-lg p-8 sm:p-10 relative z-10">
+          {/* Logo */}
+          <div className="flex justify-center mb-6">
+            <img
+              src={logo}
+              alt="Invest in Kenya Logo"
+              className="h-22 w-auto object-contain"
+            />
+          </div>
+
+          <p className="text-center text-gray-500 text-base sm:text-lg mb-8">
+            Login to{" "}
+            <span className="text-[#D4AF37] font-medium">Invest in Kenya</span>
           </p>
 
-          <form className="space-y-5" onSubmit={handleSubmit}>
+          {error && <p className="text-center text-red-500">{error}</p>}
+
+          <form className="space-y-5" onSubmit={handleLoginSubmit}>
             {/* Email */}
             <div>
               <input
                 type="email"
-                id="email"
                 name="email"
                 placeholder="Email address"
                 value={formData.email}
                 onChange={handleChange}
                 className={`w-full rounded-xl border ${
                   errors.email ? "border-red-500" : "border-gray-300"
-                } bg-gray-50 px-4 py-3 text-gray-800 placeholder-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2`}
+                } bg-gray-50 px-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#D4AF37]`}
               />
               {errors.email && (
                 <p className="mt-1 text-sm text-red-500">{errors.email}</p>
@@ -66,18 +133,16 @@ const Login = () => {
             <div className="relative">
               <input
                 type={showPassword ? "text" : "password"}
-                id="password"
                 name="password"
                 placeholder="Password"
                 value={formData.password}
                 onChange={handleChange}
-                autoComplete="current-password"
                 className={`w-full rounded-xl border ${
                   errors.password ? "border-red-500" : "border-gray-300"
-                } bg-gray-50 px-4 py-3 pr-12 text-gray-800 placeholder-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2`}
+                } bg-gray-50 px-4 py-3 pr-12 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#D4AF37]`}
               />
               <span
-                className="absolute right-4 top-1/2 -translate-y-1/2 cursor-pointer text-gray-400 hover:text-gray-600"
+                className="absolute right-4 top-[30%] -translate-y-1/2 cursor-pointer text-gray-400 hover:text-gray-600"
                 onClick={() => setShowPassword((prev) => !prev)}
               >
                 {showPassword ? <FiEyeOff size={20} /> : <FiEye size={20} />}
@@ -85,43 +150,57 @@ const Login = () => {
               {errors.password && (
                 <p className="mt-1 text-sm text-red-500">{errors.password}</p>
               )}
+              {/* Forgot Password */}
+              <Link
+                to="/forgot-password"
+                className="block text-right mt-2 text-sm text-gray-500 hover:text-[#D4AF37] transition"
+              >
+                Forgot Password?
+              </Link>
             </div>
 
             {/* Submit */}
             <button
               type="submit"
-              className="w-full rounded-xl py-3 text-lg font-semibold text-white transition-colors duration-300"
-              style={{ backgroundColor: Colors.primary }}
+              disabled={loading}
+              className="w-full rounded-xl py-3 text-lg font-semibold text-white transition-transform duration-300 hover:scale-[1.02] shadow-md"
+              style={{
+                background: `${Colors.primary}`,
+              }}
             >
-              Log in
+              {loading ? "Logging in..." : "Log in"}
             </button>
           </form>
 
           {/* Divider */}
-          <div className="relative my-6">
-            <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-gray-300"></div>
-            </div>
-            <div className="relative flex justify-center text-sm">
-              <span className="bg-white px-3 text-gray-500">Or log in with</span>
-            </div>
+          <div className="flex items-center justify-center my-6">
+            <span className="w-1/5 border-t border-gray-300"></span>
+            <span className="mx-3 text-gray-400 text-sm">or</span>
+            <span className="w-1/5 border-t border-gray-300"></span>
           </div>
 
-          {/* Google login */}
-          <button className="flex items-center justify-center gap-3 w-full border border-gray-300 rounded-xl py-3 bg-white hover:bg-gray-100 transition">
-            <FcGoogle size={24} />
-            <span className="text-gray-700 font-medium">
-              Continue with Google
-            </span>
+          {/* Google Signup */}
+          <button
+            onClick={() => {
+              window.location.href =
+                "http://localhost:5000/api/auth/google?signup=true";
+            }}
+            className="w-full flex items-center justify-center gap-3 border border-gray-300 bg-white hover:bg-gray-50 text-gray-800 rounded-lg py-3 transition-all duration-300"
+          >
+            <img
+              src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+              alt="Google"
+              className="w-5 h-5"
+            />
+            Continue with Google
           </button>
 
-          {/* Sign Up Link */}
-          <p className="text-center text-sm text-gray-500 mt-6">
+          {/* ✅ Mobile Only Sign Up Link */}
+          <p className="text-center text-gray-500 text-sm mt-6 md:hidden">
             Don’t have an account?{" "}
             <Link
               to="/signup"
-              className="font-semibold hover:underline"
-              style={{ color: Colors.primary }}
+              className="text-[#D4AF37] font-medium hover:underline transition"
             >
               Sign up
             </Link>
@@ -129,14 +208,71 @@ const Login = () => {
         </div>
       </div>
 
-      {/* Right Side (Background Shape) */}
-      <div className="hidden md:block w-1/2 relative">
+      {/* Right Gradient Section */}
+      <div
+        className="hidden md:flex w-full md:w-1/2 relative flex-col justify-center items-center p-12 text-center text-white"
+        style={{
+          background: `linear-gradient(145deg, ${Colors.primary} 30%, ${Colors.dark} 100%)`,
+        }}
+      >
+        {/* Logo droplet */}
         <div
-          className="absolute inset-0 rounded-l-full"
+          className="mb-4 w-6 h-10 rounded-full"
           style={{
-            borderTopLeftRadius: "100% 100%",
-            borderBottomLeftRadius: "100% 100%",
-            background: `linear-gradient(to bottom, #b54737 5%, #3e603e 90%)`,
+            background: `linear-gradient(to bottom, ${Colors.gold}, ${Colors.primary})`,
+            boxShadow: `0 0 10px ${Colors.gold}80`,
+          }}
+        ></div>
+
+        {/* Logo Title */}
+        <h2 className="text-4xl font-light mb-8 text-white tracking-wide">
+          Invest In Kenya
+        </h2>
+
+        {/* Greeting */}
+        <h1
+          className="text-5xl font-bold mb-6 text-gold"
+          style={{ color: Colors.gold }}
+        >
+          Glad to see you!
+        </h1>
+
+        {/* Subtitle */}
+        <p className="text-lg font-light max-w-sm mb-12 opacity-90 text-gray-100">
+          Empowering opportunities through investment in Kenya’s future.
+        </p>
+
+        {/* Sign Up Button */}
+        {/* ✅ Fixed Sign Up Button */}
+        <p className="text-center text-sm text-white mt-2 mb-4">
+          Don’t have an account?{" "}
+        </p>
+        <Link
+          to="/signup"
+          className="z-10 rounded-full py-3 px-12 text-lg font-semibold text-white transition-transform duration-300 shadow-md hover:scale-105"
+          style={{
+            background: `linear-gradient(to right, ${Colors.gold}, ${Colors.primary})`,
+          }}
+        >
+          SIGN UP
+        </Link>
+
+        {/* ✅ Decorative Elements (now not blocking clicks) */}
+        <div
+          className="absolute top-10 right-10 w-24 h-24 rounded-full pointer-events-none"
+          style={{
+            background: `radial-gradient(circle, ${Colors.gold} 0%, ${Colors.primary} 100%)`,
+            opacity: 0.6,
+            filter: "blur(15px)",
+          }}
+        ></div>
+
+        <div
+          className="absolute top-0 right-0 w-full h-full"
+          style={{
+            background:
+              "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%23D4AF37' d='M50,150 L150,150 L150,50 L50,50 Z' transform='translate(100 100) rotate(-45) translate(-100 -100)'%3E%3C/path%3E%3C/svg%3E\") no-repeat center center",
+            opacity: 0.08,
           }}
         ></div>
       </div>

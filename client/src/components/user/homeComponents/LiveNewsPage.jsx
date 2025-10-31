@@ -1,0 +1,52 @@
+import React, { useState, useEffect } from "react";
+import NewsCard from "../../cards/user/NewsCard";
+import Loader from "../../common/user/Loader";
+
+const LiveNewsPage = () => {
+  const [news, setNews] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchNews = async () => {
+      try {
+        const res = await fetch("http://localhost:5000/api/news/world-wide-news");
+        const data = await res.json();
+        setNews(data.articles || []);
+      } catch (error) {
+        console.error("Error fetching all news:", error);
+      } finally {
+        setLoading(false); // hide loader once API finishes
+      }
+    };
+
+    fetchNews();
+  }, []);
+
+  return (
+    <div className="max-w-7xl mx-auto px-6 py-8">
+      {/* title */}
+      <h2 className="text-3xl font-bold mb-6">All Latest News</h2>
+
+      {/* loader or cards section */}
+      {loading ? (
+        <Loader />
+      ) : news.length === 0 ? (
+        <p className="text-center text-gray-500">No news available.</p>
+      ) : (
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+          {news.map((item, index) => (
+             <NewsCard
+             key={item._id}
+             img={item.image}
+             title={item.title}
+             description={(item.summary || "").substring(0, 100) + "..."}
+             link={item.link} 
+           />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default LiveNewsPage;

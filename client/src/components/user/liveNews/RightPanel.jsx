@@ -5,16 +5,26 @@ const RightPanel = ({ content = [] }) => {
     <div className="md:ml-4 mt-4 md:mt-0 flex-grow grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-8 auto-rows-max transition-all duration-300 ease-in-out">
       {content.length > 0 ? (
         content.map((item) => (
-          <div
+          <a
             key={item.id}
-            className="bg-white rounded-2xl shadow-md overflow-hidden transform transition-all duration-300 ease-in-out hover:shadow-xl hover:scale-[1.03] hover:-translate-y-1 cursor-pointer group"
+            href={item.link} // original source
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-white rounded-2xl shadow-md overflow-hidden transform transition-all duration-300 ease-in-out hover:shadow-xl hover:scale-[1.03] hover:-translate-y-1 cursor-pointer group block"
           >
             <div className="overflow-hidden rounded-t-2xl">
               <img
-                src={item.image}
+                src={
+                  item.image ||
+                  "https://t4.ftcdn.net/jpg/07/91/22/59/240_F_791225927_caRPPH99D6D1iFonkCRmCGzkJPf36QDw.jpg"
+                }
                 alt={item.title}
-                loading="lazy"
-                className="w-full h-48 object-cover rounded-t-2xl transition-transform duration-500 ease-in-out group-hover:scale-105"
+                className="w-full h-48 object-cover"
+                onError={(e) => {
+                  e.target.onerror = null;
+                  e.target.src =
+                    "https://t4.ftcdn.net/jpg/07/91/22/59/240_F_791225927_caRPPH99D6D1iFonkCRmCGzkJPf36QDw.jpg";
+                }}
               />
             </div>
 
@@ -27,7 +37,7 @@ const RightPanel = ({ content = [] }) => {
               </p>
               <p className="text-xs text-gray-400 font-medium">{item.time}</p>
             </div>
-          </div>
+          </a>
         ))
       ) : (
         <p className="text-center text-gray-500 col-span-full py-16 text-sm sm:text-base">

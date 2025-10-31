@@ -13,8 +13,12 @@ import StatCard from "../../cards/dashboard/StatCard";
 const NewsManagement = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [newsList, setNewsList] = useState(newsListData);
-  const [selectedNews, setSelectedNews] = useState(null); // 👈
-  const [isDetailsOpen, setIsDetailsOpen] = useState(false); // 👈
+  const [selectedNews, setSelectedNews] = useState(null);
+  const [isDetailsOpen, setIsDetailsOpen] = useState(false);
+
+  // Pagination state
+  const [currentPage, setCurrentPage] = useState(1);
+  const newsPerPage = 8;
 
   const handleAddNews = (newsData) => {
     const newSimpleNews = {
@@ -53,6 +57,12 @@ const NewsManagement = () => {
     }
   };
 
+  // Pagination logic
+  const indexOfLastNews = currentPage * newsPerPage;
+  const indexOfFirstNews = indexOfLastNews - newsPerPage;
+  const currentNews = newsList.slice(indexOfFirstNews, indexOfLastNews);
+  const totalPages = Math.ceil(newsList.length / newsPerPage);
+
   return (
     <div className="p-4 sm:p-6 lg:p-8 w-full max-w-7xl mx-auto min-h-screen bg-gray-50 font-sans overflow-x-hidden">
       {/* Header */}
@@ -66,7 +76,7 @@ const NewsManagement = () => {
       </header>
 
       {/* Stats */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mb-10">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 mb-10">
         {statsCardsData.map((stat, idx) => (
           <StatCard key={idx} {...stat} />
         ))}
@@ -88,50 +98,98 @@ const NewsManagement = () => {
         </button>
       </div>
 
-      {/* News List */}
+      {/* News Table */}
       <div className="bg-white rounded-xl shadow-lg overflow-hidden w-full">
         {newsList.length === 0 ? (
           <div className="p-10 text-center text-gray-500">
             No news articles found.
           </div>
         ) : (
-          <ul className="max-h-[420px] overflow-y-auto divide-y divide-gray-100">
-            {newsList.map((news, idx) => (
-              <li
-                key={idx}
-                className="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 px-6 py-4 hover:bg-gray-50 cursor-pointer transition"
-                onClick={() => handleNewsClick(news)}
-              >
-                <div className="flex-1 min-w-0">
-                  <p className="font-semibold text-lg text-gray-900 truncate">
+          <table className="min-w-full divide-y divide-gray-200">
+            <thead className="bg-gray-50">
+              <tr>
+                <th className="px-6 py-3 text-left text-sm font-medium text-gray-500 uppercase">
+                  Title
+                </th>
+                <th className="px-6 py-3 text-left text-sm font-medium text-gray-500 uppercase">
+                  Author
+                </th>
+                <th className="px-6 py-3 text-left text-sm font-medium text-gray-500 uppercase">
+                  Status
+                </th>
+                <th className="px-6 py-3 text-left text-sm font-medium text-gray-500 uppercase">
+                  Category
+                </th>
+                <th className="px-6 py-3 text-left text-sm font-medium text-gray-500 uppercase">
+                  Date
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-100">
+              {currentNews.map((news, idx) => (
+                <tr
+                  key={idx}
+                  className="hover:bg-gray-50 cursor-pointer"
+                  onClick={() => handleNewsClick(news)}
+                >
+                  <td className="px-6 py-4 whitespace-nowrap text-sm font-semibold text-gray-900">
                     {news.title}
-                  </p>
-                  <p className="text-sm text-gray-500 truncate">
-                    Author: {news.author}
-                  </p>
-                </div>
-                <div className="flex items-center gap-3">
-                  {/* Fixed size badges */}
-                  <span
-                    className={`w-25 text-center px-3 py-1 rounded-full text-sm font-medium ${getStatusColorClasses(
-                      news.status
-                    )} truncate`}
-                  >
-                    {news.status}
-                  </span>
-                  <span
-                    className={`w-30 text-center px-3 py-1 rounded-full text-sm font-medium ring-1 ring-inset ${getCategoryColorClasses(
-                      news.category
-                    )} truncate`}
-                  >
-                    {news.category}
-                  </span>
-                </div>
-              </li>
-            ))}
-          </ul>
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                    {news.author}
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap">
+                    <span
+                      className={`px-3 py-1 rounded-full text-sm font-medium ${getStatusColorClasses(
+                        news.status
+                      )}`}
+                    >
+                      {news.status}
+                    </span>
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap">
+                    <span
+                      className={`px-3 py-1 rounded-full text-sm font-medium ring-1 ring-inset ${getCategoryColorClasses(
+                        news.category
+                      )}`}
+                    >
+                      {news.category}
+                    </span>
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                    {news.date}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         )}
       </div>
+
+      {/* Pagination Controls */}
+      {newsList.length > newsPerPage && (
+        <div className="flex justify-center items-center mt-4 gap-3">
+          <button
+            onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
+            disabled={currentPage === 1}
+            className="px-3 py-1 bg-gray-200 rounded disabled:opacity-50"
+          >
+            Previous
+          </button>
+          <span>
+            Page {currentPage} of {totalPages}
+          </span>
+          <button
+            onClick={() =>
+              setCurrentPage((prev) => Math.min(prev + 1, totalPages))
+            }
+            disabled={currentPage === totalPages}
+            className="px-3 py-1 bg-gray-200 rounded disabled:opacity-50"
+          >
+            Next
+          </button>
+        </div>
+      )}
 
       {/* Modals */}
       <NewsFormModal
@@ -140,7 +198,6 @@ const NewsManagement = () => {
         onSubmit={handleAddNews}
       />
 
-      {/* 👇 News Details Modal */}
       <NewsDetailsModal
         isOpen={isDetailsOpen}
         onClose={() => setIsDetailsOpen(false)}
