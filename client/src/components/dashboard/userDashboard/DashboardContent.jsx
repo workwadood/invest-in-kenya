@@ -37,7 +37,7 @@ const DashboardContent = () => {
       </header>
 
       {/* Stats Cards */}
-      <div className="grid grid-cols-1 mb-8 lg:grid-cols-4 gap-5">
+      <div className="grid grid-cols-1 mb-8 lg:grid-cols-3 gap-4">
         {statsCardsData.map((stat, idx) => (
           <StatCard key={idx} {...stat} />
         ))}
@@ -112,11 +112,11 @@ const DashboardContent = () => {
         {/* 🔥 Quick Actions + Upcoming Events */}
         <div className="lg:col-span-1 space-y-6">
           {/* Quick Actions */}
-          <div className="bg-white p-6 rounded-2xl shadow-xl border border-gray-100">
-            <h3 className="text-lg font-semibold text-gray-700 mb-4">
+          <div className="bg-white p-6 rounded-2xl shadow-xl border border-gray-100 ">
+            <h3 className="text-lg font-semibold text-gray-700 mb-10">
               Quick Actions
             </h3>
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-4 mb-8">
               <button
                 className="w-full px-5 py-3 rounded-xl font-bold shadow-md hover:shadow-lg transition duration-200 transform hover:scale-[1.01]"
                 style={{
@@ -140,24 +140,7 @@ const DashboardContent = () => {
             </div>
           </div>
 
-          {/* Upcoming Events */}
-          <div className="bg-white p-6 rounded-2xl shadow-xl border border-gray-100">
-            <h3 className="text-lg font-semibold text-gray-700 mb-4">
-              Upcoming Events
-            </h3>
-            <ul className="text-sm space-y-3 text-gray-600">
-              {upcomingEvents.map((event, idx) => (
-                <li key={idx} className="flex justify-between items-center">
-                  <span className="font-medium">{event.name}</span>
-                  <span
-                    className={`text-xs px-2 py-0.5 rounded-full ${event.color}`}
-                  >
-                    {event.date}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
+         
         </div>
       </div>
 

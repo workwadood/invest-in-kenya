@@ -35,14 +35,13 @@ const LiveNewsPage = () => {
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
           {news.map((item, index) => (
-            <NewsCard
-              key={index}
-              img={item.image}
-              title={item.title}
-              description={(item.description || "").substring(0, 100) + "..."}
-              date={new Date(item.publishedAt).toLocaleDateString()}
-              idx={item.link}
-            />
+             <NewsCard
+             key={item._id}
+             img={item.image}
+             title={item.title}
+             description={(item.summary || "").substring(0, 100) + "..."}
+             link={item.link} 
+           />
           ))}
         </div>
       )}

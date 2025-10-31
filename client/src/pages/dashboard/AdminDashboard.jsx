@@ -11,7 +11,7 @@ import { admin, adminMenu } from "../../utils/Data";
 const AdminDashboard = () => {
   const location = useLocation();
   const navigate = useNavigate();
-
+  // Default to "Dashboard" always when visiting /admin-dashboard
   const [activeTab, setActiveTab] = useState(() => {
     return localStorage.getItem("adminActiveTab") || "Dashboard";
   });

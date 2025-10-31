@@ -52,7 +52,7 @@ const Promotions = () => {
       </header>
 
       {/* ===== Stats Cards ===== */}
-      <div className="grid grid-cols-1 mb-10 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div className="grid grid-cols-1 mb-10 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {statsCardsData.map((stat, idx) => (
           <StatCard key={idx} {...stat} />
         ))}
@@ -98,34 +98,23 @@ const Promotions = () => {
       </div>
 
       {/* ===== Promotion List ===== */}
-      {loading ? (
-        <div className="p-10 text-center text-gray-500 text-lg animate-pulse">
-          Loading promotions...
-        </div>
-      ) : error ? (
-        <div className="p-10 text-center text-red-500 text-lg">
-          {error || "Error loading promotions."}
-        </div>
-      ) : promotionsList.length === 0 ? (
-        <div className="p-10 text-center text-gray-500 text-lg">
-          <p className="mb-2">No promotions have been created yet.</p>
-          <p>Click “Add New Promotion” to get started!</p>
-        </div>
-      ) : (
-        <div className="bg-white rounded-xl shadow-2xl overflow-hidden">
-          <div className="max-h-[500px] overflow-y-auto custom-scrollbar">
-            <ul className="divide-y divide-gray-100">
-              {promotionsList.map((promo, idx) => (
-                <PromotionItem
-                  key={idx}
-                  promo={promo}
-                  onClick={() => setSelectedPromo(promo)}
-                />
-              ))}
-            </ul>
-          </div>
-        </div>
-      )}
+      <table className="min-w-full table-auto text-left text-sm bg-white rounded-xl shadow-lg">
+  <thead className="bg-gray-100 text-gray-700 uppercase text-xs font-semibold">
+    <tr>
+      <th className="px-6 py-3">Business Name</th>
+      <th className="px-6 py-3">Title</th>
+      <th className="px-6 py-3">Status</th>
+      <th className="px-6 py-3">Payment</th>
+      <th className="px-6 py-3 text-center">Action</th>
+    </tr>
+  </thead>
+  <tbody className="divide-y divide-gray-100">
+    {promotionsList.map((promo) => (
+      <PromotionItem key={promo._id} promo={promo} />
+    ))}
+  </tbody>
+</table>
+
 
       {/* ===== Add Promotion Modal ===== */}
       <BusinessFormModal

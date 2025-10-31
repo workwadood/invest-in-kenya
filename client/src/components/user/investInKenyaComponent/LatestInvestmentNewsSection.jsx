@@ -30,7 +30,7 @@ const LatestInvestmentNewsSection = () => {
   const displayedNews = showAll ? newsData : newsData.slice(0, visibleCount);
 
   return (
-    <section className="bg-white py-16">
+    <section className="bg-white">
       <div className="max-w-7xl mx-auto px-6 sm:px-6 md:px-8 lg:px-1">
         {/* 🔸 Title */}
         <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-10 text-center">
