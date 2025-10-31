@@ -83,7 +83,7 @@ export const fetchPublicPromotions = createAsyncThunk(
       const res = await axios.get(`${API}/public`);
       return res.data;
     } catch (err) {
-      return rejectWithValue("Failed to fetch public promotions");
+      return rejectWithValue("");
     }
   }
 );

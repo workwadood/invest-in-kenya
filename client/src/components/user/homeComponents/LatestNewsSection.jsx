@@ -5,23 +5,35 @@ import { Colors } from "../../../utils/Data";
 
 const LatestNewsSection = () => {
   const [visibleNews, setVisibleNews] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
   const navigate = useNavigate();
 
-  // Fetch published news from backend
   useEffect(() => {
     const fetchNews = async () => {
       try {
+        setLoading(true);
+        setError("");
         const res = await fetch("http://localhost:5000/api/news/world-wide-news");
+        if (!res.ok) throw new Error("Failed to fetch news");
         const data = await res.json();
-        console.log("Fetched Data:", data);
-        setVisibleNews((data.articles || []).slice(0, 6)); // show only first 6
-      } catch (error) {
-        console.error("Error fetching news:", error);
+        if (data.articles && data.articles.length > 0) {
+          setVisibleNews(data.articles);
+        } else {
+          setError("No news yet!");
+        }
+      } catch (err) {
+        setError("No news yet!");
+        console.error("Error fetching news:", err);
+      } finally {
+        setLoading(false);
       }
     };
-    
 
     fetchNews();
+    const interval = setInterval(fetchNews, 60000);
+
+    return () => clearInterval(interval);
   }, []);
 
   return (
@@ -36,23 +48,32 @@ const LatestNewsSection = () => {
           className="text-white text-sm font-semibold px-4 py-2 rounded focus:outline-none focus:ring-2"
           onClick={() => navigate(`/livePage`)}
         >
-          View All News
+          View All 
         </button>
       </div>
 
-      {/* News Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-        {visibleNews.map((item) => (
-          <NewsCard
-            key={item.id}
-            img={item.image}
-            title={item.title}
-            description={(item.description || "").substring(0, 100) + "..."}
-            date={new Date(item.publishedAt).toLocaleDateString()}
-            idx={item.link} // since external, use link
-          />
-        ))}
-      </div>
+      {/* Loading / Error / News Grid */}
+      {loading ? (
+        <div className="text-center py-10 text-gray-500 text-lg font-medium animate-pulse">
+          Loading news...
+        </div>
+      ) : error ? (
+        <div className="text-center py-10 text-gray-400 text-lg font-medium">
+          {error}
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+          {visibleNews.slice(0, 6).map((item) => (
+            <NewsCard
+              key={item._id}
+              img={item.image}
+              title={item.title}
+              description={(item.summary || "").substring(0, 100) + "..."}
+              link={item.link}
+            />
+          ))}
+        </div>
+      )}
     </div>
   );
 };

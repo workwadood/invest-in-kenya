@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { logoutUserThunk, clearUser } from "../../../redux/slices/userSlice";
 import { useNavigate } from "react-router-dom";
+import { Colors } from "../../../utils/Data";
 
 // 🔹 User Dropdown Component
 const UserDropdown = ({ user, menuItems, handleLogout }) => (
@@ -100,10 +101,10 @@ const Header = ({ title, menuItems }) => {
   }, []);
 
   const avatarUrl =
-    user?.avatar ||
-    `https://ui-avatars.com/api/?name=${encodeURIComponent(
-      user?.name || "User"
-    )}&background=random&color=fff`;
+  user?.avatar ||
+  `https://ui-avatars.com/api/?name=${encodeURIComponent(
+    user?.name || "User"
+  )}&background=${Colors.primary.replace("#", "")}&color=fff`;
 
   return (
     <header

@@ -1,95 +1,75 @@
-// MainSection.jsx (Code 3) - REPLACEMENT
-
-import React, { useState, useEffect, useCallback } from "react"; // Added useCallback
-import Header from "./HeaderSection";
+import React, { useState, useEffect, useCallback } from "react";
 import LeftPanel from "./LeftPanel";
 import RightPanel from "./RightPanel";
 import { Colors, kenyaRegions } from "../../../utils/Data";
-
-// NOTE: Removing detectRegionAndCounty and client-side filtering logic
 
 const MainSection = () => {
   const [activeTab, setActiveTab] = useState("counties");
   const [selectedRegion, setSelectedRegion] = useState(null);
   const [selectedCounty, setSelectedCounty] = useState(null);
+  const [activeCategory, setActiveCategory] = useState("All"); // add category filter
   const [newsData, setNewsData] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // 📰 Fetch Kenya News - Now depends on filters
+  // 📰 Fetch Kenya News - now depends on filters
   const fetchNews = useCallback(async () => {
     const params = new URLSearchParams();
+    if (selectedRegion) params.append("regions", selectedRegion.toLowerCase()); // send lowercase key
+    if (selectedCounty) params.append("subregion", selectedCounty);
+    if (activeCategory && activeCategory !== "All")
+      params.append("category", activeCategory.toLowerCase());
 
-    const categoryQuery =
-      activeTab === "counties" ? null : activeTab.toLowerCase();
-    if (categoryQuery) {
-      params.append("category", categoryQuery);
-    }
-
-    if (selectedRegion) {
-      params.append("region", selectedRegion);
-    }
-    if (selectedCounty) {
-      params.append("county", selectedCounty);
-    }
-
-    const queryString = params.toString();
-    const url = `http://localhost:5000/api/news/kenya-news${
-      queryString ? `?${queryString}` : ""
-    }`;
+    const url = `http://localhost:5000/api/news/kenya-news?${params.toString()}`;
 
     try {
       setLoading(true);
       console.log("Fetching news from URL:", url);
+
       const res = await fetch(url);
       const data = await res.json();
 
       if (data?.articles?.length > 0) {
         const formatted = data.articles.map((item, index) => ({
-          id: item.id || index,
+          id: item._id || index,
           title: item.title || "Untitled News",
-          description: item.description || "No description available.",
-          image:
-            item.image && item.image.trim() !== ""
-              ? item.image
-              : "https://t4.ftcdn.net/jpg/07/91/22/59/240_F_791225927_caRPPH99D6D1iFonkCRmCGzkJPf36QDw.jpg",
-          region: item.region || selectedRegion || "National",
-          county: item.county || selectedCounty || "Kenya",
+          description: item.summary || "No description available.",
+          image: item.image || "https://t4.ftcdn.net/jpg/07/91/22/59/240_F_791225927_caRPPH99D6D1iFonkCRmCGzkJPf36QDw.jpg",
+          link: item.link || "#",  // <--- add this line
+          region: item.regions || selectedRegion || "National",
+          county: item.subregion || selectedCounty || "Kenya",
           category: item.category || "general",
-          time: item.publishedAt
-            ? new Date(item.publishedAt).toLocaleString()
-            : "Unknown date",
+          time: item.publishedAt ? new Date(item.publishedAt).toLocaleString() : "Unknown date",
           source: item.source || "Unknown Source",
         }));
         
 
         setNewsData(formatted);
-      } else {
-        setNewsData([]);
-      }
+      } else setNewsData([]);
     } catch (error) {
       console.error("Error fetching news:", error);
       setNewsData([]);
     } finally {
       setLoading(false);
     }
-  }, [activeTab, selectedRegion, selectedCounty]);
+  }, [selectedRegion, selectedCounty, activeCategory]);
 
   useEffect(() => {
     fetchNews();
   }, [fetchNews]);
 
   return (
-    <div className="max-w-7xl mx-auto px-6 sm:px-6 md:px-8 lg:px-1 py-3 flex-col items-center mb-16">
-      {/* Header Tabs */}
-      <Header activeTab={activeTab} setActiveTab={setActiveTab} />
+    <div className="max-w-7xl mx-auto px-6 pt-16 sm:px-6 md:px-8 lg:px-1 py-3 flex-col items-center mb-16">
+      {/* Header Tabs - optional */}
+      {/* <Header activeTab={activeTab} setActiveTab={setActiveTab} /> */}
 
-      {/* Main Area */}
       <div className="flex flex-col md:flex-row w-full max-w-7xl mt-4 md:gap-x-6">
         <LeftPanel
           selectedRegion={selectedRegion}
           setSelectedRegion={setSelectedRegion}
           selectedCounty={selectedCounty}
           setSelectedCounty={setSelectedCounty}
+          activeCategory={activeCategory}
+          setActiveCategory={setActiveCategory}
         />
 
         {loading ? (
@@ -97,7 +77,7 @@ const MainSection = () => {
             Loading latest Kenya news...
           </div>
         ) : (
-          <RightPanel content={newsData} /> 
+          <RightPanel content={newsData} />
         )}
       </div>
     </div>

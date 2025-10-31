@@ -39,12 +39,12 @@ const Sidebar = ({ activeTab, setActiveTab, menuItems }) => {
       {/* Sidebar */}
       <aside
         className={`
-          fixed top-0 left-0 h-screen bg-white shadow-xl z-50 
-          flex flex-col transform transition-transform duration-300 ease-out
-          ${isOpen ? "translate-x-0" : "-translate-x-full"} 
-          lg:translate-x-0 lg:static lg:w-64
-          w-72 sm:w-64 rounded-r-2xl
-        `}
+    fixed top-0 left-0 bg-white shadow-xl z-50 
+    flex flex-col transform transition-transform duration-300 ease-out
+    ${isOpen ? "translate-x-0" : "-translate-x-full"} 
+    lg:translate-x-0 lg:static lg:w-64
+    w-72 sm:w-64 rounded-r-2xl
+  `}
       >
         {/* Header Section */}
         <div className="flex justify-between items-center px-12 py-6 border-b border-gray-200">
@@ -65,9 +65,10 @@ const Sidebar = ({ activeTab, setActiveTab, menuItems }) => {
         {/* Menu Section */}
         <nav
           className="
-            flex-1 flex flex-col overflow-y-auto px-4 py-6 space-y-2
-            scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-transparent
-          "
+    flex-1 flex flex-col overflow-y-auto px-4 py-6 space-y-2
+    scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-transparent
+    max-h-[calc(100vh-120px)] 
+  "
         >
           {menuItems.map((item) => {
             const isActive = activeTab === item.name;

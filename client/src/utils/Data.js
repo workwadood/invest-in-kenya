@@ -94,18 +94,32 @@ export const regions = [
   "Coast Region",
 ];
 export const kenyaRegions = {
-  "Northern Region": ["Garissa", "Wajir", "Mandera", "Isiolo", "Marsabit"],
-  "Coast Region": ["Mombasa", "Kwale", "Kilifi", "Tana River", "Lamu", "Taita"],
-  "Lake Region": ["Kisumu", "Homa Bay", "Migori", "Kisii", "Nyamira"],
-  "Rift Valley Region": [
-    "Kakamega", "Vihiga", "Bungoma", "Busia", "Siaya", "Kisumu",
-    "Uasin Gishu", "Elgeyo Marakwet", "Nandi", "Baringo", "Nakuru",
-    "Narok", "Kajiado", "Kericho", "Bomet", "Nairobi"
+  // 🇰🇪 The 47 Kenyan Counties grouped into 8 common geographic/economic regions.
+  "Coast Region": [
+      "Mombasa", "Kwale", "Kilifi", "Tana River", "Lamu", "Taita/Taveta"
   ],
-  "Nairobi Region": ["Nairobi"],
-  "Mountain Region": [
-    "Meru", "Tharaka-Nithi", "Embu", "Kitui", "Machakos", "Makueni",
-    "Nyandarua", "Nyeri", "Kirinyaga", "Muranga", "Kiambu", "Laikipia"
+  "North Eastern Region": [
+      "Garissa", "Wajir", "Mandera"
+  ],
+  "Eastern Region": [
+      "Isiolo", "Marsabit", "Meru", "Tharaka-Nithi", "Embu", "Kitui", "Machakos", "Makueni"
+  ],
+  "Central Region": [
+      "Nyandarua", "Nyeri", "Kirinyaga", "Murang'a", "Kiambu"
+  ],
+  "Rift Valley Region": [
+      "Turkana", "West Pokot", "Samburu", "Trans Nzoia", "Uasin Gishu", 
+      "Elgeyo/Marakwet", "Nandi", "Baringo", "Laikipia", "Nakuru", 
+      "Narok", "Kajiado", "Kericho", "Bomet"
+  ],
+  "Western Region": [
+      "Kakamega", "Vihiga", "Bungoma", "Busia"
+  ],
+  "Nyanza Region": [
+      "Siaya", "Kisumu", "Homa Bay", "Migori", "Kisii", "Nyamira"
+  ],
+  "Nairobi Region": [
+      "Nairobi"
   ],
 };
 

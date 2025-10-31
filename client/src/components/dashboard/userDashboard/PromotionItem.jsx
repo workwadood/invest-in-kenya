@@ -13,11 +13,9 @@ const PromotionItem = ({ promo }) => {
           promotionId: promo._id,
           amount: promo.investmentAmount || 1000,
         },
-        { withCredentials: true } // ✅ send cookie for auth
+        { withCredentials: true }
       );
-
-      // Redirect to Stripe checkout
-      window.location.href = response.data.url;
+      window.location.href = response.data.url; // 🔗 Redirect to Stripe checkout
     } catch (err) {
       console.error("Payment error:", err.response?.data || err.message);
       alert("Error initiating payment. Make sure you are logged in.");
@@ -25,37 +23,56 @@ const PromotionItem = ({ promo }) => {
   };
 
   return (
-    <li className="p-6 bg-white rounded-xl shadow-lg flex justify-between items-center space-x-6 border border-gray-100">
-      <div className="flex flex-col space-y-2">
-        <h4 className="text-lg font-bold text-gray-900">{promo.title}</h4>
-        <p className="text-sm text-gray-500">{promo.businessName}</p>
-        <div className="text-sm flex flex-wrap gap-2">
-          <span className="bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full font-medium">
-            Status: {promo.status}
-          </span>
-          <span
-            className={`px-2 py-0.5 rounded-full font-medium ${
-              paymentStatus === "Paid"
-                ? "bg-green-100 text-green-800"
-                : "bg-red-100 text-red-700"
-            }`}
-          >
-            {paymentStatus || "Unpaid"}
-          </span>
-        </div>
-      </div>
+    <tr className="hover:bg-gray-50 transition">
+      {/* Business Name */}
+      <td className="px-6 py-3 text-gray-800 font-medium">
+        {promo.businessName}
+      </td>
+      {/* Title */}
+      <td className="px-6 py-3 text-gray-700">{promo.title}</td>
 
-      {promo.status?.toLowerCase() === "approved" &&
-        paymentStatus !== "Paid" && (
+      {/* Status */}
+      <td className="px-6 py-3">
+        <span
+          className={`px-3 py-1 rounded-full text-xs font-semibold ${
+            promo.status === "Approved"
+              ? "bg-green-100 text-green-700"
+              : promo.status === "Pending"
+              ? "bg-yellow-100 text-yellow-700"
+              : "bg-gray-100 text-gray-700"
+          }`}
+        >
+          {promo.status}
+        </span>
+      </td>
+
+      {/* Payment Status */}
+      <td className="px-6 py-3">
+        <span
+          className={`font-semibold ${
+            paymentStatus === "Paid" ? "text-green-600" : "text-red-500"
+          }`}
+        >
+          {paymentStatus || "Unpaid"}
+        </span>
+      </td>
+
+      {/* Action */}
+      <td className="px-6 py-3 text-center">
+        {promo.status?.toLowerCase() === "approved" &&
+        paymentStatus !== "Paid" ? (
           <button
             onClick={handlePayNow}
-            className="px-5 py-2 text-white font-semibold rounded-lg shadow-md hover:opacity-90 transition"
-            style={{ backgroundColor: Colors.primary }}
+            className="px-4 py-1.5 text-sm font-semibold rounded-lg shadow-md hover:shadow-lg transition"
+            style={{ backgroundColor: Colors.primary, color: "#fff" }}
           >
             Pay Now
           </button>
+        ) : (
+          <span className="text-gray-400 text-sm">—</span>
         )}
-    </li>
+      </td>
+    </tr>
   );
 };
 
