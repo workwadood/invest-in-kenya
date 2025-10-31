@@ -1,99 +1,115 @@
-import React, { useState } from "react";
-import OpportunityCard from "../../cards/user/OpportunityCard";
-import {
-  opportunitiesData,
-  categories,
-  Colors,
-  regions,
-} from "../../../utils/Data";
+import React, { useState, useEffect } from "react";
+import { Colors } from "../../../utils/Data";
+import NewsCard from "../../cards/user/NewsCard";
 import { Link } from "react-router-dom";
 
-const WhyKenyaSection = () => {
-  const [activeCategory, setActiveCategory] = useState("Farming");
-  const [selectedRegion, setSelectedRegion] = useState("All Regions");
+const categories = [
+  "All",
+  "Business",
+  "Politics",
+  "Technology",
+  "Health",
+  "Sports",
+  "Education",
+  "Environment",
+];
 
-  const filteredOpportunities = opportunitiesData.filter((opportunity) => {
-    const matchesCategory =
-      activeCategory === null || opportunity.category === activeCategory;
-    const matchesRegion =
-      selectedRegion === "All Regions" || opportunity.region === selectedRegion;
-    return matchesCategory && matchesRegion;
-  });
+const WhyKenyaSection = () => {
+  const [activeCategory, setActiveCategory] = useState("All");
+  const [news, setNews] = useState([]);
+  const [showAll, setShowAll] = useState(false);
+
+  useEffect(() => {
+    const fetchKenyaNews = async () => {
+      try {
+        const categoryParam =
+          activeCategory && activeCategory !== "All"
+            ? `?category=${activeCategory.toLowerCase()}`
+            : "";
+        const res = await fetch(
+          `http://localhost:5000/api/news/kenya-news${categoryParam}`
+        );
+        const data = await res.json();
+        setNews(data.articles || []);
+      } catch (err) {
+        console.error("Error fetching Kenya news:", err);
+      }
+    };
+
+    fetchKenyaNews();
+  }, [activeCategory]);
+
+  // limit visible news to 6 unless showAll is true
+  const visibleNews = showAll ? news : news.slice(0, 6);
 
   return (
     <section className="bg-white py-16">
       <div className="max-w-7xl mx-auto px-6 sm:px-6 md:px-8 lg:px-12 py-3">
         {/* Title */}
         <div className="text-center mb-12">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-            Why Kenya
-          </h2>
-          <p className="text-lg md:text-xl text-gray-600">
-            At the crossroads of innovation and ambition, Kenya shines as a
-            nation on the rise. Join the journey where potential becomes
-            achievement.
+          <h2 className="text-3xl font-bold text-gray-900 mb-4">Why Kenya</h2>
+          <p className="text-lg text-gray-600">
+            Explore Kenya’s latest developments across industries and
+            innovation.
           </p>
         </div>
 
-        {/* 🔹 Filter Buttons */}
-        <div className="mb-8">
-          <div className="flex gap-2 overflow-x-auto md:overflow-visible md:flex-wrap justify-start md:justify-center px-2 md:px-0 scrollbar-hide">
-            {categories.map((category) => (
-              <button
-                key={category}
-                onClick={() => setActiveCategory(category)}
-                className={`flex-shrink-0 py-2 px-6 rounded-full text-sm font-medium transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[${
-                  Colors.primary
-                }] ${
-                  activeCategory === category
-                    ? "text-white"
-                    : "bg-gray-200 text-gray-700 hover:bg-gray-300"
-                }`}
-                style={
-                  activeCategory === category
-                    ? { backgroundColor: Colors.primary }
-                    : {}
-                }
-              >
-                {category}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* 🔹 Dropdown */}
-        <div className="flex justify-center mb-12">
-          <select
-            value={selectedRegion}
-            onChange={(e) => setSelectedRegion(e.target.value)}
-            className={`w-full max-w-xs py-3 px-4 rounded-lg border-2 border-gray-200 focus:outline-none focus:border-[${Colors.primary}]`}
-          >
-            {regions.map((region, index) => (
-              <option key={index} value={region}>
-                {region}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        {/* 🔹 Opportunities Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mb-12">
-          {filteredOpportunities.map((opportunity) => (
-            <OpportunityCard key={opportunity.id} {...opportunity} />
+        {/* 🔹 Category Buttons */}
+        <div className="flex flex-wrap justify-center gap-3 mb-8">
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              onClick={() => {
+                setActiveCategory(cat);
+                setShowAll(false); // reset read more when switching category
+              }}
+              className={`py-2 px-6 rounded-full text-sm font-medium transition-colors ${
+                activeCategory === cat
+                  ? "text-white"
+                  : "bg-gray-200 text-gray-700 hover:bg-gray-300"
+              }`}
+              style={
+                activeCategory === cat
+                  ? { backgroundColor: Colors.primary }
+                  : {}
+              }
+            >
+              {cat}
+            </button>
           ))}
         </div>
 
-        {/* 🔹 Explore More Button */}
-        <div className="flex justify-center">
-          <Link to="/regions">
+        {/* 🔹 News Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 mb-12">
+          {visibleNews.length > 0 ? (
+            visibleNews.map((item) => (
+              <NewsCard
+                key={item._id}
+                img={item.image}
+                title={item.title}
+                description={(item.summary || "").substring(0, 100) + "..."}
+                link={item.link}
+              />
+            ))
+          ) : (
+            <p className="text-center text-gray-500 col-span-full">
+              No news found.
+            </p>
+          )}
+        </div>
+
+        {/* 🔹 Read More / Read Less Button */}
+        {news.length > 6 && (
+          <div className="flex justify-center mb-8">
             <button
-              className="text-white py-3 px-8 rounded-lg font-semibold transition-colors hover:opacity-90"
+              onClick={() => setShowAll(!showAll)}
+              className="text-white py-2 px-6 rounded-lg font-semibold hover:opacity-90 transition"
               style={{ backgroundColor: Colors.primary }}
             >
-              Explore more
+              {showAll ? "Read Less" : "Read More"}
             </button>
-          </Link>
-        </div>
+          </div>
+        )}
       </div>
     </section>
   );
