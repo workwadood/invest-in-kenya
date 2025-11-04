@@ -1,6 +1,7 @@
 import HeroSection from "../../components/user/homeComponents/HeroSection";
 import LatestNewsSection from "../../components/user/homeComponents/LatestNewsSection";
 import UserGeneratedNews from "../../components/user/homeComponents/UserGeneratedNews";
+import UserGeneratedArticles from "../../components/user/homeComponents/GeneratedNews";
 import QuickLinksSection from "../../components/user/homeComponents/QuickLinksSection";
 import UsefullResources from "../../components/user/homeComponents/UsefullResourcesSection";
 import InfoSection from "../../components/common/user/InfoSectionFooter";
@@ -12,6 +13,7 @@ const Home = () => {
       <HeroSection />
       <LatestNewsSection />
       <UserGeneratedNews />
+      <UserGeneratedArticles />
       <QuickLinksSection />
       <UsefullResources />
       <InfoSection

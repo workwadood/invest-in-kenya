@@ -10,8 +10,10 @@ const AdminDashboardContent = () => {
         Admin Dashboard
       </h1>
 
+      {/* StatGrid is internally responsive (grid system) */}
       <StatGrid stats={AdminstatsData} />
 
+      {/* PendingItems is internally responsive (card/row list) */}
       <PendingItems items={pendingItemsData} />
     </div>
   );

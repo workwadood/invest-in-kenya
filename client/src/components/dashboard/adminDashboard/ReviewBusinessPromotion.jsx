@@ -12,11 +12,15 @@ import {
 const ReviewBusinessPromotion = () => {
   const dispatch = useDispatch();
   const { adminPromotions, loading, error } = useSelector(
-    (state) => state.promotions // ✅ fixed selector
+    (state) => state.promotions
   );
 
   const [selectedPromo, setSelectedPromo] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+
+  // ✅ Pagination states
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 7;
 
   // ✅ Fetch promotions when component mounts
   useEffect(() => {
@@ -28,10 +32,25 @@ const ReviewBusinessPromotion = () => {
     setIsModalOpen(true);
   };
 
-  // ✅ Approve / Reject Promotion
   const handleAction = async (id, action) => {
     await dispatch(updatePromotionStatus({ id, action }));
     setIsModalOpen(false);
+  };
+
+  // ✅ Pagination logic
+  const totalItems = adminPromotions?.length || 0;
+  const totalPages = Math.ceil(totalItems / itemsPerPage);
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const currentItems = adminPromotions?.slice(
+    startIndex,
+    startIndex + itemsPerPage
+  );
+
+  const handleNextPage = () => {
+    if (currentPage < totalPages) setCurrentPage(currentPage + 1);
+  };
+  const handlePrevPage = () => {
+    if (currentPage > 1) setCurrentPage(currentPage - 1);
   };
 
   return (
@@ -61,13 +80,13 @@ const ReviewBusinessPromotion = () => {
           <div className="text-center py-16 text-red-500 text-sm">{error}</div>
         )}
 
-        {!loading && adminPromotions?.length === 0 && (
+        {!loading && totalItems === 0 && (
           <div className="text-center py-16 text-gray-400 text-sm">
             No promotions to review 🚀
           </div>
         )}
 
-        {!loading && adminPromotions?.length > 0 && (
+        {!loading && totalItems > 0 && (
           <>
             {/* Desktop Table */}
             <div className="overflow-x-auto hidden md:block">
@@ -80,20 +99,20 @@ const ReviewBusinessPromotion = () => {
                     <th className="px-8 py-3 text-xs font-semibold uppercase text-gray-500 tracking-wider w-1/5">
                       Author
                     </th>
-                    <th className="px-8 py-3 text-xs font-semibold uppercase text-gray-500 tracking-wider w-1/5">
+                    <th className="px-14 py-3 text-xs font-semibold uppercase text-gray-500 tracking-wider w-1/5">
                       Date
                     </th>
                     <th className="px-6 py-3 text-xs font-semibold uppercase text-gray-500 tracking-wider w-1/5">
                       Status
                     </th>
-                    <th className="px-6 py-3 text-xs font-semibold uppercase text-gray-500 tracking-wider text-right w-1/5">
+                    <th className="px-6 py-3 text-xs font-semibold uppercase text-gray-500 tracking-wider text-center w-1/5">
                       Actions
                     </th>
                   </tr>
                 </thead>
 
                 <tbody className="divide-y divide-gray-100">
-                  {adminPromotions.map((item, index) => (
+                  {currentItems.map((item, index) => (
                     <tr
                       key={item._id}
                       className={`transition duration-200 ease-in-out hover:bg-gray-50 ${
@@ -112,8 +131,7 @@ const ReviewBusinessPromotion = () => {
                       <td className="px-6 py-3 text-gray-600 capitalize">
                         {item.status}
                       </td>
-
-                      <td className="px-6 py-3 text-right">
+                      <td className="px-6 py-3 text-center">
                         {item.status?.toLowerCase() === "pending" ? (
                           <button
                             onClick={() => handleReviewClick(item)}
@@ -126,22 +144,18 @@ const ReviewBusinessPromotion = () => {
                           <button
                             disabled
                             className="inline-flex items-center justify-center px-4 py-2 w-28 text-white text-sm font-medium rounded-lg shadow-md transition-all duration-200"
-                            style={{ backgroundColor: "#e63946" }} // red
+                            style={{ backgroundColor: "#e63946" }}
                           >
                             Rejected
                           </button>
-                        ) : item.status?.toLowerCase() === "approved" ? (
+                        ) : (
                           <button
                             disabled
                             className="inline-flex items-center justify-center px-4 py-2 w-28 text-white text-sm font-medium rounded-lg shadow-md transition-all duration-200"
-                            style={{ backgroundColor: "#b0b0b0" }} // light grey
+                            style={{ backgroundColor: "#b0b0b0" }}
                           >
                             Approved
                           </button>
-                        ) : (
-                          <span className="inline-flex items-center text-gray-400 italic text-sm">
-                            {item.status}
-                          </span>
                         )}
                       </td>
                     </tr>
@@ -152,7 +166,7 @@ const ReviewBusinessPromotion = () => {
 
             {/* Mobile Cards */}
             <div className="block md:hidden space-y-4 p-3">
-              {adminPromotions.map((item) => (
+              {currentItems.map((item) => (
                 <div
                   key={item._id}
                   className="bg-white border border-gray-200 rounded-xl p-4 shadow-sm flex flex-col gap-2 hover:shadow-md transition-all duration-200"
@@ -198,13 +212,37 @@ const ReviewBusinessPromotion = () => {
                 </div>
               ))}
             </div>
+
+            {/* ✅ Pagination Controls */}
+            <div className="flex justify-between items-center px-6 py-4 border-t border-gray-100 text-sm text-gray-600">
+              <button
+                onClick={handlePrevPage}
+                disabled={currentPage === 1}
+                className={`px-3 py-1 rounded-md border ${
+                  currentPage === 1
+                    ? "text-gray-400 border-gray-200"
+                    : "text-gray-700 hover:bg-gray-100 border-gray-300"
+                }`}
+              >
+                Previous
+              </button>
+              <span>
+                Page {currentPage} of {totalPages}
+              </span>
+              <button
+                onClick={handleNextPage}
+                disabled={currentPage === totalPages}
+                className={`px-3 py-1 rounded-md border ${
+                  currentPage === totalPages
+                    ? "text-gray-400 border-gray-200"
+                    : "text-gray-700 hover:bg-gray-100 border-gray-300"
+                }`}
+              >
+                Next
+              </button>
+            </div>
           </>
         )}
-
-        {/* Footer */}
-        <div className="p-4 md:p-6 border-t border-gray-100 text-xs md:text-sm text-gray-500 flex justify-between items-center">
-          <span>Total {adminPromotions?.length || 0} promotions.</span>
-        </div>
       </div>
 
       {/* Review Modal */}

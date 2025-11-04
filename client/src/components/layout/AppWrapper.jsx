@@ -41,6 +41,7 @@ import VerifyOtp from "../../pages/auth/VerifyOtp";
 import ResetPassword from "../../pages/auth/ResetPassword";
 import LiveNewsPage from "../../components/user/homeComponents/LiveNewsPage";
 import AllBusinessPromotions from "../../components/user/homeComponents/AllBusinessPromotions";
+import AllUserNews from "../../components/user/homeComponents/AllUserNews";
 
 import UserDashboard from "../../pages/dashboard/UserDashboard";
 import AdminDashboard from "../../pages/dashboard/AdminDashboard";
@@ -85,6 +86,7 @@ const AppWrapper = () => {
           <Route path="/invest-in-kenya" element={<InvestInKenya />} />
           <Route path="/live-news" element={<LiveNews />} />
           <Route path="/livePage" element={<LiveNewsPage />} />
+          <Route path="/news" element={<AllUserNews />} />
           <Route path="/business-promotions" element={<AllBusinessPromotions />} />
 
 
