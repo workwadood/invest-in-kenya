@@ -1,21 +1,30 @@
-import React, { useState } from "react";
-import { FaRocket } from "react-icons/fa";
-import {
-  HiOutlineBriefcase,
-  HiOutlineCog,
-  HiOutlineNewspaper,
-} from "react-icons/hi";
-import { Colors, statsCardsData, upcomingEvents } from "../../../utils/Data";
+import React, { useMemo, useState } from "react";
+import { HiOutlineBriefcase, HiOutlineNewspaper } from "react-icons/hi";
+import { Colors } from "../../../utils/Data";
 import StatCard from "../../cards/dashboard/StatCard";
 import NewsFormModal from "../../modal/NewsFormModal";
 import PromotionFormModal from "../../modal/BusinessFormModal";
 import { useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
 
 const DashboardContent = () => {
   const [isNewsModalOpen, setIsNewsModalOpen] = useState(false);
   const [isPromotionModalOpen, setIsPromotionModalOpen] = useState(false);
   const primaryColor = Colors.primary;
   const navigate = useNavigate();
+
+  // ✅ Get data from Redux
+  const { list: newsList } = useSelector((state) => state.news);
+  const { list: promotionsList } = useSelector((state) => state.promotions);
+
+  // ✅ Calculate stats dynamically
+  const stats = useMemo(() => {
+    const totalNews = newsList?.length || 0;
+    const totalPromotions = promotionsList?.length || 0;
+    const totalActivity = totalNews + totalPromotions;
+
+    return { totalNews, totalPromotions, totalActivity };
+  }, [newsList, promotionsList]);
 
   // 🔥 Navigate to target dashboard tab
   const handleReview = (type) => {
@@ -36,11 +45,26 @@ const DashboardContent = () => {
         </p>
       </header>
 
-      {/* Stats Cards */}
+      {/* 🔢 Dynamic Stats Cards */}
       <div className="grid grid-cols-1 mb-8 lg:grid-cols-3 gap-4">
-        {statsCardsData.map((stat, idx) => (
-          <StatCard key={idx} {...stat} />
-        ))}
+        <StatCard
+          title="Your Submitted News"
+          value={stats.totalNews}
+          change="+0 Today"
+          icon="news"
+        />
+        <StatCard
+          title="Published Promotions"
+          value={stats.totalPromotions}
+          change="+0 Published"
+          icon="promotion"
+        />
+        <StatCard
+          title="Total Activity"
+          value={stats.totalActivity}
+          change="+0 Total"
+          icon="activity"
+        />
       </div>
 
       {/* Main Grid */}
@@ -71,9 +95,7 @@ const DashboardContent = () => {
             <button
               onClick={() => handleReview("News")}
               className="mt-3 sm:mt-0 px-4 py-2 text-white text-sm font-semibold rounded-full shadow-md transition-all duration-200"
-              style={{
-                backgroundColor: Colors.primary,
-              }}
+              style={{ backgroundColor: Colors.primary }}
             >
               Review News
             </button>
@@ -100,18 +122,15 @@ const DashboardContent = () => {
             <button
               onClick={() => handleReview("Promotion")}
               className="mt-3 sm:mt-0 px-4 py-2 text-white text-sm font-semibold rounded-full shadow-md transition-all duration-200"
-              style={{
-                backgroundColor: Colors.primary,
-              }}
+              style={{ backgroundColor: Colors.primary }}
             >
               Review Promotion
             </button>
           </div>
         </div>
 
-        {/* 🔥 Quick Actions + Upcoming Events */}
+        {/* 🔥 Quick Actions */}
         <div className="lg:col-span-1 space-y-6">
-          {/* Quick Actions */}
           <div className="bg-white p-6 rounded-2xl shadow-xl border border-gray-100 ">
             <h3 className="text-lg font-semibold text-gray-700 mb-10">
               Quick Actions
@@ -139,8 +158,6 @@ const DashboardContent = () => {
               </button>
             </div>
           </div>
-
-         
         </div>
       </div>
 

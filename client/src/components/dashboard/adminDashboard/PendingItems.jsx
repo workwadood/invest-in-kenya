@@ -40,29 +40,35 @@ const PendingItems = ({ items }) => {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3, delay: index * 0.05 }}
+              // Modified for better mobile stacking: use a consistent border for card-like separation
               className="flex flex-col sm:flex-row sm:items-center justify-between 
                 border-b border-gray-100 pb-4 sm:py-4 last:border-0 last:pb-0
-                hover:bg-gray-50 transition-all duration-200 rounded-lg"
+                hover:bg-gray-50 transition-all duration-200 rounded-lg p-2 -mx-2" // Added padding for card-like hover effect
             >
-              {/* Left Section */}
+              {/* Left Section (Title and Data/Category) */}
               <div className="flex-1 min-w-0 pr-0 sm:pr-4 mb-3 sm:mb-0">
-                <p className="text-gray-800 truncate font-medium text-sm sm:text-base">
+                <p className="text-gray-800 truncate font-semibold text-base sm:text-lg">
                   {title}
                 </p>
-                <div className="flex flex-wrap items-center mt-1 gap-2">
-                  <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full capitalize bg-gray-100 text-gray-700">
+                {/* Responsive Stacking of Category and Date */}
+                <div className="flex flex-col sm:flex-row sm:items-center mt-1 gap-2 sm:gap-3">
+                  {/* Category/Status Data (First Line on Mobile) */}
+                  <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full capitalize bg-gray-100 text-gray-700 w-fit">
                     {category}
                   </span>
-                  <span className="text-xs text-gray-500">{date}</span>
+                  {/* Date (Second Line on Mobile) */}
+                  <span className="text-sm text-gray-500 mt-1 sm:mt-0">
+                    Submitted: {date}
+                  </span>
                 </div>
               </div>
 
-              {/* Right Section */}
+              {/* Right Section (Action Button) */}
               {category !== "System" && (
                 <button
-                  onClick={() => handleNavigation(category)} // 🔥 navigate with category
-                  className="w-full sm:w-auto px-4 sm:px-5 py-2 text-xs sm:text-sm font-medium rounded-full shadow-md 
-                    transition-all duration-200 transform hover:scale-[1.05] hover:shadow-lg text-white"
+                  onClick={() => handleNavigation(category)}
+                  className="w-full sm:w-auto px-4 sm:px-5 py-2 text-sm font-medium rounded-lg shadow-md 
+                    transition-all duration-200 transform hover:scale-[1.03] hover:shadow-lg text-white"
                   style={{
                     backgroundColor: Colors.primary,
                   }}

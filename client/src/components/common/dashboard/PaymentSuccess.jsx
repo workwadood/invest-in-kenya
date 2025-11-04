@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchPromotionsByUser } from "../../../redux/slices/promotionsSlice";
+import { fetchNewsByUser } from "../../../redux/slices/newsSlice";
 
 const PaymentSuccess = () => {
   const location = useLocation();
@@ -15,20 +16,33 @@ const PaymentSuccess = () => {
   useEffect(() => {
     const urlParams = new URLSearchParams(location.search);
     const promotionId = urlParams.get("promotionId");
+    const newsId = urlParams.get("newsId");
 
     const markPaid = async () => {
-      if (!promotionId || !user?._id) return navigate("/user-dashboard");
+      if ((!promotionId && !newsId) || !user?._id) return navigate("/user-dashboard");
 
       try {
-        await axios.put(
-          `http://localhost:5000/api/payment/mark-paid/${promotionId}`,
-          {},
-          { withCredentials: true }
-        );
+        if (promotionId) {
+          await axios.put(
+            `http://localhost:5000/api/payment/mark-paid/${promotionId}`,
+            {},
+            { withCredentials: true }
+          );
+          dispatch(fetchPromotionsByUser(user._id));
+        }
 
-        dispatch(fetchPromotionsByUser(user._id));
+        if (newsId) {
+          await axios.put(
+            `http://localhost:5000/api/payment/mark-news-paid/${newsId}`,
+            {},
+            { withCredentials: true }
+          );
+          dispatch(fetchNewsByUser(user._id));
+        }
+
         setLoading(false);
 
+        // Redirect after 2 seconds
         setTimeout(() => navigate("/user-dashboard"), 2000);
       } catch (err) {
         console.error("Error marking paid:", err.response?.data || err.message);
@@ -54,7 +68,7 @@ const PaymentSuccess = () => {
             <h1 className="text-2xl font-bold text-green-600 mb-2">
               Payment Successful 🎉
             </h1>
-            <p className="text-gray-600">Redirecting to your promotions...</p>
+            <p className="text-gray-600">Redirecting to your dashboard...</p>
           </>
         )}
       </div>

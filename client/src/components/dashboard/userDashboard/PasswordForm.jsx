@@ -1,7 +1,9 @@
-import React, { useState, useRef, useCallback, useEffect } from "react";
+import React, { useState, useCallback } from "react";
 import { KeyIcon } from "@heroicons/react/24/outline";
 import { Colors } from "../../../utils/Data";
 import { validatePasswords } from "../../../utils/validation";
+import axios from "axios";
+import Swal from "sweetalert2";
 
 const InputField = React.memo(
   ({
@@ -45,7 +47,6 @@ const InputField = React.memo(
 );
 InputField.displayName = "InputField";
 
-// --- PasswordForm Component ---
 const PasswordForm = ({
   section = {
     title: "Change Password",
@@ -58,86 +59,66 @@ const PasswordForm = ({
     confirmPassword: "",
   });
   const [errors, setErrors] = useState({});
-  const [successMessage, setSuccessMessage] = useState("");
-  const [showToast, setShowToast] = useState(false);
-  const toastTimeoutRef = useRef(null);
 
-  // Refactored to use functional state updates for reliability
   const handleChange = useCallback((e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
     setErrors((prev) => ({ ...prev, [name]: "" }));
   }, []);
 
-  const showSuccess = useCallback((msg) => {
-    setSuccessMessage(msg);
-    setShowToast(true);
-    if (toastTimeoutRef.current) clearTimeout(toastTimeoutRef.current);
-
-    // Use a single timeout structure for clean exit and animation control
-    toastTimeoutRef.current = setTimeout(() => {
-      setShowToast(false);
-      // Wait for the fade-out animation (300ms) before clearing message
-      toastTimeoutRef.current = setTimeout(() => setSuccessMessage(""), 300);
-    }, 3000);
-  }, []);
-
-  // Cleanup timeout on unmount
-  useEffect(() => {
-    return () => {
-      if (toastTimeoutRef.current) {
-        clearTimeout(toastTimeoutRef.current);
-      }
-    };
-  }, []);
-
   const handleSubmit = useCallback(
-    (e) => {
+    async (e) => {
       e.preventDefault();
 
-      // Validate all fields
       const validationErrors = validatePasswords(formData);
-
       if (validationErrors) {
         setErrors(validationErrors);
         return;
       }
 
-      // --- Successful Submission Logic ---
+      try {
+        const res = await axios.post(
+          `${import.meta.env.VITE_API_URL}/api/auth/change/password`,
+          {
+            currentPassword: formData.currentPassword,
+            newPassword: formData.newPassword,
+          },
+          { withCredentials: true }
+        );
 
-      // 1. Log the data (in a real app, this would be an API call)
-      console.log("✅ Updated Password:", formData);
+        // ✅ Success alert
+        Swal.fire({
+          icon: "success",
+          title: "Success!",
+          text: res.data.message || "Password updated successfully!",
+          confirmButtonColor: Colors.primary,
+        });
 
-      // 2. Show success message
-      showSuccess("Password updated successfully!");
-
-      // 3. Clear form and errors
-      setFormData({
-        currentPassword: "",
-        newPassword: "",
-        confirmPassword: "",
-      });
-      setErrors({});
+        setFormData({
+          currentPassword: "",
+          newPassword: "",
+          confirmPassword: "",
+        });
+        setErrors({});
+      } catch (error) {
+        const message =
+          error.response?.data?.message || "Failed to update password!";
+        Swal.fire({
+          icon: "error",
+          title: "Error",
+          text: message,
+          confirmButtonColor: "#ef4444",
+        });
+      }
     },
-    [formData, showSuccess]
+    [formData]
   );
 
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-white shadow-xl rounded-2xl p-8 border border-gray-200 "
+      className="bg-white shadow-xl rounded-2xl p-8 border border-gray-200"
     >
-      {/* Toast Notification using transition classes for fade-in/out */}
-      {successMessage && (
-        <div
-          className={`fixed top-5 right-5 bg-green-500 text-white px-6 py-3 rounded-lg shadow-xl transition-opacity duration-300 z-50 ${
-            showToast ? "opacity-100" : "opacity-0 pointer-events-none"
-          }`}
-        >
-          {successMessage}
-        </div>
-      )}
-
       {/* Header Section */}
       <div className="flex items-start border-b pb-4 mb-6">
         <KeyIcon

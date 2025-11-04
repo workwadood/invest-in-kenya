@@ -5,69 +5,115 @@ const ReviewNewsModalContent = ({ news, onApprove, onReject }) => {
   if (!news) return null;
 
   return (
-    <div className="space-y-6">
-      {/* Title */}
-      <h2 className="text-2xl font-bold text-gray-800">{news.title}</h2>
-
-      {/* Meta Info */}
-      <div className="flex flex-wrap gap-5 text-sm text-gray-700">
-        <p>
-          <span className="font-semibold text-gray-900">🗂 Category:</span>{" "}
-          {news.category || "N/A"}
-        </p>
-        <p>
-          <span className="font-semibold text-gray-900">👤 Submitted by:</span>{" "}
-          {news.submittedBy || "Unknown"}
+    <div className="p-2 sm:p-6 space-y-6 max-h-[70vh] overflow-y-auto custom-scrollbar bg-white rounded-lg">
+      {/* 📰 Header Section */}
+      <div className="border-b pb-4 border-gray-100">
+        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 break-words mb-1">
+          {news.title || "Untitled News Article"}
+        </h3>
+        <p className="text-sm sm:text-base text-gray-600 flex items-center">
+          <span className="mr-2 text-lg">📅</span>
+          <span className="font-medium">
+            {new Date(news.createdAt).toLocaleDateString() || "N/A"}
+          </span>
         </p>
       </div>
 
-      {/* Description */}
-      {news.description && (
-        <div>
-          <h4 className="font-semibold text-gray-900 mb-2">📝 Description</h4>
-          <p className="text-gray-700 leading-relaxed">{news.description}</p>
+      {/* 📋 Details Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-6">
+        {/* Category */}
+        <div className="flex flex-col">
+          <span className="text-xs font-semibold uppercase text-gray-500 mb-1">
+            🗂 Category
+          </span>
+          <p className="text-sm sm:text-base text-gray-800 font-medium">
+            {news.category || "N/A"}
+          </p>
         </div>
-      )}
 
-      {/* Media (images/videos) */}
-      {news.media && news.media.length > 0 && (
-        <div>
-          <h4 className="font-semibold text-gray-900 mb-3">📸 Media</h4>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {news.media.map((item, i) =>
-              item.type === "image" ? (
-                <img
-                  key={i}
-                  src={item.src}
-                  alt=""
-                  className="rounded-xl w-full h-56 object-cover shadow-md"
-                />
-              ) : (
-                <video
-                  key={i}
-                  controls
-                  className="rounded-xl w-full h-56 shadow-md object-cover"
-                >
-                  <source src={item.src} type="video/mp4" />
-                </video>
-              )
-            )}
+        {/* Author Name */}
+        <div className="flex flex-col">
+          <span className="text-xs font-semibold uppercase text-gray-500 mb-1">
+            👤 Author Name
+          </span>
+          <p className="text-sm sm:text-base text-gray-800 font-medium">
+            {news.author?.name || "Unknown"}
+          </p>
+        </div>
+
+        {/* Author Email */}
+        {news.user?.email && (
+          <div className="flex flex-col">
+            <span className="text-xs font-semibold uppercase text-gray-500 mb-1">
+              📧 Author Email
+            </span>
+            <p className="text-sm sm:text-base text-gray-800 font-medium">
+              {news.author.email}
+            </p>
           </div>
-        </div>
-      )}
+        )}
 
-      {/* Approve / Reject Buttons */}
-      <div className="flex justify-end gap-3 pt-6">
+        {/* Status */}
+        {news.status && (
+          <div className="flex flex-col">
+            <span className="text-xs font-semibold uppercase text-gray-500 mb-1">
+              📢 Status
+            </span>
+            <p
+              className={`text-sm sm:text-base font-semibold ${
+                news.status === "approved"
+                  ? "text-green-600"
+                  : news.status === "rejected"
+                  ? "text-red-600"
+                  : "text-yellow-600"
+              }`}
+            >
+              {news.status}
+            </p>
+          </div>
+        )}
+      </div>
+
+      {/* 🖼️ Image Section */}
+      <div className="pt-4 border-t border-gray-100">
+        {news.image && news.image.url ? (
+          <img
+            src={news.image.url}
+            alt="news"
+            className="rounded-xl w-full max-h-80 object-cover shadow-lg hover:shadow-xl transition-shadow duration-300"
+          />
+        ) : (
+          <div className="bg-gray-50 p-6 rounded-xl text-gray-500 italic text-center border border-dashed border-gray-300">
+            No image uploaded for this news article.
+          </div>
+        )}
+      </div>
+
+      {/* 📝 Content Section */}
+      <div className="pt-4 border-t border-gray-100">
+        <h4 className="text-lg font-semibold text-gray-800 mb-2">📝 Description</h4>
+        <p className="text-sm sm:text-base text-gray-700 leading-relaxed break-words bg-gray-50 p-4 rounded-lg">
+          {news.content || "No description provided."}
+        </p>
+      </div>
+
+      {/* ⚙️ Action Buttons */}
+      <div className="flex flex-col sm:flex-row justify-end gap-3 sm:gap-4 pt-6 border-t border-gray-200">
         <button
           onClick={onReject}
-          className="px-5 py-2 bg-red-500 text-white rounded-lg font-medium hover:bg-red-600 transition"
+          className="w-full sm:w-auto px-6 py-2.5 text-sm md:text-base bg-red-500 text-white rounded-xl font-semibold hover:bg-red-600 transition duration-200 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-opacity-50"
         >
           Reject
         </button>
+
         <button
           onClick={onApprove}
-          className="px-5 py-2 text-white rounded-lg font-medium hover:opacity-90 transition"
-          style={{ backgroundColor: Colors.primary }}
+          className="w-full sm:w-auto px-6 py-2.5 text-sm md:text-base text-white rounded-xl font-semibold transition duration-200 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-opacity-50"
+          style={{
+            backgroundColor: Colors.primary,
+            borderColor: Colors.primary,
+            boxShadow: `0 0 0 2px ${Colors.primary}40`,
+          }}
         >
           Approve
         </button>
