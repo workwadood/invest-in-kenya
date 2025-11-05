@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import axios from "axios";
 import { Colors } from "../../../utils/Data";
+const API_URL = import.meta.env.VITE_API_URL;
 
 const PromotionItem = ({ promo }) => {
   const [paymentStatus, setPaymentStatus] = useState(promo.paymentStatus);
@@ -8,7 +9,7 @@ const PromotionItem = ({ promo }) => {
   const handlePayNow = async () => {
     try {
       const response = await axios.post(
-        "http://localhost:5000/api/payment/create-checkout-session",
+       `${API_URL}/api/payment/create-checkout-session`,
         {
           promotionId: promo._id,
           amount: promo.investmentAmount || 1000,

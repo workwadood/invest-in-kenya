@@ -4,6 +4,7 @@ import axios from "axios";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchPromotionsByUser } from "../../../redux/slices/promotionsSlice";
 import { fetchNewsByUser } from "../../../redux/slices/newsSlice";
+const API_URL = import.meta.env.VITE_API_URL;
 
 const PaymentSuccess = () => {
   const location = useLocation();
@@ -24,7 +25,7 @@ const PaymentSuccess = () => {
       try {
         if (promotionId) {
           await axios.put(
-            `http://localhost:5000/api/payment/mark-paid/${promotionId}`,
+            `${API_URL}/api/payment/mark-paid/${promotionId}`,
             {},
             { withCredentials: true }
           );
@@ -33,7 +34,7 @@ const PaymentSuccess = () => {
 
         if (newsId) {
           await axios.put(
-            `http://localhost:5000/api/payment/mark-news-paid/${newsId}`,
+            `${API_URL}/api/payment/mark-news-paid/${newsId}`,
             {},
             { withCredentials: true }
           );
