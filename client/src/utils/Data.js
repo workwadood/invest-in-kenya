@@ -7012,17 +7012,16 @@ export const businessFormStyle = {
 // ======================
 // Business Promotion Data & Helpers
 // ======================
-
 export const getStatusClasses = (status) => {
   switch (status) {
     case "Pending":
-      return "bg-amber-100 text-amber-700 border-amber-300";
+      return "bg-amber-100 text-amber-700 font-semibold px-3 py-1 rounded-xl inline-block shadow-sm";
     case "Approved":
-      return "bg-green-100 text-green-700 border-green-300";
+      return "bg-gray-200 text-gray-800 font-semibold px-3 py-1 rounded-xl inline-block shadow-sm";
     case "Rejected":
-      return "bg-red-100 text-red-700 border-red-300";
+      return "bg-red-500 text-white font-semibold px-3 py-1 rounded-xl inline-block shadow-sm";
     default:
-      return "bg-gray-100 text-gray-700 border-gray-300";
+      return "bg-gray-100 text-gray-700 font-semibold px-3 py-1 rounded-xl inline-block shadow-sm";
   }
 };
 

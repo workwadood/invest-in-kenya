@@ -3,6 +3,7 @@ import { useSelector, useDispatch } from "react-redux";
 import { logoutUserThunk, clearUser } from "../../../redux/slices/userSlice";
 import { useNavigate } from "react-router-dom";
 import { Colors } from "../../../utils/Data";
+import Swal from "sweetalert2";
 
 // 🔹 User Dropdown Component
 const UserDropdown = ({ user, menuItems, handleLogout }) => (
@@ -72,14 +73,38 @@ const Header = ({ title, menuItems }) => {
   const toggleDropdown = () => setOpen((prev) => !prev);
 
   const handleLogout = async () => {
-    try {
-      await dispatch(logoutUserThunk()).unwrap();
-      alert("Logged out successfully");
-    } catch (err) {
-      console.error("Logout error:", err);
-    } finally {
-      dispatch(clearUser());
-      navigate("/login");
+    const confirmLogout = await Swal.fire({
+      title: "Are you sure?",
+      text: "You will be logged out from your account.",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: Colors.primary,
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Yes, logout",
+    });
+  
+    if (confirmLogout.isConfirmed) {
+      try {
+        await dispatch(logoutUserThunk()).unwrap();
+  
+        await Swal.fire({
+          icon: "success",
+          title: "Logged Out",
+          text: "You have been logged out successfully!",
+          confirmButtonColor: Colors.primary,
+        });
+  
+        dispatch(clearUser());
+        navigate("/login");
+      } catch (err) {
+        console.error("Logout error:", err);
+        Swal.fire({
+          icon: "error",
+          title: "Logout Failed",
+          text: "Something went wrong while logging out.",
+          confirmButtonColor: "#ef4444",
+        });
+      }
     }
   };
 
