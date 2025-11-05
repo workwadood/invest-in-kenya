@@ -1,10 +1,10 @@
-// src/redux/slices/promotionsSlice.js
+
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
+const API_URL = import.meta.env.VITE_API_URL;
 
-const API = "http://localhost:5000/api/business";
+const API = `${API_URL}/api/business`;
 
-// ✅ Fetch all promotions for a specific user
 export const fetchPromotionsByUser = createAsyncThunk(
   "promotions/fetchByUser",
   async (userId, { rejectWithValue }) => {
@@ -21,15 +21,13 @@ export const fetchPromotionsByUser = createAsyncThunk(
   }
 );
 
-// ✅ Add a new promotion
 export const addPromotion = createAsyncThunk(
   "promotions/add",
   async ({ promoData, userId }, { rejectWithValue }) => {
     try {
       const formData = new FormData();
       Object.entries(promoData).forEach(([key, value]) => {
-        if (value !== undefined && value !== null)
-          formData.append(key, value);
+        if (value !== undefined && value !== null) formData.append(key, value);
       });
       formData.append("author", userId);
 
@@ -43,7 +41,6 @@ export const addPromotion = createAsyncThunk(
   }
 );
 
-// ✅ Admin: Fetch all promotions
 export const fetchAllPromotions = createAsyncThunk(
   "adminPromotions/fetchAll",
   async (_, { rejectWithValue }) => {
@@ -58,7 +55,6 @@ export const fetchAllPromotions = createAsyncThunk(
   }
 );
 
-// ✅ Admin: Approve or Reject
 export const updatePromotionStatus = createAsyncThunk(
   "adminPromotions/updateStatus",
   async ({ id, action }, { rejectWithValue }) => {
@@ -75,7 +71,6 @@ export const updatePromotionStatus = createAsyncThunk(
   }
 );
 
-// ✅ Fetch public promotions
 export const fetchPublicPromotions = createAsyncThunk(
   "promotions/fetchPublic",
   async (_, { rejectWithValue }) => {
@@ -88,7 +83,6 @@ export const fetchPublicPromotions = createAsyncThunk(
   }
 );
 
-// ✅ Main unified slice
 const promotionsSlice = createSlice({
   name: "promotions",
   initialState: {
@@ -101,7 +95,7 @@ const promotionsSlice = createSlice({
   reducers: {},
   extraReducers: (builder) => {
     builder
-      // 🔹 Fetch by user
+
       .addCase(fetchPromotionsByUser.pending, (state) => {
         state.loading = true;
       })
@@ -114,12 +108,10 @@ const promotionsSlice = createSlice({
         state.error = action.payload;
       })
 
-      // 🔹 Add promotion
       .addCase(addPromotion.fulfilled, (state, action) => {
         state.list.unshift(action.payload);
       })
 
-      // 🔹 Public promotions
       .addCase(fetchPublicPromotions.pending, (state) => {
         state.loading = true;
       })
@@ -132,7 +124,6 @@ const promotionsSlice = createSlice({
         state.error = action.payload;
       })
 
-      // 🔹 Admin promotions
       .addCase(fetchAllPromotions.fulfilled, (state, action) => {
         state.adminPromotions = action.payload;
       })
