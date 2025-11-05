@@ -8,6 +8,7 @@ import { validateSignUp } from "../../utils/validation";
 import { registerUser } from "../../redux/slices/userSlice";
 import logo from "../../assets/logo/LOGO.png";
 const API_URL = import.meta.env.VITE_API_URL;
+import Swal from "sweetalert2";
 
 const SignUp = () => {
   const dispatch = useDispatch();
@@ -48,10 +49,28 @@ const SignUp = () => {
   // Redirect after successful signup
   useEffect(() => {
     if (message && !loading && !error) {
-      alert(message);
-      navigate("/login");
+      Swal.fire({
+        title: "🎉 Signup Successful!",
+        text: message || "Your account has been created successfully.",
+        icon: "success",
+        confirmButtonColor: Colors.primary,
+        confirmButtonText: "Go to Login",
+        background: "#fff",
+      }).then(() => {
+        navigate("/login");
+      });
     }
   }, [message, loading, error, navigate]);
+  useEffect(() => {
+    if (error && !loading) {
+      Swal.fire({
+        title: "❌ Signup Failed",
+        text: error,
+        icon: "error",
+        confirmButtonColor: Colors.primary,
+      });
+    }
+  }, [error, loading]);
 
   // Google signup callback
   useEffect(() => {

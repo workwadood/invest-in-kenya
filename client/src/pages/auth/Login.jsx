@@ -13,6 +13,8 @@ import {
   FaLinkedinIn,
 } from "react-icons/fa";
 import logo from "../../assets/logo/LOGO.png";
+import Swal from "sweetalert2";
+
 const API_URL = import.meta.env.VITE_API_URL;
 
 const Login = () => {
@@ -35,7 +37,13 @@ const Login = () => {
     const query = new URLSearchParams(window.location.search);
     const googleSignup = query.get("googleSignup");
     if (googleSignup === "true") {
-      alert("Signup successful via Google!");
+      Swal.fire({
+        icon: "success",
+        title: "Signup Successful 🎉",
+        text: "You have signed up via Google!",
+        showConfirmButton: false,
+        timer: 2000,
+      });
       navigate("/login");
     }
   }, [navigate]);
@@ -55,12 +63,24 @@ const Login = () => {
         const res = await dispatch(loginUser(formData)).unwrap();
         localStorage.setItem("token", res.token);
         localStorage.setItem("userData", JSON.stringify(res.user));
-        alert("Login successful!");
+        Swal.fire({
+          icon: "success",
+          title: "Welcome Back 👋",
+          text: "Login successful!",
+          showConfirmButton: false,
+          timer: 2000,
+        });
+
         if (res.user.role === "user") navigate("/user-dashboard");
         else navigate("/admin-dashboard");
       } catch (err) {
         console.error("Login error:", err);
-        alert("Login failed! Please check credentials.");
+        Swal.fire({
+          icon: "error",
+          title: "Login Failed ❌",
+          text: "Please check your email or password and try again.",
+          confirmButtonColor: "#D4AF37",
+        });
       }
     }
   };

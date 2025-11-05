@@ -133,12 +133,9 @@ const ReviewNews = () => {
                         {new Date(news.createdAt).toLocaleDateString()}
                       </td>
                       <td className="px-6 py-3 text-center">
-                        <span
-                          className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase border ${getStatusClasses(
-                            news.status
-                          )}`}
-                        >
-                          {news.status}
+                        <span className={getStatusClasses(news.status)}>
+                          {news.status.charAt(0).toUpperCase() +
+                            news.status.slice(1)}
                         </span>
                       </td>
                       <td className="px-6 py-3 text-center">
@@ -149,6 +146,30 @@ const ReviewNews = () => {
                             style={{ backgroundColor: Colors.primary }}
                           >
                             Review
+                          </button>
+                        ) : news.status.toLowerCase() === "approved" ? (
+                          <button
+                            disabled
+                            className="px-5 py-2 rounded-lg text-gray-700 text-sm font-semibold shadow-md cursor-not-allowed"
+                            style={{ backgroundColor: "#E5E7EB" }} // Light gray
+                          >
+                            Approved
+                          </button>
+                        ) : news.status.toLowerCase() === "rejected" ? (
+                          <button
+                            disabled
+                            className="px-5 py-2 rounded-lg text-white text-sm font-semibold shadow-md cursor-not-allowed"
+                            style={{ backgroundColor: "#EF4444" }} // Red
+                          >
+                            Rejected
+                          </button>
+                        ) : news.status.toLowerCase() === "published" ? (
+                          <button
+                            disabled
+                            className="px-5 py-2 rounded-lg text-gray-800 text-sm font-semibold shadow-md cursor-not-allowed"
+                            style={{ backgroundColor: "#D1FAE5" }} // Light green
+                          >
+                            Published
                           </button>
                         ) : (
                           <span className="text-gray-400 italic">
@@ -211,9 +232,33 @@ const ReviewNews = () => {
                         >
                           Review Article
                         </button>
+                      ) : news.status.toLowerCase() === "approved" ? (
+                        <button
+                          disabled
+                          className="w-full px-4 py-2 rounded-lg text-gray-700 text-sm font-semibold shadow-md cursor-not-allowed"
+                          style={{ backgroundColor: "#E5E7EB" }}
+                        >
+                          Approved
+                        </button>
+                      ) : news.status.toLowerCase() === "rejected" ? (
+                        <button
+                          disabled
+                          className="w-full px-4 py-2 rounded-lg text-white text-sm font-semibold shadow-md cursor-not-allowed"
+                          style={{ backgroundColor: "#EF4444" }}
+                        >
+                          Rejected
+                        </button>
+                      ) : news.status.toLowerCase() === "published" ? (
+                        <button
+                          disabled
+                          className="w-full px-4 py-2 rounded-lg text-gray-800 text-sm font-semibold shadow-md cursor-not-allowed"
+                          style={{ backgroundColor: "#D1FAE5" }}
+                        >
+                          Published
+                        </button>
                       ) : (
                         <p className="text-center text-gray-400 italic text-sm">
-                          No pending actions
+                          {news.status}
                         </p>
                       )}
                     </div>
