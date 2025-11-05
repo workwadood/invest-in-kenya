@@ -5,6 +5,7 @@ import Modal from "../../modal/NewsModal";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchAllNews } from "../../../redux/slices/newsSlice";
 import ReviewNewsModalContent from "../../modal/ReviewNewsModalContent";
+const API_URL = import.meta.env.VITE_API_URL;
 
 const ReviewNews = () => {
   const [selectedNews, setSelectedNews] = useState(null);
@@ -28,9 +29,9 @@ const ReviewNews = () => {
     try {
       let url = "";
       if (action === "Approved") {
-        url = `http://localhost:5000/api/news/publish/${id}`;
+        url = `${API_URL}/api/news/publish/${id}`;
       } else if (action === "Rejected") {
-        url = `http://localhost:5000/api/news/reject/${id}`;
+        url = `${API_URL}/api/news/reject/${id}`;
       }
 
       const res = await fetch(url, {
@@ -258,9 +259,7 @@ const ReviewNews = () => {
             ))}
 
             <button
-              onClick={() =>
-                setCurrentPage((p) => Math.min(p + 1, totalPages))
-              }
+              onClick={() => setCurrentPage((p) => Math.min(p + 1, totalPages))}
               disabled={currentPage === totalPages}
               className={`px-4 py-2 rounded-lg text-sm font-semibold border ${
                 currentPage === totalPages

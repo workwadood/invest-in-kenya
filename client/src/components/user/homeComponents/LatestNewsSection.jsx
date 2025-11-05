@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import NewsCard from "../../cards/user/NewsCard";
 import { Colors } from "../../../utils/Data";
+const API_URL = import.meta.env.VITE_API_URL;
 
 const LatestNewsSection = () => {
   const [visibleNews, setVisibleNews] = useState([]);
@@ -14,7 +15,9 @@ const LatestNewsSection = () => {
       try {
         setLoading(true);
         setError("");
-        const res = await fetch("http://localhost:5000/api/news/world-wide-news");
+        const res = await fetch(`${API_URL}/api/news/world-wide-news`, {
+          credentials: "include",
+        });
         if (!res.ok) throw new Error("Failed to fetch news");
         const data = await res.json();
         if (data.articles && data.articles.length > 0) {
@@ -48,7 +51,7 @@ const LatestNewsSection = () => {
           className="text-white text-sm font-semibold px-4 py-2 rounded focus:outline-none focus:ring-2"
           onClick={() => navigate(`/livePage`)}
         >
-          View All 
+          View All
         </button>
       </div>
 

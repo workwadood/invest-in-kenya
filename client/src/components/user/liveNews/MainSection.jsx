@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import LeftPanel from "./LeftPanel";
 import RightPanel from "./RightPanel";
 import { Colors, kenyaRegions } from "../../../utils/Data";
+const API_URL = import.meta.env.VITE_API_URL;
 
 const MainSection = () => {
   const [activeTab, setActiveTab] = useState("counties");
@@ -19,7 +20,7 @@ const MainSection = () => {
     if (activeCategory && activeCategory !== "All")
       params.append("category", activeCategory.toLowerCase());
 
-    const url = `http://localhost:5000/api/news/kenya-news?${params.toString()}`;
+    const url = `${API_URL}/api/news/kenya-news?${params.toString()}`;
 
     try {
       setLoading(true);

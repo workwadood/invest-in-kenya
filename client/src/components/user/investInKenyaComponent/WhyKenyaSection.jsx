@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Colors } from "../../../utils/Data";
 import NewsCard from "../../cards/user/NewsCard";
 import { Link } from "react-router-dom";
+const API_URL = import.meta.env.VITE_API_URL;
 
 const categories = [
   "All",
@@ -27,7 +28,7 @@ const WhyKenyaSection = () => {
             ? `?category=${activeCategory.toLowerCase()}`
             : "";
         const res = await fetch(
-          `http://localhost:5000/api/news/kenya-news${categoryParam}`
+          `${API_URL}/api/news/kenya-news${categoryParam}`
         );
         const data = await res.json();
         setNews(data.articles || []);

@@ -7,6 +7,7 @@ import { PlusIcon } from "@heroicons/react/24/outline";
 import { Colors } from "../../../utils/Data";
 import StatCard from "../../cards/dashboard/StatCard";
 import axios from "axios";
+const API_URL = import.meta.env.VITE_API_URL;
 
 const NewsManagement = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -50,7 +51,7 @@ const NewsManagement = () => {
   const handlePayNow = async (newsId) => {
     try {
       const response = await axios.post(
-        "http://localhost:5000/api/payment/create-checkout-session",
+        `${API_URL}/api/payment/create-checkout-session`,
         {
           newsId,
           amount: 10,
