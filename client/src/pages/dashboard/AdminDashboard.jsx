@@ -11,7 +11,8 @@ import { admin, adminMenu } from "../../utils/Data";
 const AdminDashboard = () => {
   const location = useLocation();
   const navigate = useNavigate();
-  // Default to "Dashboard" always when visiting /admin-dashboard
+
+ 
   const [activeTab, setActiveTab] = useState(() => {
     return localStorage.getItem("adminActiveTab") || "Dashboard";
   });
@@ -20,14 +21,29 @@ const AdminDashboard = () => {
     if (location.state?.targetTab) {
       setActiveTab(location.state.targetTab);
       localStorage.setItem("adminActiveTab", location.state.targetTab);
-
       navigate(location.pathname, { replace: true });
     }
   }, [location.state, location.pathname, navigate]);
 
+
   useEffect(() => {
     localStorage.setItem("adminActiveTab", activeTab);
   }, [activeTab]);
+
+  const renderContent = () => {
+    switch (activeTab) {
+      case "Dashboard":
+        return <AdminDashboardContent />;
+      case "Review News":
+        return <ReviewNews />;
+      case "Review Promotion":
+        return <ReviewBusinessPromotion />;
+      case "Settings":
+        return <AdminSettings />;
+      default:
+        return <AdminDashboardContent />;
+    }
+  };
 
   return (
     <div className="min-h-screen bg-gray-50 flex font-inter">
@@ -36,18 +52,13 @@ const AdminDashboard = () => {
         setActiveTab={setActiveTab}
         menuItems={adminMenu}
       />
-
       <div className="flex-1 flex flex-col">
         <Header
           title={activeTab}
           user={admin}
           menuItems={[{ label: "Logout", href: "/logout", color: "red" }]}
         />
-
-        {activeTab === "Dashboard" && <AdminDashboardContent />}
-        {activeTab === "Review News" && <ReviewNews />}
-        {activeTab === "Review Promotion" && <ReviewBusinessPromotion />}
-        {activeTab === "Settings" && <AdminSettings />}
+        {renderContent()}
       </div>
     </div>
   );

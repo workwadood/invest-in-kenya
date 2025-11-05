@@ -16,16 +16,23 @@ const UserGeneratedNews = () => {
     (state) => state.promotions
   );
 
-  const promotions = user?._id ? list : publicPromotions || [];
-
   useEffect(() => {
+    // Always fetch public promotions
+    dispatch(fetchPublicPromotions());
+
+    // Fetch user promotions if logged in
     if (user?._id) {
       dispatch(fetchPromotionsByUser(user._id));
-    } else {
-      dispatch(fetchPublicPromotions());
     }
   }, [user, dispatch]);
 
+  // Merge user-specific and public promotions
+  const promotions = [
+    ...(publicPromotions || []),
+    ...(user?._id ? list : []),
+  ];
+
+  // Filter approved and paid promotions
   const approvedPromotions = promotions.filter(
     (p) => p?.status === "approved" && p?.paymentStatus === "Paid"
   );
@@ -35,7 +42,7 @@ const UserGeneratedNews = () => {
       {/* Header Section */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 space-y-4 sm:space-y-0">
         <h2 className="text-2xl sm:text-3xl font-bold text-gray-900">
-          User-Generated News
+          Business Promotion Ads
         </h2>
         <button
           style={{ backgroundColor: Colors.primary }}

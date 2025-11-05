@@ -4,13 +4,14 @@ import { loginUser } from "../../redux/slices/userSlice";
 import { useNavigate, Link } from "react-router-dom";
 import { Colors } from "../../utils/Data";
 import { FiEye, FiEyeOff } from "react-icons/fi";
+import { IoClose } from "react-icons/io5"; // ✅ added
 import { validateLogin } from "../../utils/validation";
 import {
   FaFacebookF,
   FaGooglePlusG,
   FaTwitter,
   FaLinkedinIn,
-} from "react-icons/fa"; // Icons for social login
+} from "react-icons/fa";
 import logo from "../../assets/logo/LOGO.png";
 
 const Login = () => {
@@ -22,22 +23,19 @@ const Login = () => {
   const navigate = useNavigate();
   const { loading, error, user } = useSelector((state) => state.user);
 
-  // Redirect after successful login
   useEffect(() => {
     if (user && !loading) {
-      // alert("Login successful!");
       if (user.role === "user") navigate("/user-dashboard");
       else navigate("/admin-dashboard");
     }
   }, [user, loading, navigate]);
 
-  // Google signup success alert
   useEffect(() => {
     const query = new URLSearchParams(window.location.search);
     const googleSignup = query.get("googleSignup");
     if (googleSignup === "true") {
       alert("Signup successful via Google!");
-      navigate("/login"); // optional redirect
+      navigate("/login");
     }
   }, [navigate]);
 
@@ -46,23 +44,17 @@ const Login = () => {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  // Login submit
   const handleLoginSubmit = async (e) => {
     e.preventDefault();
     const validationErrors = validateLogin(formData);
     setErrors(validationErrors);
-  
+
     if (Object.keys(validationErrors).length === 0) {
       try {
-        const res = await dispatch(loginUser(formData)).unwrap(); 
-  
-        // ✅ Save token and user data to localStorage
-        localStorage.setItem("token", res.token); 
+        const res = await dispatch(loginUser(formData)).unwrap();
+        localStorage.setItem("token", res.token);
         localStorage.setItem("userData", JSON.stringify(res.user));
-  
         alert("Login successful!");
-  
-        // ✅ Navigate based on role
         if (res.user.role === "user") navigate("/user-dashboard");
         else navigate("/admin-dashboard");
       } catch (err) {
@@ -71,20 +63,21 @@ const Login = () => {
       }
     }
   };
-  
-
-  // // Add this before return()
-  // const socialIconStyle = {
-  //   facebook: { backgroundColor: "rgba(59, 89, 152, 0.2)" },
-  //   twitter: { backgroundColor: "rgba(29, 161, 242, 0.2)" },
-  //   google: { backgroundColor: "rgba(219, 68, 55, 0.2)" },
-  //   linkedin: { backgroundColor: "rgba(0, 119, 181, 0.2)" },
-  // };
 
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-white">
       {/* Left Form Section */}
       <div className="w-full md:w-1/2 flex flex-col justify-center items-center px-6 sm:px-10 md:px-16 lg:px-20 py-12 bg-white relative">
+        {/* ✅ Back to Home Cross Button */}
+        <button
+          onClick={() => navigate("/")}
+          className="absolute top-6 left-6 hover:text-[#D4AF37] transition"
+          style={{ color: Colors.primary }}
+          title="Go back to home"
+        >
+          <IoClose size={30} />
+        </button>
+
         {/* Optional subtle gradient pattern */}
         <div
           className="absolute inset-0 opacity-[0.06] pointer-events-none"
@@ -150,7 +143,6 @@ const Login = () => {
               {errors.password && (
                 <p className="mt-1 text-sm text-red-500">{errors.password}</p>
               )}
-              {/* Forgot Password */}
               <Link
                 to="/forgot-password"
                 className="block text-right mt-2 text-sm text-gray-500 hover:text-[#D4AF37] transition"
@@ -195,7 +187,7 @@ const Login = () => {
             Continue with Google
           </button>
 
-          {/* ✅ Mobile Only Sign Up Link */}
+          {/* Mobile Only Sign Up Link */}
           <p className="text-center text-gray-500 text-sm mt-6 md:hidden">
             Don’t have an account?{" "}
             <Link
@@ -215,7 +207,6 @@ const Login = () => {
           background: `linear-gradient(145deg, ${Colors.primary} 30%, ${Colors.dark} 100%)`,
         }}
       >
-        {/* Logo droplet */}
         <div
           className="mb-4 w-6 h-10 rounded-full"
           style={{
@@ -224,12 +215,10 @@ const Login = () => {
           }}
         ></div>
 
-        {/* Logo Title */}
         <h2 className="text-4xl font-light mb-8 text-white tracking-wide">
           Invest In Kenya
         </h2>
 
-        {/* Greeting */}
         <h1
           className="text-5xl font-bold mb-6 text-gold"
           style={{ color: Colors.gold }}
@@ -237,13 +226,10 @@ const Login = () => {
           Glad to see you!
         </h1>
 
-        {/* Subtitle */}
         <p className="text-lg font-light max-w-sm mb-12 opacity-90 text-gray-100">
           Empowering opportunities through investment in Kenya’s future.
         </p>
 
-        {/* Sign Up Button */}
-        {/* ✅ Fixed Sign Up Button */}
         <p className="text-center text-sm text-white mt-2 mb-4">
           Don’t have an account?{" "}
         </p>
@@ -257,7 +243,6 @@ const Login = () => {
           SIGN UP
         </Link>
 
-        {/* ✅ Decorative Elements (now not blocking clicks) */}
         <div
           className="absolute top-10 right-10 w-24 h-24 rounded-full pointer-events-none"
           style={{
