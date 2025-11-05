@@ -4,7 +4,7 @@ import { loginUser } from "../../redux/slices/userSlice";
 import { useNavigate, Link } from "react-router-dom";
 import { Colors } from "../../utils/Data";
 import { FiEye, FiEyeOff } from "react-icons/fi";
-import { IoClose } from "react-icons/io5"; // ✅ added
+import { IoClose } from "react-icons/io5";
 import { validateLogin } from "../../utils/validation";
 import {
   FaFacebookF,
@@ -13,6 +13,7 @@ import {
   FaLinkedinIn,
 } from "react-icons/fa";
 import logo from "../../assets/logo/LOGO.png";
+const API_URL = import.meta.env.VITE_API_URL;
 
 const Login = () => {
   const [formData, setFormData] = useState({ email: "", password: "" });
@@ -174,8 +175,7 @@ const Login = () => {
           {/* Google Signup */}
           <button
             onClick={() => {
-              window.location.href =
-                "http://localhost:5000/api/auth/google?signup=true";
+              window.location.href = `${API_URL}/api/auth/google?signup=true`;
             }}
             className="w-full flex items-center justify-center gap-3 border border-gray-300 bg-white hover:bg-gray-50 text-gray-800 rounded-lg py-3 transition-all duration-300"
           >

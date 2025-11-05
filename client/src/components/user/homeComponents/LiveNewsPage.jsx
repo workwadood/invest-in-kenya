@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import NewsCard from "../../cards/user/NewsCard";
 import Loader from "../../common/user/Loader";
+const API_URL = import.meta.env.VITE_API_URL;
 
 const LiveNewsPage = () => {
   const [news, setNews] = useState([]);
@@ -9,7 +10,9 @@ const LiveNewsPage = () => {
   useEffect(() => {
     const fetchNews = async () => {
       try {
-        const res = await fetch("http://localhost:5000/api/news/world-wide-news");
+        const res = await fetch(`${API_URL}/api/news/world-wide-news`, {
+          credentials: "include", // optional, same as withCredentials in axios
+        });
         const data = await res.json();
         setNews(data.articles || []);
       } catch (error) {
@@ -35,13 +38,13 @@ const LiveNewsPage = () => {
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
           {news.map((item, index) => (
-             <NewsCard
-             key={item._id}
-             img={item.image}
-             title={item.title}
-             description={(item.summary || "").substring(0, 100) + "..."}
-             link={item.link} 
-           />
+            <NewsCard
+              key={item._id}
+              img={item.image}
+              title={item.title}
+              description={(item.summary || "").substring(0, 100) + "..."}
+              link={item.link}
+            />
           ))}
         </div>
       )}
