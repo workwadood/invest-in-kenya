@@ -1,5 +1,6 @@
 import React, { useState, useCallback } from "react";
 import { KeyIcon } from "@heroicons/react/24/outline";
+import { FiEye, FiEyeOff } from "react-icons/fi";
 import { Colors } from "../../../utils/Data";
 import { validatePasswords } from "../../../utils/validation";
 import axios from "axios";
@@ -14,33 +15,47 @@ const InputField = React.memo(
     onChange,
     placeholder,
     error,
+    showPassword,
+    togglePassword,
     primaryColor = Colors.primary,
   }) => (
-    <div className="flex flex-col space-y-1">
+    <div className="flex flex-col space-y-1 relative">
       <label htmlFor={name} className="text-sm font-medium text-gray-700">
         {label} <span className="text-red-500">*</span>
       </label>
-      <input
-        type={type}
-        id={name}
-        name={name}
-        value={value}
-        onChange={onChange}
-        placeholder={placeholder}
-        className={`w-full border rounded-lg px-4 py-2.5 text-gray-800 transition duration-150 ease-in-out
-        placeholder-gray-400 focus:ring-1 ${
-          error
-            ? "border-red-500 focus:ring-red-500"
-            : "border-gray-300 focus:border-primary focus:ring-primary"
-        }`}
-        style={{
-          "--tw-ring-color": error ? "#ef4444" : primaryColor,
-          "--tw-border-color": error ? "#ef4444" : primaryColor,
-        }}
-        autoComplete={
-          name === "currentPassword" ? "current-password" : "new-password"
-        }
-      />
+
+      <div className="relative">
+        <input
+          type={showPassword ? "text" : "password"}
+          id={name}
+          name={name}
+          value={value}
+          onChange={onChange}
+          placeholder={placeholder}
+          className={`w-full border rounded-lg px-4 py-2.5 text-gray-800 transition duration-150 ease-in-out
+          placeholder-gray-400 focus:ring-1 ${
+            error
+              ? "border-red-500 focus:ring-red-500"
+              : "border-gray-300 focus:border-primary focus:ring-primary"
+          }`}
+          style={{
+            "--tw-ring-color": error ? "#ef4444" : primaryColor,
+            "--tw-border-color": error ? "#ef4444" : primaryColor,
+          }}
+          autoComplete={
+            name === "currentPassword" ? "current-password" : "new-password"
+          }
+        />
+
+        {/* 👁️ Eye Toggle Button */}
+        <span
+          className="absolute right-4 top-3 cursor-pointer text-gray-400 hover:text-gray-600"
+          onClick={() => togglePassword(name)}
+        >
+          {showPassword ? <FiEyeOff size={20} /> : <FiEye size={20} />}
+        </span>
+      </div>
+
       {error && <span className="text-xs text-red-500 mt-1">{error}</span>}
     </div>
   )
@@ -59,12 +74,24 @@ const PasswordForm = ({
     confirmPassword: "",
   });
   const [errors, setErrors] = useState({});
+  const [showPasswords, setShowPasswords] = useState({
+    currentPassword: false,
+    newPassword: false,
+    confirmPassword: false,
+  });
 
   const handleChange = useCallback((e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
     setErrors((prev) => ({ ...prev, [name]: "" }));
   }, []);
+
+  const togglePassword = (field) => {
+    setShowPasswords((prev) => ({
+      ...prev,
+      [field]: !prev[field],
+    }));
+  };
 
   const handleSubmit = useCallback(
     async (e) => {
@@ -86,7 +113,6 @@ const PasswordForm = ({
           { withCredentials: true }
         );
 
-        // ✅ Success alert
         Swal.fire({
           icon: "success",
           title: "Success!",
@@ -140,6 +166,8 @@ const PasswordForm = ({
           onChange={handleChange}
           placeholder="Enter current password"
           error={errors.currentPassword}
+          showPassword={showPasswords.currentPassword}
+          togglePassword={togglePassword}
           primaryColor={Colors.primary}
         />
         <InputField
@@ -149,6 +177,8 @@ const PasswordForm = ({
           onChange={handleChange}
           placeholder="Enter new password (min. 8 characters)"
           error={errors.newPassword}
+          showPassword={showPasswords.newPassword}
+          togglePassword={togglePassword}
           primaryColor={Colors.primary}
         />
         <InputField
@@ -158,6 +188,8 @@ const PasswordForm = ({
           onChange={handleChange}
           placeholder="Confirm new password"
           error={errors.confirmPassword}
+          showPassword={showPasswords.confirmPassword}
+          togglePassword={togglePassword}
           primaryColor={Colors.primary}
         />
       </div>

@@ -18,7 +18,7 @@ export const registerUser = createAsyncThunk(
       const res = await API.post("/api/auth/register", formData);
       return {
         user: res.data.user,
-        message: res.data.message || "Signup successful",
+        message: res.data.message || "",
       };
     } catch (err) {
       return rejectWithValue(err.response?.data?.message || "Signup failed");
