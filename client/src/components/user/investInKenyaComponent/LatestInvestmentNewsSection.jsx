@@ -4,8 +4,8 @@ import { Colors } from "../../../utils/Data";
 const API_URL = import.meta.env.VITE_API_URL;
 
 const LatestInvestmentNewsSection = () => {
-  const [newsData, setNewsData] = useState([]); // all fetched data
-  const [visibleCount, setVisibleCount] = useState(6); // show only 6 initially
+  const [newsData, setNewsData] = useState([]);
+  const [visibleCount, setVisibleCount] = useState(6);
   const [loading, setLoading] = useState(true);
   const [showAll, setShowAll] = useState(false);
 
@@ -16,7 +16,7 @@ const LatestInvestmentNewsSection = () => {
         const res = await fetch(`${API_URL}/api/news/kenya-news`);
         const data = await res.json();
         console.log("Fetched Kenya News:", data);
-        setNewsData(data.articles || []); // depends on your backend response
+        setNewsData(data.articles || []);
       } catch (error) {
         console.error("Error fetching Kenya news:", error);
       } finally {
@@ -27,7 +27,7 @@ const LatestInvestmentNewsSection = () => {
     fetchNews();
   }, []);
 
-  // 🔹 Determine which news to show (first 6 or all)
+  // 🔹 Show limited or all news
   const displayedNews = showAll ? newsData : newsData.slice(0, visibleCount);
 
   return (
@@ -38,7 +38,7 @@ const LatestInvestmentNewsSection = () => {
           Latest Investment News (Kenya)
         </h2>
 
-        {/* 🔹 News Cards Grid */}
+        {/* 🔹 News Grid */}
         {loading ? (
           <p className="text-center text-gray-500">Loading Kenya News...</p>
         ) : (
@@ -53,7 +53,8 @@ const LatestInvestmentNewsSection = () => {
 
                   return (
                     <NewsCard
-                      key={index}
+                      key={news._id || index}
+                      id={news._id || index} // 👈 internal route id
                       image={image}
                       title={news.title || "Untitled News"}
                       description={
@@ -61,7 +62,6 @@ const LatestInvestmentNewsSection = () => {
                           news.description || "No description available."
                         ).substring(0, 100) + "..."
                       }
-                      link={news.link}
                     />
                   );
                 })
@@ -72,7 +72,7 @@ const LatestInvestmentNewsSection = () => {
               )}
             </div>
 
-            {/* 🔸 Show More / Show Less Button */}
+            {/* 🔸 Show More / Show Less */}
             {newsData.length > 6 && (
               <div className="flex justify-center mt-10">
                 <button

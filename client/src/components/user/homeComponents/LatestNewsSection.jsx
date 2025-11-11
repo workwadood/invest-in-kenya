@@ -69,10 +69,16 @@ const LatestNewsSection = () => {
           {visibleNews.slice(0, 6).map((item) => (
             <NewsCard
               key={item._id}
+              _id={item._id}
               img={item.image}
               title={item.title}
-              description={(item.summary || "").substring(0, 100) + "..."}
-              link={item.link}
+              description={
+                item.content
+                  ? item.content.replace(/<[^>]+>/g, "").substring(0, 300) +
+                    "..."
+                  : (item.summary || "No preview available").substring(0, 100) +
+                    "..."
+              }
             />
           ))}
         </div>

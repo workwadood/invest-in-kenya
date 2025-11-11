@@ -42,6 +42,7 @@ import ResetPassword from "../../pages/auth/ResetPassword";
 import LiveNewsPage from "../../components/user/homeComponents/LiveNewsPage";
 import AllBusinessPromotions from "../../components/user/homeComponents/AllBusinessPromotions";
 import AllUserNews from "../../components/user/homeComponents/AllUserNews";
+import NewsDetail from "../../components/common/user/NewsDetail";
 
 import UserDashboard from "../../pages/dashboard/UserDashboard";
 import AdminDashboard from "../../pages/dashboard/AdminDashboard";
@@ -121,6 +122,8 @@ const AppWrapper = () => {
           <Route path="/verify-otp" element={<VerifyOtp />} />
           <Route path="/reset-password" element={<ResetPassword />} />
           <Route path="/payment-success" element={<PaymentSuccess />} />
+          <Route path="/news/:id" element={<NewsDetail />} />
+
 
 
           <Route path="/user-dashboard" element={<UserDashboard />} />

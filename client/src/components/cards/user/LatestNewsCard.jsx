@@ -1,13 +1,14 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import { Colors } from "../../../utils/Data";
 
-const NewsCard = ({ title, description, image, link }) => {
+const NewsCard = ({ title, description, image, id }) => {
+  const navigate = useNavigate();
+
   return (
-    <a
-      href={link || "#"}
-      target={link ? "_blank" : "_self"}
-      rel="noopener noreferrer"
-      className="block group rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 ease-in-out
+    <div
+      onClick={() => navigate(`/news/${id}`)} // 👈 internal route navigation
+      className="cursor-pointer group rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 ease-in-out
       bg-gray-50 border border-green-200 overflow-hidden"
     >
       <div className="relative overflow-hidden rounded-t-xl h-48 md:h-56">
@@ -29,7 +30,7 @@ const NewsCard = ({ title, description, image, link }) => {
         <h3 className="text-xl font-bold text-gray-900 mb-2">{title}</h3>
         <p className="text-gray-600 text-sm leading-relaxed">{description}</p>
       </div>
-    </a>
+    </div>
   );
 };
 
