@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { setUser, fetchCurrentUser } from "../../../redux/slices/userSlice"; // ✅ import fetchCurrentUser
+import { setUser, fetchCurrentUser } from "../../../redux/slices/userSlice"; 
 
 const AuthSuccess = () => {
   const dispatch = useDispatch();
@@ -15,8 +15,8 @@ const AuthSuccess = () => {
     if (token && role) {
       localStorage.setItem("accessToken", token);
 
-      dispatch(setUser({ role })); // just role
-      dispatch(fetchCurrentUser()) // fetch full user info from backend
+      dispatch(setUser({ role })); 
+      dispatch(fetchCurrentUser()) 
         .unwrap()
         .catch(() => console.warn("Failed to fetch user info"));
 

@@ -86,6 +86,7 @@ const WhyKenyaSection = () => {
             visibleNews.map((item) => (
               <NewsCard
                 key={item._id}
+                _id={item._id}
                 img={item.image}
                 title={item.title}
                 description={(item.summary || "").substring(0, 100) + "..."}
