@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { loginUser } from "../../redux/slices/userSlice";
+import { loginUser, setUser } from "../../redux/slices/userSlice";
 import { useNavigate, Link } from "react-router-dom";
 import { Colors } from "../../utils/Data";
 import { FiEye, FiEyeOff } from "react-icons/fi";
@@ -27,11 +27,22 @@ const Login = () => {
   const { loading, error, user } = useSelector((state) => state.user);
 
   useEffect(() => {
-    if (user && !loading) {
-      if (user.role === "user") navigate("/user-dashboard");
+    const query = new URLSearchParams(window.location.search);
+    const token = query.get("token");
+    const userData = query.get("user");
+
+    if (token && userData) {
+      const parsedUser = JSON.parse(decodeURIComponent(userData));
+      localStorage.setItem("token", token);
+      localStorage.setItem("userData", JSON.stringify(parsedUser));
+
+      // ✅ Redux state update
+      dispatch(setUser(parsedUser));
+
+      if (parsedUser.role === "user") navigate("/user-dashboard");
       else navigate("/admin-dashboard");
     }
-  }, [user, loading, navigate]);
+  }, [dispatch, navigate]);
 
   useEffect(() => {
     const query = new URLSearchParams(window.location.search);
@@ -195,7 +206,7 @@ const Login = () => {
           {/* Google Signup */}
           <button
             onClick={() => {
-              window.location.href = `${API_URL}/api/auth/google?signup=true`;
+              window.location.href = `${API_URL}/api/auth/google?signup=true&redirect=/user-dashboard`;
             }}
             className="w-full flex items-center justify-center gap-3 border border-gray-300 bg-white hover:bg-gray-50 text-gray-800 rounded-lg py-3 transition-all duration-300"
           >

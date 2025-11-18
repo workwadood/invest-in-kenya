@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
 import HeroSection from "../../components/user/homeComponents/HeroSection";
 import LatestNewsSection from "../../components/user/homeComponents/LatestNewsSection";
 import UserGeneratedNews from "../../components/user/homeComponents/UserGeneratedNews";
@@ -6,10 +8,92 @@ import QuickLinksSection from "../../components/user/homeComponents/QuickLinksSe
 import UsefullResources from "../../components/user/homeComponents/UsefullResourcesSection";
 import InfoSection from "../../components/common/user/InfoSectionFooter";
 import { Colors } from "../../utils/Data";
+import { FcGoogle } from "react-icons/fc";
+import { IoClose } from "react-icons/io5";
+import { motion, AnimatePresence } from "framer-motion";
+import { useDispatch } from "react-redux";
+import { fetchCurrentUser } from "../../redux/slices/userSlice";
+const API_URL = import.meta.env.VITE_API_URL;
 
 const Home = () => {
+  const auth = useSelector((state) => state.user.auth);
+  const [showGoogleCard, setShowGoogleCard] = useState(false);
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    dispatch(fetchCurrentUser());
+  }, [dispatch]);
+
+  useEffect(() => {
+    if (!auth) {
+      const timer = setTimeout(() => {
+        setShowGoogleCard(true);
+      }, 1000); // delay 1s
+      return () => clearTimeout(timer);
+    }
+  }, [auth]);
+
+  const handleGoogleLogin = () => {
+    // Directly redirect to Google OAuth with home page as redirect
+    window.location.href = `${API_URL}/api/auth/google?signup=true&redirect=/`;
+  };
+
   return (
     <>
+      {/* Enhanced Google Floating Card - Top Right */}
+      <AnimatePresence>
+  {showGoogleCard && (
+    <motion.div
+      initial={{ opacity: 0, scale: 0.8 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={{ opacity: 0, scale: 0.8 }}
+      transition={{ duration: 0.3 }}
+      className="fixed top-20 right-6 z-50 bg-white shadow-2xl rounded-xl p-6 flex flex-col space-y-4 max-w-sm
+                 w-[90%] sm:w-[80%] md:max-w-md lg:max-w-sm
+                 left-1/2 transform -translate-x-1/2 sm:left-auto sm:translate-x-0"
+    >
+      {/* Close Button */}
+      <button
+        onClick={() => setShowGoogleCard(false)}
+        aria-label="Close sign-in prompt"
+        className="absolute top-2 right-2 text-gray-400 hover:text-gray-700 transition"
+      >
+        <IoClose size={24} />
+      </button>
+
+      {/* Header/Title Section */}
+      <div className="flex items-center space-x-3">
+        <FcGoogle size={32} />
+        <h3 className="font-bold text-xl text-gray-900">
+          Unlock Exclusive Features
+        </h3>
+      </div>
+
+      {/* Description */}
+      <p className="text-sm text-gray-600">
+        Sign in with Google to **contribute news, save articles, and
+        personalize your feed** instantly.
+      </p>
+
+      {/* Main Call to Action Button */}
+      <button
+        onClick={handleGoogleLogin}
+        style={{ backgroundColor: Colors.primary }}
+        className="w-full text-white font-semibold rounded-lg px-4 py-2 flex items-center justify-center hover:brightness-110 transition duration-200 shadow-md"
+      >
+        <FcGoogle className="mr-3 bg-white p-1 rounded-full" size={24} />
+        Continue with Google
+      </button>
+
+      <p className="text-xs text-gray-500 text-center mt-2">
+        It's quick and secure. No password needed.
+      </p>
+    </motion.div>
+  )}
+</AnimatePresence>
+
+
+      {/* Home Components */}
       <HeroSection />
       <LatestNewsSection />
       <UserGeneratedNews />

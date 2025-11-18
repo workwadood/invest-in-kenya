@@ -18,8 +18,10 @@ const LatestNewsSection = () => {
         const res = await fetch(`${API_URL}/api/news/world-wide-news`, {
           credentials: "include",
         });
+
         if (!res.ok) throw new Error("Failed to fetch news");
         const data = await res.json();
+
         if (data.articles && data.articles.length > 0) {
           setVisibleNews(data.articles);
         } else {
@@ -35,7 +37,6 @@ const LatestNewsSection = () => {
 
     fetchNews();
     const interval = setInterval(fetchNews, 60000);
-
     return () => clearInterval(interval);
   }, []);
 
@@ -66,21 +67,28 @@ const LatestNewsSection = () => {
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-          {visibleNews.slice(0, 6).map((item) => (
-            <NewsCard
-              key={item._id}
-              _id={item._id}
-              img={item.image}
-              title={item.title}
-              description={
-                item.content
-                  ? item.content.replace(/<[^>]+>/g, "").substring(0, 300) +
-                    "..."
-                  : (item.summary || "No preview available").substring(0, 100) +
-                    "..."
-              }
-            />
-          ))}
+          {visibleNews.slice(0, 6).map((item) => {
+            const cleanContent = item.content
+              ?.replace(/<script.*?<\/script>/g, "")
+              ?.replace(/<style.*?<\/style>/g, "")
+              ?.replace(/<\/?[^>]+>/g, "")
+              ?.trim();
+
+            return (
+              <NewsCard
+                key={item._id}
+                _id={item._id}
+                img={item.image}
+                title={item.title}
+                description={
+                  item.content
+                    ? (cleanContent || item.summary)?.substring(0, 200) + "..."
+                    : (item.summary || "No preview available").substring(0, 100) +
+                      "..."
+                }
+              />
+            );
+          })}
         </div>
       )}
     </div>

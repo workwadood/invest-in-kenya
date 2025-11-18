@@ -48,12 +48,11 @@ import UserDashboard from "../../pages/dashboard/UserDashboard";
 import AdminDashboard from "../../pages/dashboard/AdminDashboard";
 import { setUser } from "../../redux/slices/userSlice";
 import PaymentSuccess from "../../components/common/dashboard/PaymentSuccess";
-
+import GoogleCallbackHandler from "../layout/GoogleCallbackHandler";
 
 const AppWrapper = () => {
   const location = useLocation();
   const dispatch = useDispatch();
-
 
   useEffect(() => {
     const storedUser = localStorage.getItem("userData");
@@ -88,8 +87,10 @@ const AppWrapper = () => {
           <Route path="/live-news" element={<LiveNews />} />
           <Route path="/livePage" element={<LiveNewsPage />} />
           <Route path="/news" element={<AllUserNews />} />
-          <Route path="/business-promotions" element={<AllBusinessPromotions />} />
-
+          <Route
+            path="/business-promotions"
+            element={<AllBusinessPromotions />}
+          />
 
           <Route path="/about-us" element={<AboutUs />} />
           <Route path="/terms-of-use" element={<TermOfUse />} />
@@ -123,8 +124,7 @@ const AppWrapper = () => {
           <Route path="/reset-password" element={<ResetPassword />} />
           <Route path="/payment-success" element={<PaymentSuccess />} />
           <Route path="/news/:id" element={<NewsDetail />} />
-
-
+          <Route path="/google/callback" element={<GoogleCallbackHandler />} />
 
           <Route path="/user-dashboard" element={<UserDashboard />} />
           <Route path="/admin-dashboard" element={<AdminDashboard />} />

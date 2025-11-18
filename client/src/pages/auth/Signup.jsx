@@ -207,7 +207,7 @@ const SignUp = () => {
           {/* Google signup */}
           <button
             onClick={() => {
-              window.location.href = `${API_URL}/api/auth/google?signup=true`;
+              window.location.href = `${API_URL}/api/auth/google?signup=true&redirect=/user-dashboard`;
             }}
             className="w-full flex items-center justify-center gap-3 border border-gray-300 bg-white hover:bg-gray-50 text-gray-800 rounded-lg py-3 transition-all duration-300"
           >
