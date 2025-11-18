@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { logoutUserThunk, clearUser } from "../../../redux/slices/userSlice";
+import { logoutUserThunk, clearUser,fetchCurrentUser } from "../../../redux/slices/userSlice";
 import { useNavigate } from "react-router-dom";
 import { Colors } from "../../../utils/Data";
 import Swal from "sweetalert2";
@@ -68,7 +68,17 @@ const Header = ({ title, menuItems }) => {
   const [open, setOpen] = useState(false);
   const dropdownRef = useRef(null);
 
-  const user = useSelector(state => state.user.user); // user info must be here
+  const reduxUser = useSelector((state) => state.user.user);
+  const [user, setUserState] = useState(null);
+
+  // Update user whenever Redux updates or localStorage exists
+  useEffect(() => {
+    if (!reduxUser) {
+      dispatch(fetchCurrentUser()); // Redux me user set ho jayega aur header update ho jayega
+    } else {
+      setUserState(reduxUser);
+    }
+  }, [reduxUser, dispatch]);
 
   const toggleDropdown = () => setOpen((prev) => !prev);
 
@@ -82,18 +92,18 @@ const Header = ({ title, menuItems }) => {
       cancelButtonColor: "#d33",
       confirmButtonText: "Yes, logout",
     });
-  
+
     if (confirmLogout.isConfirmed) {
       try {
         await dispatch(logoutUserThunk()).unwrap();
-  
+
         await Swal.fire({
           icon: "success",
           title: "Logged Out",
           text: "You have been logged out successfully!",
           confirmButtonColor: Colors.primary,
         });
-  
+
         dispatch(clearUser());
         navigate("/login");
       } catch (err) {
@@ -126,10 +136,10 @@ const Header = ({ title, menuItems }) => {
   }, []);
 
   const avatarUrl =
-  user?.avatar ||
-  `https://ui-avatars.com/api/?name=${encodeURIComponent(
-    user?.name || "User"
-  )}&background=${Colors.primary.replace("#", "")}&color=fff`;
+    user?.avatar ||
+    `https://ui-avatars.com/api/?name=${encodeURIComponent(
+      user?.name || "User"
+    )}&background=${Colors.primary.replace("#", "")}&color=fff`;
 
   return (
     <header
@@ -138,8 +148,10 @@ const Header = ({ title, menuItems }) => {
       border-b border-gray-100"
     >
       {/* Page Title */}
-      <h1 className="text-center text-base font-bold text-gray-900 tracking-tight
-        md:text-center lg:text-center xl:text-left xl:text-2xl xl:font-extrabold">
+      <h1
+        className="text-center text-base font-bold text-gray-900 tracking-tight
+        md:text-center lg:text-center xl:text-left xl:text-2xl xl:font-extrabold"
+      >
         {title}
       </h1>
 

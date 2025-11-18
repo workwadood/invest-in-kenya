@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
-import { loginWithToken } from "../../redux/slices/userSlice"; // custom thunk
+import { loginWithToken } from "../../redux/slices/userSlice"; 
 
 const GoogleCallback = () => {
   const navigate = useNavigate();
@@ -14,7 +14,7 @@ const GoogleCallback = () => {
     if (token) {
       // Save token in Redux / localStorage
       dispatch(loginWithToken(token));
-      navigate("/dashboard");
+      navigate("/user-dashboard");
     } else {
       navigate("/login");
     }

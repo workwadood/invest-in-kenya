@@ -8,6 +8,7 @@ const initialState = {
   loading: false,
   error: null,
   auth: !!storedUser,
+  message: null,
 };
 
 // 🧠 Signup Thunk
@@ -39,13 +40,12 @@ export const loginUser = createAsyncThunk(
   }
 );
 
-// 🌐 Google Login Thunk
 export const loginWithGoogle = createAsyncThunk(
   "user/google",
-  async (token, { rejectWithValue }) => {
+  async ({ token, redirectTo }, { rejectWithValue }) => {
     try {
       const res = await API.post("/api/auth/google/callback", { token });
-      return res.data; // { user, token, message? }
+      return { ...res.data, redirectTo };
     } catch (err) {
       return rejectWithValue(
         err.response?.data?.message || "Google login failed"
@@ -101,7 +101,7 @@ export const resetPassword = createAsyncThunk(
     try {
       const res = await API.post("/api/auth/reset/password", {
         email,
-        password: newPassword, // match backend field name
+        password: newPassword,
       });
       return res.data;
     } catch (error) {
@@ -116,7 +116,7 @@ export const fetchCurrentUser = createAsyncThunk(
   "user/fetchCurrent",
   async (_, { rejectWithValue }) => {
     try {
-      const res = await API.get("/api/auth/me"); // ✅ check this path
+      const res = await API.get("/api/auth/me");
       return res.data.user;
     } catch (err) {
       return rejectWithValue(
@@ -131,20 +131,17 @@ const userSlice = createSlice({
   name: "user",
   initialState,
   reducers: {
-    // ✅ set user manually (e.g., after Google Auth redirect)
     setUser: (state, action) => {
       state.user = action.payload;
       state.auth = true;
     },
-
-    // ✅ local logout (without hitting API)
     clearUser: (state) => {
       state.user = null;
       state.auth = false;
       localStorage.removeItem("accessToken");
       localStorage.removeItem("userRole");
       localStorage.removeItem("userEmail");
-      localStorage.removeItem("userData"); // ✅ add this
+      localStorage.removeItem("userData");
     },
   },
   extraReducers: (builder) => {
@@ -157,8 +154,8 @@ const userSlice = createSlice({
       })
       .addCase(registerUser.fulfilled, (state, action) => {
         state.loading = false;
-        state.auth = false; // user not logged in yet
-        state.user = null; // don't log in automatically
+        state.auth = false;
+        state.user = null;
         state.message = action.payload.message || "Registration successful!";
         state.error = null;
       })
@@ -177,7 +174,6 @@ const userSlice = createSlice({
         state.auth = true;
         state.error = null;
 
-        // ✅ Save to localStorage (for refresh persistence)
         localStorage.setItem("token", action.payload.token);
         localStorage.setItem("userData", JSON.stringify(action.payload.user));
       })
@@ -186,7 +182,7 @@ const userSlice = createSlice({
         state.error = action.payload;
       })
 
-      // GOOGLE LOGIN
+      // GOOGLE LOGIN ✅ merged
       .addCase(loginWithGoogle.pending, (state) => {
         state.loading = true;
       })
@@ -195,19 +191,16 @@ const userSlice = createSlice({
         state.user = action.payload.user;
         state.auth = true;
         state.error = null;
+
+        localStorage.setItem("userData", JSON.stringify(action.payload.user));
+        localStorage.setItem("token", action.payload.token);
       })
       .addCase(loginWithGoogle.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       })
 
-      // LOGOUT THUNK
-      // .addCase(logoutUserThunk.fulfilled, (state) => {
-      //   state.user = null;
-      //   state.auth = false;
-      //   state.loading = false;
-      //   state.error = null;
-      // })
+      // LOGOUT
       .addCase(logoutUserThunk.fulfilled, (state) => {
         state.user = null;
         state.auth = false;
@@ -218,6 +211,8 @@ const userSlice = createSlice({
         state.loading = false;
         state.error = action.payload;
       })
+
+      // FETCH CURRENT USER
       .addCase(fetchCurrentUser.fulfilled, (state, action) => {
         state.user = action.payload;
         state.auth = true;
