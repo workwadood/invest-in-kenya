@@ -65,11 +65,11 @@ import CoastRegionImage from "../assets/images/CoastRegion.avif";
 //Navbar Links
 export const navbarLinks = [
   { id: 1, title: "Home", path: "/" },
-  { id: 2, title: "Invest in Kenya", path: "/invest-in-kenya" },
+  { id: 2, title: "About us", path: "/about-us" },
   { id: 3, title: "News", path: "/live-news" },
-  { id: 4, title: "About us", path: "/about-us" },
-  { id: 5, title: "Terms of Use", path: "/terms-of-use" },
-  { id: 6, title: "Regions", path: "/regions" },
+  { id: 4, title: "Regions", path: "/regions" },
+  { id: 5, title: "Invest in Kenya", path: "/invest-in-kenya" },
+  { id: 6, title: "Terms of Use", path: "/terms-of-use" },
   { id: 7, title: "Privacy Policy", path: "/privacy-policy" },
 ];
 
@@ -96,31 +96,51 @@ export const regions = [
 export const kenyaRegions = {
   // 🇰🇪 The 47 Kenyan Counties grouped into 8 common geographic/economic regions.
   "Coast Region": [
-      "Mombasa", "Kwale", "Kilifi", "Tana River", "Lamu", "Taita/Taveta"
+    "Mombasa",
+    "Kwale",
+    "Kilifi",
+    "Tana River",
+    "Lamu",
+    "Taita/Taveta",
   ],
-  "North Eastern Region": [
-      "Garissa", "Wajir", "Mandera"
-  ],
+  "North Eastern Region": ["Garissa", "Wajir", "Mandera"],
   "Eastern Region": [
-      "Isiolo", "Marsabit", "Meru", "Tharaka-Nithi", "Embu", "Kitui", "Machakos", "Makueni"
+    "Isiolo",
+    "Marsabit",
+    "Meru",
+    "Tharaka-Nithi",
+    "Embu",
+    "Kitui",
+    "Machakos",
+    "Makueni",
   ],
-  "Central Region": [
-      "Nyandarua", "Nyeri", "Kirinyaga", "Murang'a", "Kiambu"
-  ],
+  "Central Region": ["Nyandarua", "Nyeri", "Kirinyaga", "Murang'a", "Kiambu"],
   "Rift Valley Region": [
-      "Turkana", "West Pokot", "Samburu", "Trans Nzoia", "Uasin Gishu", 
-      "Elgeyo/Marakwet", "Nandi", "Baringo", "Laikipia", "Nakuru", 
-      "Narok", "Kajiado", "Kericho", "Bomet"
+    "Turkana",
+    "West Pokot",
+    "Samburu",
+    "Trans Nzoia",
+    "Uasin Gishu",
+    "Elgeyo/Marakwet",
+    "Nandi",
+    "Baringo",
+    "Laikipia",
+    "Nakuru",
+    "Narok",
+    "Kajiado",
+    "Kericho",
+    "Bomet",
   ],
-  "Western Region": [
-      "Kakamega", "Vihiga", "Bungoma", "Busia"
-  ],
+  "Western Region": ["Kakamega", "Vihiga", "Bungoma", "Busia"],
   "Nyanza Region": [
-      "Siaya", "Kisumu", "Homa Bay", "Migori", "Kisii", "Nyamira"
+    "Siaya",
+    "Kisumu",
+    "Homa Bay",
+    "Migori",
+    "Kisii",
+    "Nyamira",
   ],
-  "Nairobi Region": [
-      "Nairobi"
-  ],
+  "Nairobi Region": ["Nairobi"],
 };
 
 export const REGION_DISPLAY_NAMES = {
@@ -788,7 +808,7 @@ export const reasons = [
 //Regions
 export const RegionsCardData = [
   {
-    id: "northern",
+    id: "northernregion",
     title: "Northern Region",
     longTitle: "Driving Growth in Northern Kenya",
     description:
@@ -806,32 +826,7 @@ export const RegionsCardData = [
         sections: [
           {
             title: "Latest News & Updates",
-            items: [
-              {
-                category: "Development",
-                title: "Garissa Water Project Transforms Lives",
-                description:
-                  "A new government initiative to provide clean water to remote areas of Garissa has improved living conditions and health.",
-                image:
-                  "https://images.unsplash.com/photo-1542472719-fd6d71b3cc35?w=400&auto=format&fit=crop&q=80&crop=faces", // Reading newspaper
-              },
-              {
-                category: "Education",
-                title: "Education Milestones Achieved",
-                description:
-                  "Garissa County records highest enrollment rates in primary schools, pushing towards 100% literacy target.",
-                image:
-                  "https://images.unsplash.com/photo-1596496461413-546114a2f2dd?w=400&auto=format&fit=crop&q=80&crop=faces", // School children outdoors
-              },
-              {
-                category: "Economy",
-                title: "Economic Growth in Livestock Sector",
-                description:
-                  "Local farmers benefit from the new export markets for both livestock and boosting regional economy.",
-                image:
-                  "https://images.unsplash.com/photo-1582236966601-382946c98694?w=400&auto=format&fit=crop&q=80&crop=faces", // Fish drying/market
-              },
-            ],
+            items: [],
           },
           {
             title: "Government Services",
@@ -1019,32 +1014,7 @@ export const RegionsCardData = [
         sections: [
           {
             title: "Latest News & Updates",
-            items: [
-              {
-                category: "Economy",
-                title: "New Livestock Export Route Operational",
-                description:
-                  "Wajir farmers benefit from a new, faster route to regional export markets, boosting the local economy.",
-                image:
-                  "https://images.unsplash.com/photo-1627799182399-548483f39d15?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-              {
-                category: "Development",
-                title: "Borehole Drilling Project Completed",
-                description:
-                  "The completion of 10 new boreholes provides stable water access to pastoral communities.",
-                image:
-                  "https://images.unsplash.com/photo-1633555513813-f94d0c1e8784?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-              {
-                category: "Culture",
-                title: "Wajir Cultural Festival Draws Crowds",
-                description:
-                  "Annual festival successfully showcases the rich history and traditions of the Wajir people.",
-                image:
-                  "https://images.unsplash.com/photo-1565342371912-f08915152865?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-            ],
+            items: [],
           },
           {
             title: "Government Services",
@@ -1232,32 +1202,7 @@ export const RegionsCardData = [
         sections: [
           {
             title: "Latest News & Updates",
-            items: [
-              {
-                category: "Trade",
-                title: "Border Trade Crossing Modernized",
-                description:
-                  "New facilities streamline cross-border movement of goods and people with neighboring countries.",
-                image:
-                  "https://images.unsplash.com/photo-1594950661957-c0e5a9c9f7d2?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-              {
-                category: "Peace",
-                title: "Inter-Community Peace Accord Signed",
-                description:
-                  "Local leaders commit to resolving resource conflicts through dialogue and mediation.",
-                image:
-                  "https://images.unsplash.com/photo-1557992927-1c19b6e82813?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-              {
-                category: "Infrastructure",
-                title: "Mandera-Elwak Road Project Commences",
-                description:
-                  "The vital road link upgrade is set to drastically reduce transport costs and time.",
-                image:
-                  "https://images.unsplash.com/photo-1615566085189-943e80f970d4?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-            ],
+            items: [],
           },
           {
             title: "Government Services",
@@ -1445,32 +1390,7 @@ export const RegionsCardData = [
         sections: [
           {
             title: "Latest News & Updates",
-            items: [
-              {
-                category: "Tourism",
-                title: "Eco-Lodge Investment Attracts Tourists",
-                description:
-                  "New high-end lodges open near Marsabit National Park, boosting wildlife conservation funding.",
-                image:
-                  "https://images.unsplash.com/photo-1599394676643-d34e9e0996f0?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-              {
-                category: "Energy",
-                title: "Lake Turkana Wind Power Expansion",
-                description:
-                  "Studies commence for the next phase of the massive wind farm project, increasing national capacity.",
-                image:
-                  "https://images.unsplash.com/photo-1528652613133-d86b9766624d?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-              {
-                category: "Water",
-                title: "Protecting the Marsabit Forest Catchment",
-                description:
-                  "County and community drive to conserve the critical forest that supplies water to the region.",
-                image:
-                  "https://images.unsplash.com/photo-1502477382455-27a8581775e7?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-            ],
+            items: [],
           },
           {
             title: "Government Services",
@@ -1658,32 +1578,7 @@ export const RegionsCardData = [
         sections: [
           {
             title: "Latest News & Updates",
-            items: [
-              {
-                category: "Transport",
-                title: "LAPSSET Corridor Phase Completion",
-                description:
-                  "Significant progress on the Lamu-Port-South Sudan-Ethiopia-Transport Corridor boosts Isiolo’s logistical role.",
-                image:
-                  "https://images.unsplash.com/photo-1558980835-f044957e8412?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-              {
-                category: "Tourism",
-                title: "New Isiolo International Airport Routes",
-                description:
-                  "The airport is attracting new regional airlines, enhancing connectivity for trade and tourism.",
-                image:
-                  "https://images.unsplash.com/photo-1582260667417-1f4803d2e95a?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-              {
-                category: "Culture",
-                title: "Inter-Cultural Exchange Center Opens",
-                description:
-                  "A new facility promotes dialogue and understanding among Isiolo’s diverse ethnic groups.",
-                image:
-                  "https://images.unsplash.com/photo-1516085189736-a193796d4af4?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-            ],
+            items: [],
           },
           {
             title: "Government Services",
@@ -1882,32 +1777,7 @@ export const RegionsCardData = [
         sections: [
           {
             title: "Latest News & Updates",
-            items: [
-              {
-                category: "Finance",
-                title: "Nairobi Stock Exchange Hits Record Highs",
-                description:
-                  "The NSE records unprecedented growth driven by tech and banking sector performance.",
-                image:
-                  "https://images.unsplash.com/photo-1521295914565-d064af9235e2?w=400&auto=format&fit=crop&q=80&crop=faces", // Business newspaper/stock chart
-              },
-              {
-                category: "Infrastructure",
-                title: "Nairobi Expressway Expansion Plan",
-                description:
-                  "The government announces the next phase of the Expressway project to decongest key city routes.",
-                image:
-                  "https://images.unsplash.com/photo-1584473450220-9f8e6a12b3ed?w=400&auto=format&fit=crop&q=80&crop=faces", // Modern highway/skyline
-              },
-              {
-                category: "Tourism",
-                title: "Nairobi National Park Records Highest Visitor Numbers",
-                description:
-                  "Strong domestic and international tourism supports conservation efforts in the city's unique park.",
-                image:
-                  "https://images.unsplash.com/photo-1596200213123-080c8a8167f1?w=400&auto=format&fit=crop&q=80&crop=faces", // Safari animals with city skyline
-              },
-            ],
+            items: [],
           },
           {
             title: "Government Services",
@@ -2108,32 +1978,7 @@ export const RegionsCardData = [
         sections: [
           {
             title: "Latest News & Updates",
-            items: [
-              {
-                category: "Energy",
-                title: "Oil Exploration Phase II Begins",
-                description:
-                  "New seismic surveys commence in the Lokichar Basin, boosting regional employment hopes.",
-                image:
-                  "https://images.unsplash.com/photo-1532467411038-55b560b48450?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-              {
-                category: "Water",
-                title: "Loperot Aquifer Tapping Project Launched",
-                description:
-                  "Major initiative aims to provide sustainable water supply to county headquarters and dry areas.",
-                image:
-                  "https://images.unsplash.com/photo-1633555513813-f94d0c1e8784?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-              {
-                category: "Culture",
-                title: "Turkana Artifacts Exhibit at National Museum",
-                description:
-                  "A collection highlighting the ancient history and unique culture of the Turkana people opens in Nairobi.",
-                image:
-                  "https://images.unsplash.com/photo-1565342371912-f08915152865?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-            ],
+            items: [],
           },
           {
             title: "Government Services",
@@ -2321,32 +2166,7 @@ export const RegionsCardData = [
         sections: [
           {
             title: "Latest News & Updates",
-            items: [
-              {
-                category: "Agriculture",
-                title: "Fruit Farming Boom in Highlands",
-                description:
-                  "Farmers adopt new high-value crops like avocado and mango, increasing their incomes.",
-                image:
-                  "https://images.unsplash.com/photo-1502482393282-e56598e35ef7?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-              {
-                category: "Infrastructure",
-                title: "Roads Network Upgrade in Trans-boundary Areas",
-                description:
-                  "Key roads connecting the county to neighboring regions are being tarmacced to improve trade.",
-                image:
-                  "https://images.unsplash.com/photo-1615566085189-943e80f970d4?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-              {
-                category: "Security",
-                title: "Peace Initiative Yields Positive Results",
-                description:
-                  "Local peace committees successfully resolve cross-border conflicts, improving stability for pastoralists.",
-                image:
-                  "https://images.unsplash.com/photo-1557992927-1c19b6e82813?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-            ],
+            items: [],
           },
           {
             title: "Government Services",
@@ -2534,32 +2354,7 @@ export const RegionsCardData = [
         sections: [
           {
             title: "Latest News & Updates",
-            items: [
-              {
-                category: "Tourism",
-                title: "Samburu Special Five Conservation Success",
-                description:
-                  "Increased populations of the Grevy's zebra and reticulated giraffe boost tourist interest.",
-                image:
-                  "https://images.unsplash.com/photo-1596200213123-080c8a8167f1?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-              {
-                category: "Development",
-                title: "Ewaso Ng'iro River Water Management Plan",
-                description:
-                  "A collaborative project to sustainably manage the vital river flowing through the reserves.",
-                image:
-                  "https://images.unsplash.com/photo-1633555513813-f94d0c1e8784?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-              {
-                category: "Culture",
-                title: "Traditional Beadwork Gains Global Recognition",
-                description:
-                  "Local women's groups secure export contracts for authentic Samburu beadwork and jewelry.",
-                image:
-                  "https://images.unsplash.com/photo-1565342371912-f08915152865?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-            ],
+            items: [],
           },
           {
             title: "Government Services",
@@ -2747,32 +2542,7 @@ export const RegionsCardData = [
         sections: [
           {
             title: "Latest News & Updates",
-            items: [
-              {
-                category: "Agriculture",
-                title: "Record Maize Harvest Expected",
-                description:
-                  "Favorable weather and subsidized fertilizer lead to projections of a bumper maize harvest.",
-                image:
-                  "https://images.unsplash.com/photo-1502482393282-e56598e35ef7?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-              {
-                category: "Development",
-                title: "Kitale Town Beautification Project",
-                description:
-                  "The county headquarters undergoes an urban renewal project to improve its business environment.",
-                image:
-                  "https://images.unsplash.com/photo-1584473450220-9f8e6a12b3ed?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-              {
-                category: "Infrastructure",
-                title: "New Grain Storage Silos Commissioned",
-                description:
-                  "Modern storage facilities help farmers reduce post-harvest losses and manage grain supply.",
-                image:
-                  "https://images.unsplash.com/photo-1564344154817-f27376c7c25a?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-            ],
+            items: [],
           },
           {
             title: "Government Services",
@@ -2960,32 +2730,7 @@ export const RegionsCardData = [
         sections: [
           {
             title: "Latest News & Updates",
-            items: [
-              {
-                category: "Infrastructure",
-                title: "Eldoret International Airport Cargo Expansion",
-                description:
-                  "Upgrade of facilities to handle increased agricultural and flower export volumes.",
-                image:
-                  "https://images.unsplash.com/photo-1582260667417-1f4803d2e95a?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-              {
-                category: "Sports",
-                title: "Major International Marathon Announced",
-                description:
-                  "Eldoret to host a world-class marathon, solidifying its 'City of Champions' status.",
-                image:
-                  "https://images.unsplash.com/photo-1596496461413-546114a2f2dd?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-              {
-                category: "Economy",
-                title: "Textile Factory Recruitment Drive",
-                description:
-                  "Local apparel manufacturer announces plans to hire over 500 new employees.",
-                image:
-                  "https://images.unsplash.com/photo-1517724391673-c6c72e2764b8?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-            ],
+            items: [],
           },
           {
             title: "Government Services",
@@ -3173,32 +2918,7 @@ export const RegionsCardData = [
         sections: [
           {
             title: "Latest News & Updates",
-            items: [
-              {
-                category: "Sports",
-                title: "New International Athletes Training Center",
-                description:
-                  "Construction begins on a high-altitude, world-class training facility in Iten.",
-                image:
-                  "https://images.unsplash.com/photo-1596496461413-546114a2f2dd?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-              {
-                category: "Infrastructure",
-                title: "Kerio Valley Tourism Circuit Roads Upgrade",
-                description:
-                  "Improving access roads to scenic viewpoints and cultural sites along the escarpment.",
-                image:
-                  "https://images.unsplash.com/photo-1615566085189-943e80f970d4?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-              {
-                category: "Agriculture",
-                title: "Mango and Citrus Production Boost",
-                description:
-                  "Farmers in the Kerio Valley receive training on commercial high-value fruit farming.",
-                image:
-                  "https://images.unsplash.com/photo-1502482393282-e56598e35ef7?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-            ],
+            items: [],
           },
           {
             title: "Government Services",
@@ -3386,32 +3106,7 @@ export const RegionsCardData = [
         sections: [
           {
             title: "Latest News & Updates",
-            items: [
-              {
-                category: "Agriculture",
-                title: "Tea Sector Modernization Program",
-                description:
-                  "New technology introduced to improve tea processing efficiency and quality for export.",
-                image:
-                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-              {
-                category: "Sports",
-                title: "Nandi County Athlete Honors Ceremony",
-                description:
-                  "Local government celebrates recent international medal winners and announces new scholarship fund.",
-                image:
-                  "https://images.unsplash.com/photo-1596496461413-546114a2f2dd?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-              {
-                category: "Development",
-                title: "Rural Electrification Project Completed",
-                description:
-                  "Connecting over 100 new households and small businesses to the national power grid.",
-                image:
-                  "https://images.unsplash.com/photo-1534438327276-14e530006263?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-            ],
+            items: [],
           },
           {
             title: "Government Services",
@@ -3599,32 +3294,7 @@ export const RegionsCardData = [
         sections: [
           {
             title: "Latest News & Updates",
-            items: [
-              {
-                category: "Energy",
-                title: "Geothermal Power Plant Development Underway",
-                description:
-                  "Major investment project begins exploration for clean geothermal energy near Lake Bogoria.",
-                image:
-                  "https://images.unsplash.com/photo-1534438327276-14e530006263?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-              {
-                category: "Tourism",
-                title: "Flamingo Population Returns to Lake Bogoria",
-                description:
-                  "Environmental conservation efforts pay off with a massive return of the iconic bird species.",
-                image:
-                  "https://images.unsplash.com/photo-1596200213123-080c8a8167f1?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-              {
-                category: "Agriculture",
-                title: "Irrigation Project for Horticulture in Perkerra",
-                description:
-                  "New irrigation infrastructure supports high-value crops like onions and tomatoes.",
-                image:
-                  "https://images.unsplash.com/photo-1502482393282-e56598e35ef7?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-            ],
+            items: [],
           },
           {
             title: "Government Services",
@@ -3812,32 +3482,7 @@ export const RegionsCardData = [
         sections: [
           {
             title: "Latest News & Updates",
-            items: [
-              {
-                category: "Infrastructure",
-                title: "Nakuru Industrial Park Attracts New Investors",
-                description:
-                  "Government announces several large international firms opening manufacturing hubs in the new park.",
-                image:
-                  "https://images.unsplash.com/photo-1563212624-9c5952f46849?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-              {
-                category: "Tourism",
-                title: "Boost in Floriculture Exports via Naivasha",
-                description:
-                  "Flower farms near Lake Naivasha report record sales driven by European demand.",
-                image:
-                  "https://images.unsplash.com/photo-1502482393282-e56598e35ef7?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-              {
-                category: "Urban",
-                title: "Nakuru City Status Transition Plan",
-                description:
-                  "The county progresses its plans and infrastructure to fully meet requirements for formal city status.",
-                image:
-                  "https://images.unsplash.com/photo-1584473450220-9f8e6a12b3ed?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-            ],
+            items: [],
           },
           {
             title: "Government Services",
@@ -4025,32 +3670,7 @@ export const RegionsCardData = [
         sections: [
           {
             title: "Latest News & Updates",
-            items: [
-              {
-                category: "Tourism",
-                title: "Maasai Mara Great Migration Peak Season Success",
-                description:
-                  "Reserve records highest-ever gate collection, boosting community conservancy funding.",
-                image:
-                  "https://images.unsplash.com/photo-1596200213123-080c8a8167f1?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-              {
-                category: "Agriculture",
-                title: "Wheat Farming Mechanization Program",
-                description:
-                  "Subsidized heavy machinery services help large-scale wheat farmers increase efficiency.",
-                image:
-                  "https://images.unsplash.com/photo-1502482393282-e56598e35ef7?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-              {
-                category: "Culture",
-                title: "Maasai Cultural Festival and Investment Forum",
-                description:
-                  "Annual event successfully blends cultural showcase with a forum for tourism investment.",
-                image:
-                  "https://images.unsplash.com/photo-1565342371912-f08915152865?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-            ],
+            items: [],
           },
           {
             title: "Government Services",
@@ -4238,33 +3858,7 @@ export const RegionsCardData = [
         sections: [
           {
             title: "Latest News & Updates",
-            items: [
-              {
-                category: "Infrastructure",
-                title: "SGR Phase 2 Freight Station Operational",
-                description:
-                  "The Standard Gauge Railway station opens for full freight operations, boosting industrial growth.",
-                image:
-                  "https://images.unsplash.com/photo-1564344154817-f27376c7c25a?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-              {
-                category: "Environment",
-                title: "Amboseli National Park Water Pipeline Completed",
-                description:
-                  "New pipeline reduces reliance on groundwater, helping to secure the park's fragile ecosystem.",
-                image:
-                  "https://images.unsplash.com/photo-1633555513813-f94d0c1e8784?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-              {
-                category: "Real Estate",
-                title:
-                  "High-Rise Housing Projects in Kitengela and Ongata Rongai",
-                description:
-                  "Major real estate developers unveil new apartment complexes catering to Nairobi commuters.",
-                image:
-                  "https://images.unsplash.com/photo-1563212624-9c5952f46849?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-            ],
+            items: [],
           },
           {
             title: "Government Services",
@@ -4452,32 +4046,7 @@ export const RegionsCardData = [
         sections: [
           {
             title: "Latest News & Updates",
-            items: [
-              {
-                category: "Agriculture",
-                title: "Tea Auction Prices Hit All-Time High",
-                description:
-                  "Favorable global demand boosts prices, bringing better returns to local tea farmers.",
-                image:
-                  "https://images.unsplash.com/photo-1502482393282-e56598e35ef7?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-              {
-                category: "Infrastructure",
-                title: "Rural Roads Network in Tea Estates Improved",
-                description:
-                  "All-weather roads upgrade facilitates faster and more efficient transport of tea leaves to factories.",
-                image:
-                  "https://images.unsplash.com/photo-1615566085189-943e80f970d4?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-              {
-                category: "Economy",
-                title: "New Hydro-Power Plant Commissioned",
-                description:
-                  "Small-scale hydro-plant utilizes river systems to provide clean, reliable power to tea factories.",
-                image:
-                  "https://images.unsplash.com/photo-1534438327276-14e530006263?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-            ],
+            items: [],
           },
           {
             title: "Government Services",
@@ -4665,32 +4234,7 @@ export const RegionsCardData = [
         sections: [
           {
             title: "Latest News & Updates",
-            items: [
-              {
-                category: "Agriculture",
-                title: "Bomet Dairy Farmers Achieve Record Earnings",
-                description:
-                  "Improved co-operative management and higher milk prices boost farmer income.",
-                image:
-                  "https://images.unsplash.com/photo-1502482393282-e56598e35ef7?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-              {
-                category: "Infrastructure",
-                title: "New Bridge Over Mara River Completed",
-                description:
-                  "Critical infrastructure improves connectivity and market access for remote sub-counties.",
-                image:
-                  "https://images.unsplash.com/photo-1615566085189-943e80f970d4?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-              {
-                category: "Development",
-                title: "Youth Employment Program in Agribusiness",
-                description:
-                  "County government launches training and financing for youth entering the farming value chain.",
-                image:
-                  "https://images.unsplash.com/photo-1596496461413-546114a2f2dd?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-            ],
+            items: [],
           },
           {
             title: "Government Services",
@@ -4879,32 +4423,7 @@ export const RegionsCardData = [
         sections: [
           {
             title: "Latest News & Updates",
-            items: [
-              {
-                category: "Tourism",
-                title: "Rhino Conservation Success in Conservancies",
-                description:
-                  "Laikipia's private conservancies report a significant increase in black and white rhino populations.",
-                image:
-                  "https://images.unsplash.com/photo-1596200213123-080c8a8167f1?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-              {
-                category: "Security",
-                title: "New Rapid Response Units for Ranch Security",
-                description:
-                  "Enhanced security measures deployed to protect livestock and conservancy land.",
-                image:
-                  "https://images.unsplash.com/photo-1568285590916-1df8ac1f4c7f?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-              {
-                category: "Agriculture",
-                title: "Commercial Wheat and Barley Production Boom",
-                description:
-                  "Farmers on the plateau benefit from modern dry-land farming techniques.",
-                image:
-                  "https://images.unsplash.com/photo-1502482393282-e56598e35ef7?w=400&auto=format&fit=crop&q=80&crop=faces",
-              },
-            ],
+            items: [],
           },
           {
             title: "Government Services",
@@ -5086,7 +4605,7 @@ export const RegionsCardData = [
     ],
   },
   {
-    id: "lake",
+    id: "lakeregion",
     title: "Lake Region",
     longTitle: "Harnessing Potential in Lake Region",
     description:
@@ -6978,7 +6497,6 @@ export const businessFormInitialValues = {
   validTo: "",
   image: null, // file
 };
-
 
 export const businessFormFields = [
   {

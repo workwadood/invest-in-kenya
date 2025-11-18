@@ -13,14 +13,14 @@ const LiveNewsPage = () => {
     const fetchNews = async () => {
       try {
         const res = await fetch(`${API_URL}/api/news/world-wide-news`, {
-          credentials: "include", 
+          credentials: "include",
         });
         const data = await res.json();
         setNews(data.articles || []);
       } catch (error) {
         console.error("Error fetching all news:", error);
       } finally {
-        setLoading(false); 
+        setLoading(false);
       }
     };
 
@@ -28,15 +28,17 @@ const LiveNewsPage = () => {
   }, []);
 
   const handleCardClick = (id) => {
-    navigate(`/news/${id}`); // Navigate to NewsDetail page
+    navigate(`/news/${id}`); // Go to internal detail page
   };
 
   return (
     <div className="max-w-7xl mx-auto px-6 py-8">
-      {/* title */}
-      <h2 className="text-3xl font-bold mb-6">All Latest News</h2>
+      {/* Title */}
+      <h2 className="text-3xl font-bold mb-6 text-gray-900 text-center">
+        All Latest News
+      </h2>
 
-      {/* loader or cards section */}
+      {/* Loader or Cards */}
       {loading ? (
         <Loader />
       ) : news.length === 0 ? (
@@ -46,14 +48,14 @@ const LiveNewsPage = () => {
           {news.map((item) => (
             <div
               key={item._id}
-              className="cursor-pointer"
+              className="cursor-pointer transform hover:scale-[1.02] transition-all duration-300"
               onClick={() => handleCardClick(item._id)}
             >
               <NewsCard
+                _id={item._id}
                 img={item.image}
                 title={item.title}
                 description={(item.summary || "").substring(0, 100) + "..."}
-                link={item.link}
               />
             </div>
           ))}
