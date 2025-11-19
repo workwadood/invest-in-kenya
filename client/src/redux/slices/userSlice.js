@@ -57,18 +57,25 @@ export const loginWithGoogle = createAsyncThunk(
 // 🚪 Logout Thunk
 export const logoutUserThunk = createAsyncThunk(
   "user/logout",
-  async (_, { rejectWithValue }) => {
+  async (_, { rejectWithValue, dispatch }) => {
     try {
-      // 1️⃣ Call backend logout (backend should clear cookies)
-      const res = await API.post("/api/auth/logout");
+      // 1️⃣ Backend logout
+      const res = await API.post(
+        "/api/auth/logout",
+        {},
+        { withCredentials: true }
+      );
 
-      // 2️⃣ Frontend me localStorage clear kar sakte ho (extra safety)
+      // 3️⃣ Clear Redux user state
+      dispatch(clearUser());
+
+      // 2️⃣ Clear localStorage
       localStorage.removeItem("token");
       localStorage.removeItem("userData");
       localStorage.removeItem("userRole");
       localStorage.removeItem("userEmail");
 
-      return res.data; // backend se success message
+      return res.data; // success message
     } catch (err) {
       return rejectWithValue(err.response?.data?.message || "Logout failed");
     }
@@ -125,7 +132,7 @@ export const fetchCurrentUser = createAsyncThunk(
 
   async (_, { rejectWithValue }) => {
     try {
-      const res = await API.get("/api/auth/me");
+      const res = await API.get("/api/auth/me", { withCredentials: true });
       return res.data.user;
     } catch (err) {
       if (err.response?.status === 401) {
