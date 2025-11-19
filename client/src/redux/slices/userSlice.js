@@ -75,7 +75,6 @@ export const logoutUserThunk = createAsyncThunk(
   }
 );
 
-
 // 1️⃣ Send OTP to email
 export const forgotPassword = createAsyncThunk(
   "user/forgotPassword",
@@ -123,11 +122,16 @@ export const resetPassword = createAsyncThunk(
 
 export const fetchCurrentUser = createAsyncThunk(
   "user/fetchCurrent",
+
   async (_, { rejectWithValue }) => {
     try {
       const res = await API.get("/api/auth/me");
       return res.data.user;
     } catch (err) {
+      if (err.response?.status === 401) {
+        // token absent / user logged out, silently fail
+        return rejectWithValue("Not authenticated");
+      }
       return rejectWithValue(
         err.response?.data?.message || "Failed to fetch user"
       );
