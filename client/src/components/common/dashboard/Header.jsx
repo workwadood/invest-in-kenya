@@ -1,6 +1,10 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { logoutUserThunk, clearUser,fetchCurrentUser } from "../../../redux/slices/userSlice";
+import {
+  logoutUserThunk,
+  clearUser,
+  fetchCurrentUser,
+} from "../../../redux/slices/userSlice";
 import { useNavigate } from "react-router-dom";
 import { Colors } from "../../../utils/Data";
 import Swal from "sweetalert2";
@@ -74,7 +78,7 @@ const Header = ({ title, menuItems }) => {
   // Update user whenever Redux updates or localStorage exists
   useEffect(() => {
     if (!reduxUser) {
-      dispatch(fetchCurrentUser()); // Redux me user set ho jayega aur header update ho jayega
+      dispatch(fetchCurrentUser());
     } else {
       setUserState(reduxUser);
     }
