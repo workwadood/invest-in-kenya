@@ -75,18 +75,20 @@ const Header = ({ title, menuItems }) => {
   const reduxUser = useSelector((state) => state.user.user);
   const [user, setUserState] = useState(null);
 
-  // Update user whenever Redux updates or localStorage exists
   useEffect(() => {
     if (!reduxUser) {
       dispatch(fetchCurrentUser())
         .unwrap()
+        .then((user) => setUserState(user))
         .catch(() => {
-          // user logged out, ignore error
+          // User logged out, no need to show error in console
+          setUserState(null);
         });
     } else {
       setUserState(reduxUser);
     }
   }, [reduxUser, dispatch]);
+  
 
   const toggleDropdown = () => setOpen((prev) => !prev);
 
@@ -113,6 +115,8 @@ const Header = ({ title, menuItems }) => {
         });
 
         dispatch(clearUser());
+        localStorage.removeItem("user"); // agar tumne user data localStorage me save kiya hai
+
         navigate("/login");
       } catch (err) {
         console.error("Logout error:", err);
