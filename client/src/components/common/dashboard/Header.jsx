@@ -78,7 +78,11 @@ const Header = ({ title, menuItems }) => {
   // Update user whenever Redux updates or localStorage exists
   useEffect(() => {
     if (!reduxUser) {
-      dispatch(fetchCurrentUser());
+      dispatch(fetchCurrentUser())
+        .unwrap()
+        .catch(() => {
+          // user logged out, ignore error
+        });
     } else {
       setUserState(reduxUser);
     }
