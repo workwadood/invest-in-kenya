@@ -9,6 +9,7 @@ const initialState = {
   error: null,
   auth: !!storedUser,
   message: null,
+  isLoggedOut: false,
 };
 
 // 🧠 Signup Thunk
@@ -129,14 +130,12 @@ export const resetPassword = createAsyncThunk(
 
 export const fetchCurrentUser = createAsyncThunk(
   "user/fetchCurrent",
-
   async (_, { rejectWithValue }) => {
     try {
-      const res = await API.get("/api/auth/me", { withCredentials: true });
+      const res = await API.get("/api/auth/me");
       return res.data.user;
     } catch (err) {
       if (err.response?.status === 401) {
-        // token absent / user logged out, silently fail
         return rejectWithValue("Not authenticated");
       }
       return rejectWithValue(
@@ -146,7 +145,6 @@ export const fetchCurrentUser = createAsyncThunk(
   }
 );
 
-// 🧩 Slice
 const userSlice = createSlice({
   name: "user",
   initialState,
@@ -158,6 +156,7 @@ const userSlice = createSlice({
     clearUser: (state) => {
       state.user = null;
       state.auth = false;
+      state.isLoggedOut = true;
       localStorage.removeItem("accessToken");
       localStorage.removeItem("userRole");
       localStorage.removeItem("userEmail");
@@ -193,6 +192,7 @@ const userSlice = createSlice({
         state.user = action.payload.user;
         state.auth = true;
         state.error = null;
+        state.isLoggedOut = false;
 
         localStorage.setItem("token", action.payload.token);
         localStorage.setItem("userData", JSON.stringify(action.payload.user));
@@ -202,15 +202,17 @@ const userSlice = createSlice({
         state.error = action.payload;
       })
 
-      // GOOGLE LOGIN ✅ merged
+      // GOOGLE LOGIN
       .addCase(loginWithGoogle.pending, (state) => {
         state.loading = true;
+        state.isLoggedOut = false;
       })
       .addCase(loginWithGoogle.fulfilled, (state, action) => {
         state.loading = false;
         state.user = action.payload.user;
         state.auth = true;
         state.error = null;
+        state.isLoggedOut = false; 
 
         localStorage.setItem("userData", JSON.stringify(action.payload.user));
         localStorage.setItem("token", action.payload.token);
