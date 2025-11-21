@@ -32,7 +32,7 @@ const Navbar = () => {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // ✅ Dashboard route based on role
+  
   const handleDashboard = () => {
     if (user?.role === "admin") {
       navigate("/admin-dashboard");

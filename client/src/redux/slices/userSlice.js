@@ -9,6 +9,7 @@ const initialState = {
   error: null,
   auth: !!storedUser,
   message: null,
+  isLoggedOut: false,
 };
 
 // 🧠 Signup Thunk
@@ -57,18 +58,25 @@ export const loginWithGoogle = createAsyncThunk(
 // 🚪 Logout Thunk
 export const logoutUserThunk = createAsyncThunk(
   "user/logout",
-  async (_, { rejectWithValue }) => {
+  async (_, { rejectWithValue, dispatch }) => {
     try {
-      // 1️⃣ Call backend logout (backend should clear cookies)
-      const res = await API.post("/api/auth/logout");
+      // 1️⃣ Backend logout
+      const res = await API.post(
+        "/api/auth/logout",
+        {},
+        { withCredentials: true }
+      );
 
-      // 2️⃣ Frontend me localStorage clear kar sakte ho (extra safety)
+      // 3️⃣ Clear Redux user state
+      dispatch(clearUser());
+
+      // 2️⃣ Clear localStorage
       localStorage.removeItem("token");
       localStorage.removeItem("userData");
       localStorage.removeItem("userRole");
       localStorage.removeItem("userEmail");
 
-      return res.data; // backend se success message
+      return res.data; // success message
     } catch (err) {
       return rejectWithValue(err.response?.data?.message || "Logout failed");
     }
@@ -122,14 +130,12 @@ export const resetPassword = createAsyncThunk(
 
 export const fetchCurrentUser = createAsyncThunk(
   "user/fetchCurrent",
-
   async (_, { rejectWithValue }) => {
     try {
       const res = await API.get("/api/auth/me");
       return res.data.user;
     } catch (err) {
       if (err.response?.status === 401) {
-        // token absent / user logged out, silently fail
         return rejectWithValue("Not authenticated");
       }
       return rejectWithValue(
@@ -139,7 +145,6 @@ export const fetchCurrentUser = createAsyncThunk(
   }
 );
 
-// 🧩 Slice
 const userSlice = createSlice({
   name: "user",
   initialState,
@@ -151,6 +156,7 @@ const userSlice = createSlice({
     clearUser: (state) => {
       state.user = null;
       state.auth = false;
+      state.isLoggedOut = true;
       localStorage.removeItem("accessToken");
       localStorage.removeItem("userRole");
       localStorage.removeItem("userEmail");
@@ -186,6 +192,7 @@ const userSlice = createSlice({
         state.user = action.payload.user;
         state.auth = true;
         state.error = null;
+        state.isLoggedOut = false;
 
         localStorage.setItem("token", action.payload.token);
         localStorage.setItem("userData", JSON.stringify(action.payload.user));
@@ -195,15 +202,17 @@ const userSlice = createSlice({
         state.error = action.payload;
       })
 
-      // GOOGLE LOGIN ✅ merged
+      // GOOGLE LOGIN
       .addCase(loginWithGoogle.pending, (state) => {
         state.loading = true;
+        state.isLoggedOut = false;
       })
       .addCase(loginWithGoogle.fulfilled, (state, action) => {
         state.loading = false;
         state.user = action.payload.user;
         state.auth = true;
         state.error = null;
+        state.isLoggedOut = false; 
 
         localStorage.setItem("userData", JSON.stringify(action.payload.user));
         localStorage.setItem("token", action.payload.token);
