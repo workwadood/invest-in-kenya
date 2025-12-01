@@ -34,7 +34,7 @@ const UserGeneratedArticles = () => {
         <button
           style={{ backgroundColor: Colors.primary }}
           className="text-white text-sm font-semibold px-4 py-2 rounded focus:outline-none focus:ring-2"
-          onClick={() => navigate("/news")}
+          onClick={() => navigate("/All-user-news")}
         >
           View All
         </button>
