@@ -86,7 +86,7 @@ const AppWrapper = () => {
           <Route path="/invest-in-kenya" element={<InvestInKenya />} />
           <Route path="/live-news" element={<LiveNews />} />
           <Route path="/livePage" element={<LiveNewsPage />} />
-          <Route path="/news" element={<AllUserNews />} />
+          <Route path="/All-user-news" element={<AllUserNews />} />
           <Route
             path="/business-promotions"
             element={<AllBusinessPromotions />}
