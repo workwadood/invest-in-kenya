@@ -22,6 +22,10 @@ const Home = () => {
   const [showGoogleCard, setShowGoogleCard] = useState(false);
   const [triedFetch, setTriedFetch] = useState(false);
 
+  // ⭐ Controls popup show once per refresh
+  const [hasShownPopup, setHasShownPopup] = useState(false);
+
+  // Fetch Google user once
   useEffect(() => {
     const searchParams = new URLSearchParams(window.location.search);
     const isGoogleLogin = searchParams.get("token") || searchParams.get("user");
@@ -33,6 +37,8 @@ const Home = () => {
       setTriedFetch(true);
     }
   }, [user, triedFetch, isLoggedOut, dispatch]);
+
+  // Clean URL after Google login
   useEffect(() => {
     if (
       window.location.search.includes("token") ||
@@ -42,17 +48,19 @@ const Home = () => {
     }
   }, []);
 
-  // 🔹 Auto-show Google login card if user not logged in
+  // ⭐ Auto-show popup ONCE after refresh
   useEffect(() => {
-    if (!user && !showGoogleCard) {
+    if (!user && !showGoogleCard && !hasShownPopup) {
       const timer = setTimeout(() => {
         setShowGoogleCard(true);
+        setHasShownPopup(true); // prevents multiple popups after mount
       }, 1000);
+
       return () => clearTimeout(timer);
     }
-  }, [user, showGoogleCard]);
+  }, [user, showGoogleCard, hasShownPopup]);
 
-  // 🔹 Hide Google card if user logs in
+  // Hide popup on login
   useEffect(() => {
     if (user && showGoogleCard) {
       setShowGoogleCard(false);
@@ -79,7 +87,6 @@ const Home = () => {
             <button
               onClick={() => setShowGoogleCard(false)}
               className="absolute top-2 right-2 text-gray-400 hover:text-gray-700 transition"
-              aria-label="Close Google login popup"
             >
               <IoClose size={24} />
             </button>
@@ -100,7 +107,6 @@ const Home = () => {
               onClick={handleGoogleLogin}
               style={{ backgroundColor: Colors.primary }}
               className="w-full text-white font-semibold rounded-lg px-4 py-2 flex items-center justify-center hover:brightness-110 transition duration-200 shadow-md"
-              aria-label="Continue with Google"
             >
               <FcGoogle className="mr-3 bg-white p-1 rounded-full" size={24} />
               Continue with Google
