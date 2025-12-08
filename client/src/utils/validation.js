@@ -1,26 +1,35 @@
 export const validateSignUp = (formData) => {
   let newErrors = {};
 
-  // Full Name Validation
+  // NAME RULES (Same as backend Joi)
   if (!formData.fullName.trim()) {
-    newErrors.fullName = "Full name is required";
-  } else if (!/^[A-Za-z\s]+$/.test(formData.fullName)) {
-    newErrors.fullName = "Full name should not contain numbers";
+    newErrors.fullName = "Name is required";
+  } else if (formData.fullName.length < 5) {
+    newErrors.fullName = "Name must be at least 5 characters long";
+  } else if (formData.fullName.length > 50) {
+    newErrors.fullName = "Name cannot exceed 50 characters";
   }
 
-  // Email Validation
+  // EMAIL RULES (same as Joi)
   if (!formData.email.trim()) {
     newErrors.email = "Email is required";
-  } else if (!/^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(formData.email)) {
-    newErrors.email = "Enter a valid email address";
+  } else {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(formData.email)) {
+      newErrors.email = "Please provide a valid email address";
+    }
   }
 
-  // Password Validation
+  // PASSWORD RULES (same as Joi)
   if (!formData.password.trim()) {
     newErrors.password = "Password is required";
-  } else if (formData.password.length < 6) {
-    newErrors.password = "Password must be at least 6 characters";
+  } else if (formData.password.length < 8) {
+    newErrors.password = "Password must be at least 8 characters long";
+  } else if (formData.password.length > 30) {
+    newErrors.password = "Password cannot exceed 30 characters";
   }
+
+  
 
   return newErrors;
 };
@@ -28,21 +37,27 @@ export const validateSignUp = (formData) => {
 export const validateLogin = (formData) => {
   let newErrors = {};
 
+  // EMAIL
   if (!formData.email.trim()) {
     newErrors.email = "Email is required";
-  } else if (!/^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(formData.email)) {
-    newErrors.email = "Enter a valid email address";
+  } else {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(formData.email)) {
+      newErrors.email = "Please provide a valid email address";
+    }
   }
 
+  // PASSWORD
   if (!formData.password.trim()) {
     newErrors.password = "Password is required";
-  } else if (formData.password.length < 6) {
-    newErrors.password = "Password must be at least 6 characters";
+  } else if (formData.password.length < 8) {
+    newErrors.password = "Password must be at least 8 characters long";
+  } else if (formData.password.length > 30) {
+    newErrors.password = "Password cannot exceed 30 characters";
   }
 
   return newErrors;
 };
-
 export const validateContactForm = (formData) => {
   const newErrors = {};
 
@@ -50,10 +65,11 @@ export const validateContactForm = (formData) => {
   const nameRegex = /^[A-Za-z\s]+$/;
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+  // Only truly disposable domains (example list, can expand)
   const disposableDomains = [
-    "tempmail.com",
-    "10minutemail.com",
     "mailinator.com",
+    "10minutemail.com",
+    "tempmail.com",
     "yopmail.com",
     "guerrillamail.com",
   ];
@@ -89,9 +105,7 @@ export const validateContactForm = (formData) => {
       newErrors.email = "Invalid characters in email local part";
     } else if (!/^[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(domainPart)) {
       newErrors.email = "Domain must be valid (e.g., gmail.com)";
-    } else if (
-      disposableDomains.some((d) => domainPart.toLowerCase().endsWith(d))
-    ) {
+    } else if (disposableDomains.includes(domainPart.toLowerCase())) {
       newErrors.email = "Disposable emails not allowed";
     }
   }
@@ -107,6 +121,7 @@ export const validateContactForm = (formData) => {
 
   return newErrors;
 };
+
 
 // ✅ Validate full name (not empty and has at least 3 chars)
 export const validateName = (name) => {
@@ -126,7 +141,8 @@ export const validateEmail = (email) => {
 // ✅ Validate passwords
 export const validatePasswords = (data) => {
   const errors = {};
-  if (!data.currentPassword) errors.currentPassword = "Current password is required.";
+  if (!data.currentPassword)
+    errors.currentPassword = "Current password is required.";
   if (data.newPassword.length < 8) {
     errors.newPassword = "New password must be at least 8 characters.";
   }

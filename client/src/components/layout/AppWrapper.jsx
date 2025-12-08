@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
-import { useDispatch } from "react-redux";
-import "@fortawesome/fontawesome-free/css/all.min.css";
+import { useDispatch, useSelector } from "react-redux";
+import Cookies from "js-cookie";
 import "@fortawesome/fontawesome-free/css/all.min.css";
 
 import Navbar from "../common/user/Navbar";
@@ -46,20 +46,33 @@ import NewsDetail from "../../components/common/user/NewsDetail";
 
 import UserDashboard from "../../pages/dashboard/UserDashboard";
 import AdminDashboard from "../../pages/dashboard/AdminDashboard";
-import { setUser } from "../../redux/slices/userSlice";
+import { fetchCurrentUser } from "../../redux/slices/userSlice";
 import PaymentSuccess from "../../components/common/dashboard/PaymentSuccess";
 import GoogleCallbackHandler from "../layout/GoogleCallbackHandler";
 
 const AppWrapper = () => {
   const location = useLocation();
   const dispatch = useDispatch();
+  const { user } = useSelector((state) => state.user);
 
+  // ⭐ Fetch user from backend if token exists but Redux state is empty
   useEffect(() => {
-    const storedUser = localStorage.getItem("userData");
-    if (storedUser) {
-      dispatch(setUser(JSON.parse(storedUser)));
+    const token = Cookies.get("accessToken");
+    
+    // Only fetch if we have a token but no user in Redux
+    if (token && !user) {
+      dispatch(fetchCurrentUser());
     }
-  }, [dispatch]);
+  }, [dispatch, user]);
+
+  // Keep localStorage in sync (optional - for persistence across tabs)
+  useEffect(() => {
+    if (user) {
+      localStorage.setItem("userData", JSON.stringify(user));
+    } else {
+      localStorage.removeItem("userData");
+    }
+  }, [user]);
 
   const hideLayout =
     location.pathname === "/user-dashboard" ||

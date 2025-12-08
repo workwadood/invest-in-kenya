@@ -6,12 +6,6 @@ import { Colors } from "../../utils/Data";
 import { FiEye, FiEyeOff } from "react-icons/fi";
 import { IoClose } from "react-icons/io5";
 import { validateLogin } from "../../utils/validation";
-import {
-  FaFacebookF,
-  FaGooglePlusG,
-  FaTwitter,
-  FaLinkedinIn,
-} from "react-icons/fa";
 import logo from "../../assets/logo/LOGO.png";
 import Swal from "sweetalert2";
 
@@ -24,8 +18,9 @@ const Login = () => {
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { loading, error, user } = useSelector((state) => state.user);
+  const { loading, error } = useSelector((state) => state.user);
 
+  // Handle query params for token login
   useEffect(() => {
     const query = new URLSearchParams(window.location.search);
     const token = query.get("token");
@@ -35,19 +30,18 @@ const Login = () => {
       const parsedUser = JSON.parse(decodeURIComponent(userData));
       localStorage.setItem("token", token);
       localStorage.setItem("userData", JSON.stringify(parsedUser));
-
-      // ✅ Redux state update
       dispatch(setUser(parsedUser));
 
-      if (parsedUser.role === "user") navigate("/user-dashboard");
-      else navigate("/admin-dashboard");
+      parsedUser.role === "user"
+        ? navigate("/user-dashboard")
+        : navigate("/admin-dashboard");
     }
   }, [dispatch, navigate]);
 
+  // Google signup success toast
   useEffect(() => {
     const query = new URLSearchParams(window.location.search);
-    const googleSignup = query.get("googleSignup");
-    if (googleSignup === "true") {
+    if (query.get("googleSignup") === "true") {
       Swal.fire({
         icon: "success",
         title: "Signup Successful 🎉",
@@ -59,9 +53,14 @@ const Login = () => {
     }
   }, [navigate]);
 
+  // Instant validation on change
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    const updatedData = { ...formData, [name]: value };
+    setFormData(updatedData);
+
+    const validationErrors = validateLogin(updatedData);
+    setErrors(validationErrors);
   };
 
   const handleLoginSubmit = async (e) => {
@@ -82,8 +81,9 @@ const Login = () => {
           timer: 2000,
         });
 
-        if (res.user.role === "user") navigate("/user-dashboard");
-        else navigate("/admin-dashboard");
+        res.user.role === "user"
+          ? navigate("/user-dashboard")
+          : navigate("/admin-dashboard");
       } catch (err) {
         console.error("Login error:", err);
         Swal.fire({
@@ -100,7 +100,7 @@ const Login = () => {
     <div className="min-h-screen flex flex-col md:flex-row bg-white">
       {/* Left Form Section */}
       <div className="w-full md:w-1/2 flex flex-col justify-center items-center px-6 sm:px-10 md:px-16 lg:px-20 py-12 bg-white relative">
-        {/* ✅ Back to Home Cross Button */}
+        {/* Back to Home */}
         <button
           onClick={() => navigate("/")}
           className="absolute top-6 left-6 hover:text-[#D4AF37] transition"
@@ -110,7 +110,6 @@ const Login = () => {
           <IoClose size={30} />
         </button>
 
-        {/* Optional subtle gradient pattern */}
         <div
           className="absolute inset-0 opacity-[0.06] pointer-events-none"
           style={{
@@ -120,7 +119,6 @@ const Login = () => {
         ></div>
 
         <div className="w-full max-w-md bg-white rounded-2xl shadow-lg p-8 sm:p-10 relative z-10">
-          {/* Logo */}
           <div className="flex justify-center mb-6">
             <img
               src={logo}
@@ -137,7 +135,6 @@ const Login = () => {
           {error && <p className="text-center text-red-500">{error}</p>}
 
           <form className="space-y-5" onSubmit={handleLoginSubmit}>
-            {/* Email */}
             <div>
               <input
                 type="email"
@@ -154,7 +151,6 @@ const Login = () => {
               )}
             </div>
 
-            {/* Password */}
             <div className="relative">
               <input
                 type={showPassword ? "text" : "password"}
@@ -183,27 +179,22 @@ const Login = () => {
               </Link>
             </div>
 
-            {/* Submit */}
             <button
               type="submit"
               disabled={loading}
               className="w-full rounded-xl py-3 text-lg font-semibold text-white transition-transform duration-300 hover:scale-[1.02] shadow-md"
-              style={{
-                background: `${Colors.primary}`,
-              }}
+              style={{ background: Colors.primary }}
             >
               {loading ? "Logging in..." : "Log in"}
             </button>
           </form>
 
-          {/* Divider */}
           <div className="flex items-center justify-center my-6">
             <span className="w-1/5 border-t border-gray-300"></span>
             <span className="mx-3 text-gray-400 text-sm">or</span>
             <span className="w-1/5 border-t border-gray-300"></span>
           </div>
 
-          {/* Google Signup */}
           <button
             onClick={() => {
               window.location.href = `${API_URL}/api/auth/google?signup=true&redirect=/user-dashboard`;
@@ -218,7 +209,6 @@ const Login = () => {
             Continue with Google
           </button>
 
-          {/* Mobile Only Sign Up Link */}
           <p className="text-center text-gray-500 text-sm mt-6 md:hidden">
             Don’t have an account?{" "}
             <Link
