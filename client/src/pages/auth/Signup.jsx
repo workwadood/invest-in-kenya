@@ -22,14 +22,36 @@ const SignUp = () => {
   });
   const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState({});
+  const [touched, setTouched] = useState({
+    fullName: true,
+    email: true,
+    password: true,
+  }); // ✅ touched=true by default for instant errors
 
+  // Real-time validation on every change
   const handleChange = (e) => {
     const { name, value } = e.target;
+
     setFormData((prev) => ({ ...prev, [name]: value }));
+
+    // Mark field as touched
+    setTouched((prev) => ({ ...prev, [name]: true }));
+
+    // Validate using the latest value
+    const validationErrors = validateSignUp({ ...formData, [name]: value });
+    setErrors(validationErrors);
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
+    // Mark all fields touched on submit
+    setTouched({
+      fullName: true,
+      email: true,
+      password: true,
+    });
+
     const validationErrors = validateSignUp(formData);
     setErrors(validationErrors);
 
@@ -46,7 +68,7 @@ const SignUp = () => {
     }
   };
 
-  // Redirect after successful signup
+  // Success popup
   useEffect(() => {
     if (message && !loading && !error) {
       Swal.fire({
@@ -56,11 +78,11 @@ const SignUp = () => {
         confirmButtonColor: Colors.primary,
         confirmButtonText: "Go to Login",
         background: "#fff",
-      }).then(() => {
-        navigate("/login");
-      });
+      }).then(() => navigate("/login"));
     }
   }, [message, loading, error, navigate]);
+
+  // Error popup
   useEffect(() => {
     if (error && !loading) {
       Swal.fire({
@@ -75,17 +97,13 @@ const SignUp = () => {
   // Google signup callback
   useEffect(() => {
     const query = new URLSearchParams(window.location.search);
-    const googleSignup = query.get("googleSignup");
-    if (googleSignup === "true") {
-      alert("Signup successful via Google!");
-    }
+    if (query.get("googleSignup") === "true") alert("Signup successful via Google!");
   }, [navigate]);
 
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-white">
-      {/* Left Side - Form */}
+      {/* Left Side */}
       <div className="w-full md:w-1/2 flex flex-col justify-center items-center px-6 sm:px-10 md:px-16 lg:px-20 py-12 bg-white relative">
-        {/* Back to Home Button */}
         <button
           onClick={() => navigate("/")}
           className="absolute top-6 left-6 hover:text-[#D4AF37] transition"
@@ -95,7 +113,6 @@ const SignUp = () => {
           <IoClose size={30} />
         </button>
 
-        {/* Subtle gold gradient glow */}
         <div
           className="absolute inset-0 opacity-[0.05] pointer-events-none"
           style={{
@@ -105,24 +122,16 @@ const SignUp = () => {
         ></div>
 
         <div className="w-full max-w-md bg-white rounded-2xl shadow-lg p-8 sm:p-10 relative z-10">
-          {/* Logo */}
           <div className="flex justify-center mb-6">
-            <img
-              src={logo}
-              alt="Invest in Kenya Logo"
-              className="h-22 w-auto object-contain"
-            />
+            <img src={logo} alt="Invest in Kenya Logo" className="h-22 w-auto object-contain" />
           </div>
-
           <p className="text-center text-gray-500 text-base sm:text-lg mb-8">
             Create your{" "}
-            <span className="text-[#D4AF37] font-medium">Invest in Kenya</span>{" "}
-            account
+            <span className="text-[#D4AF37] font-medium">Invest in Kenya</span> account
           </p>
 
           {/* Form */}
           <form className="space-y-5" onSubmit={handleSubmit}>
-            {/* Full Name */}
             <div>
               <input
                 type="text"
@@ -131,16 +140,14 @@ const SignUp = () => {
                 placeholder="Full name"
                 value={formData.fullName}
                 onChange={handleChange}
+                autoComplete="name"
                 className={`w-full rounded-xl border ${
-                  errors.fullName ? "border-red-500" : "border-gray-300"
+                  touched.fullName && errors.fullName ? "border-red-500" : "border-gray-300"
                 } bg-gray-50 px-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#D4AF37]`}
               />
-              {errors.fullName && (
-                <p className="mt-1 text-sm text-red-500">{errors.fullName}</p>
-              )}
+              {errors.fullName && <p className="mt-1 text-sm text-red-500">{errors.fullName}</p>}
             </div>
 
-            {/* Email */}
             <div>
               <input
                 type="email"
@@ -149,16 +156,14 @@ const SignUp = () => {
                 placeholder="Email address"
                 value={formData.email}
                 onChange={handleChange}
+                autoComplete="username"
                 className={`w-full rounded-xl border ${
-                  errors.email ? "border-red-500" : "border-gray-300"
+                  touched.email && errors.email ? "border-red-500" : "border-gray-300"
                 } bg-gray-50 px-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#D4AF37]`}
               />
-              {errors.email && (
-                <p className="mt-1 text-sm text-red-500">{errors.email}</p>
-              )}
+              {errors.email && <p className="mt-1 text-sm text-red-500">{errors.email}</p>}
             </div>
 
-            {/* Password */}
             <div className="relative">
               <input
                 type={showPassword ? "text" : "password"}
@@ -169,7 +174,7 @@ const SignUp = () => {
                 onChange={handleChange}
                 autoComplete="new-password"
                 className={`w-full rounded-xl border ${
-                  errors.password ? "border-red-500" : "border-gray-300"
+                  touched.password && errors.password ? "border-red-500" : "border-gray-300"
                 } bg-gray-50 px-4 py-3 pr-12 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#D4AF37]`}
               />
               <span
@@ -178,23 +183,16 @@ const SignUp = () => {
               >
                 {showPassword ? <FiEyeOff size={20} /> : <FiEye size={20} />}
               </span>
-              {errors.password && (
-                <p className="mt-1 text-sm text-red-500">{errors.password}</p>
-              )}
+              {errors.password && <p className="mt-1 text-sm text-red-500">{errors.password}</p>}
             </div>
 
-            {/* Submit */}
             <button
               type="submit"
               className="w-full rounded-xl py-3 text-lg font-semibold text-white transition-transform duration-300 hover:scale-[1.02] shadow-md"
-              style={{
-                backgroundColor: Colors.primary,
-              }}
+              style={{ backgroundColor: Colors.primary }}
             >
               {loading ? "Registering..." : "Sign up"}
             </button>
-
-            {error && <p className="text-center text-red-500">{error}</p>}
           </form>
 
           {/* Divider */}
@@ -204,7 +202,6 @@ const SignUp = () => {
             <span className="w-1/5 border-t border-gray-300"></span>
           </div>
 
-          {/* Google signup */}
           <button
             onClick={() => {
               window.location.href = `${API_URL}/api/auth/google?signup=true&redirect=/user-dashboard`;
@@ -219,36 +216,16 @@ const SignUp = () => {
             Continue with Google
           </button>
 
-          {/* Terms */}
           <p className="mt-8 text-center text-xs text-gray-500">
             By signing up, you agree to the{" "}
-            <a
-              href="#"
-              className="font-semibold hover:underline"
-              style={{ color: Colors.primary }}
-            >
+            <Link to="/terms-of-use" className="font-semibold hover:underline" style={{ color: Colors.primary }}>
               Terms of Service
-            </a>{" "}
+            </Link>{" "}
             and{" "}
-            <a
-              href="#"
-              className="font-semibold hover:underline"
-              style={{ color: Colors.primary }}
-            >
+            <Link to="/privacy-policy" className="font-semibold hover:underline" style={{ color: Colors.primary }}>
               Privacy Policy
-            </a>
-            .
-          </p>
-
-          {/* ✅ Mobile Only Login Link */}
-          <p className="text-center text-gray-500 text-sm mt-6 md:hidden">
-            Already have an account?{" "}
-            <Link
-              to="/login"
-              className="text-[#D4AF37] font-medium hover:underline transition"
-            >
-              Log in
             </Link>
+            .
           </p>
         </div>
       </div>
@@ -260,54 +237,18 @@ const SignUp = () => {
           background: `linear-gradient(145deg, ${Colors.primary} 30%, ${Colors.dark} 100%)`,
         }}
       >
-        {/* Logo droplet */}
-        <div
-          className="mb-4 w-6 h-10 rounded-full"
-          style={{
-            background: `linear-gradient(to bottom, ${Colors.gold}, ${Colors.primary})`,
-            boxShadow: `0 0 10px ${Colors.gold}80`,
-          }}
-        ></div>
-
-        {/* Logo Title */}
-        <h2 className="text-4xl font-light mb-8 text-white tracking-wide">
-          Invest In Kenya
-        </h2>
-
-        {/* Greeting */}
-        <h1 className="text-5xl font-bold mb-6" style={{ color: Colors.gold }}>
-          Join the Movement!
-        </h1>
-
-        {/* Subtitle */}
+        <h2 className="text-4xl font-light mb-8 text-white tracking-wide">Invest In Kenya</h2>
+        <h1 className="text-5xl font-bold mb-6" style={{ color: Colors.gold }}>Join the Movement!</h1>
         <p className="text-lg font-light max-w-sm mb-12 opacity-90 text-gray-100">
-          Start your journey toward empowering Kenya’s future through
-          investment.
-        </p>
-
-        {/* Login Button */}
-        <p className="text-center text-sm text-white mt-2 mb-4">
-          Already have an account?
+          Start your journey toward empowering Kenya's future through investment.
         </p>
         <Link
           to="/login"
           className="z-10 rounded-full py-3 px-12 text-lg font-semibold text-white transition-transform duration-300 shadow-md hover:scale-105"
-          style={{
-            background: `linear-gradient(to right, ${Colors.gold}, ${Colors.primary})`,
-          }}
+          style={{ background: `linear-gradient(to right, ${Colors.gold}, ${Colors.primary})` }}
         >
           LOGIN
         </Link>
-
-        {/* Decorative Elements */}
-        <div
-          className="absolute top-10 right-10 w-24 h-24 rounded-full pointer-events-none"
-          style={{
-            background: `radial-gradient(circle, ${Colors.gold} 0%, ${Colors.primary} 100%)`,
-            opacity: 0.6,
-            filter: "blur(15px)",
-          }}
-        ></div>
       </div>
     </div>
   );
