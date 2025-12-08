@@ -22,8 +22,10 @@ const Home = () => {
   const [showGoogleCard, setShowGoogleCard] = useState(false);
   const [triedFetch, setTriedFetch] = useState(false);
 
-  // ⭐ Controls popup show once per refresh
-  const [hasShownPopup, setHasShownPopup] = useState(false);
+  // ⭐ Initialize from localStorage - prevents popup from showing again
+  const [hasShownPopup, setHasShownPopup] = useState(() => {
+    return localStorage.getItem('hasShownGooglePopup') === 'true';
+  });
 
   // Fetch Google user once
   useEffect(() => {
@@ -48,12 +50,14 @@ const Home = () => {
     }
   }, []);
 
-  // ⭐ Auto-show popup ONCE after refresh
+  // ⭐ Auto-show popup ONCE - now persists across sessions
   useEffect(() => {
     if (!user && !showGoogleCard && !hasShownPopup) {
       const timer = setTimeout(() => {
         setShowGoogleCard(true);
-        setHasShownPopup(true); // prevents multiple popups after mount
+        setHasShownPopup(true);
+        // ⭐ Save to localStorage so it never shows again
+        localStorage.setItem('hasShownGooglePopup', 'true');
       }, 1000);
 
       return () => clearTimeout(timer);
@@ -71,6 +75,13 @@ const Home = () => {
     window.location.href = `${API_URL}/api/auth/google?signup=true&redirect=/`;
   };
 
+  // ⭐ Close handler - also persists the choice
+  const handleClosePopup = () => {
+    setShowGoogleCard(false);
+    setHasShownPopup(true);
+    localStorage.setItem('hasShownGooglePopup', 'true');
+  };
+
   return (
     <>
       <AnimatePresence>
@@ -85,7 +96,7 @@ const Home = () => {
                  left-1/2 transform -translate-x-1/2 sm:left-auto sm:translate-x-0"
           >
             <button
-              onClick={() => setShowGoogleCard(false)}
+              onClick={handleClosePopup}
               className="absolute top-2 right-2 text-gray-400 hover:text-gray-700 transition"
             >
               <IoClose size={24} />
