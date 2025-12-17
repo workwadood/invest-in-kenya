@@ -5,12 +5,15 @@ import CountySectionList from "../../components/user/county/CountySectionList";
 import CountyLayout from "../../components/user/county/CountyLayout";
 import { RegionsCardData } from "../../utils/Data";
 
+const API_URL = import.meta.env.VITE_API_URL; // ✅ Add this
+
 const CountyInfoPage = () => {
   const { regionId, countyName: encodedCountyName } = useParams();
   const countyName = decodeURIComponent(encodedCountyName);
 
   const [countyNews, setCountyNews] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null); // ✅ Add error state
 
   // Find region & county
   const region = RegionsCardData.find((r) => r.id === regionId);
@@ -28,11 +31,22 @@ const CountyInfoPage = () => {
     const fetchCountyNews = async () => {
       try {
         setLoading(true);
-        const res = await fetch(`/api/news/county/${countyName}`);
+        setError(null);
+        
+        // ✅ Use the correct API URL
+        const url = `${API_URL}/api/news/county/${countyName}`;
+        console.log("📡 Fetching from:", url);
+        
+        const res = await fetch(url);
+        
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}: ${res.statusText}`);
+        }
+        
         const data = await res.json();
-        console.log("API response:", data);
+        console.log("✅ API response:", data);
 
-        // Handle array or object with articles
+        // Handle array response (your backend returns array directly)
         if (Array.isArray(data)) {
           setCountyNews(data);
         } else if (data?.articles && Array.isArray(data.articles)) {
@@ -41,7 +55,8 @@ const CountyInfoPage = () => {
           setCountyNews([]);
         }
       } catch (err) {
-        console.error("Error fetching county news:", err);
+        console.error("❌ Error fetching county news:", err);
+        setError(err.message);
         setCountyNews([]);
       } finally {
         setLoading(false);
@@ -51,47 +66,36 @@ const CountyInfoPage = () => {
     fetchCountyNews();
   }, [countyName]);
 
+  // ✅ Merge news into sections
+  const updatedSections = county.sections?.map((section) => {
+    if (section.title === "Latest News & Updates") {
+      return {
+        ...section,
+        items: countyNews.map((news) => ({
+          category: news.category || "News",
+          title: news.title,
+          description: news.summary || news.content?.substring(0, 150) + "...",
+          image: news.image || "https://placehold.co/400x250?text=No+Image",
+          link: news.link,
+          source: news.source,
+          publishedAt: news.publishedAt,
+        })),
+      };
+    }
+    return section;
+  }) || [];
+
   return (
     <CountyLayout>
       <CountyHero county={county} />
-      <CountySectionList sections={county.sections} />
-
-      {/* Latest News & Updates */}
-      <section className="max-w-7xl mx-auto px-4 py-16">
-        <h2 className="text-2xl font-semibold mb-6">
-          {county.name} - Latest News
-        </h2>
-
-        {loading ? (
-          <p>Loading news...</p>
-        ) : countyNews.length === 0 ? (
-          <p>No news found for this county. Showing general Kenya news instead.</p>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {countyNews.map((news, index) => (
-              <a
-                key={news._id || index}
-                href={news.link || "#"}
-                target="_blank"
-                rel="noreferrer"
-                className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition block"
-              >
-                <img
-                  src={news.image || "https://placehold.co/400x250?text=No+Image"}
-                  alt={news.title || "Untitled News"}
-                  className="w-full h-48 object-cover"
-                />
-                <div className="p-4">
-                  <h3 className="text-lg font-bold mb-2">{news.title || "Untitled"}</h3>
-                  <p className="text-gray-700 text-sm line-clamp-3">
-                    {news.summary || "No description available."}
-                  </p>
-                </div>
-              </a>
-            ))}
-          </div>
-        )}
-      </section>
+      
+      {/* ✅ Pass updated sections with news merged in */}
+      <CountySectionList 
+        sections={updatedSections}
+        loading={loading}
+        error={error}
+        countyName={county.name}
+      />
     </CountyLayout>
   );
 };

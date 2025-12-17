@@ -4614,36 +4614,1886 @@ export const RegionsCardData = [
       "The Lake Region is an economic and cultural powerhouse anchored by Lake Victoria. It is home to diverse communities whose livelihoods revolve around fishing, agriculture, and trade. With its bustling markets, rich traditions, and expanding infrastructure, the Lake Region continues to be a center of innovation and resilience.",
     image: LakeRegionImage,
     counties: [
+      // --- KAKAMEGA COUNTY ---
       {
         name: "Kakamega",
-        description: "Kakamega Forest and rich agriculture.",
-        image: "",
+        description:
+          "Home to the famous Kakamega Forest, the county is rich in agriculture, particularly sugarcane, tea, and dairy farming.",
+        image:
+          "https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=900&auto=format&fit=crop&q=60",
+        sections: [
+          {
+            title: "Latest News & Updates",
+            items: [],
+          },
+          {
+            title: "Government Services",
+            items: [
+              {
+                category: "Agriculture",
+                title: "Sugarcane Development Levy Fund",
+                description:
+                  "New fund supports sugarcane farmers with subsidized inputs and better pricing mechanisms.",
+                image:
+                  "https://images.unsplash.com/photo-1526628953185-ee8ac968c92a?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Health",
+                title: "County Health Insurance Scheme Launch",
+                description:
+                  "Affordable health insurance program targeting low-income families and informal sector workers.",
+                image:
+                  "https://images.unsplash.com/photo-1579684385137-9759323f494f?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Environment",
+                title: "Kakamega Forest Conservation Program",
+                description:
+                  "Community-led initiatives to protect indigenous trees and promote eco-tourism.",
+                image:
+                  "https://images.unsplash.com/photo-1511497584788-876760111969?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Business Opportunities",
+            items: [
+              {
+                category: "Agribusiness",
+                title: "Sugar Processing and By-Products",
+                description:
+                  "Investment opportunities in ethanol production, animal feed, and fertilizer from sugarcane waste.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Tourism",
+                title: "Eco-Tourism Lodges in Kakamega Forest",
+                description:
+                  "Development of sustainable tourism facilities within and around the indigenous rainforest.",
+                image:
+                  "https://images.unsplash.com/photo-1599394676643-d34e9e0996f0?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Dairy",
+                title: "Milk Processing and Yoghurt Production",
+                description:
+                  "Opportunities in establishing modern dairy processing plants for the region's milk producers.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Technology & Innovation",
+            items: [
+              {
+                category: "Agri-Tech",
+                title: "Digital Extension Services Platform",
+                description:
+                  "Mobile app connecting farmers with agricultural officers for real-time advice and market information.",
+                image:
+                  "https://images.unsplash.com/photo-1510467554580-c1157159d3e8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "FinTech",
+                title: "Cooperative Digital Banking Solutions",
+                description:
+                  "Digital financial services tailored for SACCOs and farmer cooperatives across the county.",
+                image:
+                  "https://images.unsplash.com/photo-1627885474661-399587115867?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Education",
+                title: "E-Learning Centers in Rural Schools",
+                description:
+                  "County program to equip schools with computers and internet for digital learning.",
+                image:
+                  "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Manufacturing Sector",
+            items: [
+              {
+                category: "Food",
+                title: "Fruit Processing and Juice Production",
+                description:
+                  "Factory processing local fruits including passion fruit, mangoes, and avocados for domestic and export markets.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Building",
+                title: "Clay Brick and Tile Manufacturing",
+                description:
+                  "Local production of building materials using abundant clay deposits in the region.",
+                image:
+                  "https://images.unsplash.com/photo-1552588329-873d2a0e28f7?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Textile",
+                title: "Garment Manufacturing for Regional Markets",
+                description:
+                  "Establishment of clothing factories targeting the growing East African market.",
+                image:
+                  "https://images.unsplash.com/photo-1517724391673-c6c72e2764b8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Education in Kakamega",
+            items: [
+              {
+                category: "University",
+                title: "Masinde Muliro University Expansion",
+                description:
+                  "New faculties in agriculture, technology, and business to meet regional workforce needs.",
+                image:
+                  "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "TVET",
+                title: "Agriculture and Food Processing Training",
+                description:
+                  "Technical courses in modern farming techniques, food safety, and processing technology.",
+                image:
+                  "https://images.unsplash.com/photo-1551817926-728b9d883017?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Sports",
+                title: "Kakamega High School Rugby Academy",
+                description:
+                  "Specialized training for rugby talent development and sports management education.",
+                image:
+                  "https://images.unsplash.com/photo-1596496461413-546114a2f2dd?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Healthcare Services",
+            items: [
+              {
+                category: "Referral",
+                title: "Kakamega County General Hospital Modernization",
+                description:
+                  "Upgrading facilities with new equipment for cancer treatment, dialysis, and critical care.",
+                image:
+                  "https://images.unsplash.com/photo-1584982633391-5364405a811c?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Maternal",
+                title: "Safe Motherhood Initiative",
+                description:
+                  "Program providing free prenatal care, delivery services, and postnatal support for all mothers.",
+                image:
+                  "https://images.unsplash.com/photo-1576091160550-2173dba99933?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Prevention",
+                title: "Community Health Worker Program",
+                description:
+                  "Training and deploying village health workers to provide basic healthcare and health education.",
+                image:
+                  "https://images.unsplash.com/photo-1559839914-1cb9d0607996?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+        ],
       },
+      // --- VIHIGA COUNTY ---
       {
         name: "Vihiga",
-        description: "Known for agriculture and culture.",
-        image: "",
+        description:
+          "Known for its dense population, tea farming, and rich cultural heritage. One of Kenya's smallest but most densely populated counties.",
+        image:
+          "https://images.unsplash.com/photo-1541829070744-ce3f56282367?w=900&auto=format&fit=crop&q=60",
+        sections: [
+          {
+            title: "Latest News & Updates",
+            items: [],
+          },
+          {
+            title: "Government Services",
+            items: [
+              {
+                category: "Land",
+                title: "Land Consolidation and Registration",
+                description:
+                  "Program to address land fragmentation and facilitate proper land ownership documentation.",
+                image:
+                  "https://images.unsplash.com/photo-1526628953185-ee8ac968c92a?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Youth",
+                title: "Youth Empowerment and Talent Development",
+                description:
+                  "County initiative providing training, mentorship, and startup capital for young entrepreneurs.",
+                image:
+                  "https://images.unsplash.com/photo-1521295914565-d064af9235e2?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Water",
+                title: "Rainwater Harvesting Program",
+                description:
+                  "Subsidized water tanks and training for households to improve water security.",
+                image:
+                  "https://images.unsplash.com/photo-1633555513813-f94d0c1e8784?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Business Opportunities",
+            items: [
+              {
+                category: "Tea",
+                title: "Specialty Tea Production and Export",
+                description:
+                  "Investment in organic and specialty tea processing for premium international markets.",
+                image:
+                  "https://images.unsplash.com/photo-1517724391673-c6c72e2764b8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Poultry",
+                title: "Commercial Chicken Rearing and Hatchery",
+                description:
+                  "Opportunities in intensive poultry farming and day-old chick production for the region.",
+                image:
+                  "https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Handicrafts",
+                title: "Traditional Basket Weaving Cooperative",
+                description:
+                  "Support for women's groups to produce and market handwoven baskets and crafts.",
+                image:
+                  "https://images.unsplash.com/photo-1556742502-ec7c9a6331a1?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Technology & Innovation",
+            items: [
+              {
+                category: "FinTech",
+                title: "Mobile Money Savings and Loans Platform",
+                description:
+                  "Digital platform enabling table banking groups to manage savings and loans efficiently.",
+                image:
+                  "https://images.unsplash.com/photo-1627885474661-399587115867?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Agri-Tech",
+                title: "Tea Farm Management App",
+                description:
+                  "Mobile application helping smallholder tea farmers track production and optimize yields.",
+                image:
+                  "https://images.unsplash.com/photo-1510467554580-c1157159d3e8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Education",
+                title: "Digital Literacy for Adults",
+                description:
+                  "Community centers offering free computer training and internet skills for adults.",
+                image:
+                  "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Manufacturing Sector",
+            items: [
+              {
+                category: "Food",
+                title: "Maize Milling and Fortification",
+                description:
+                  "Modern mill producing fortified maize flour and other cereal products for local consumption.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Packaging",
+                title: "Tea Packaging Materials Production",
+                description:
+                  "Factory manufacturing paper bags, boxes, and labels for the tea industry.",
+                image:
+                  "https://images.unsplash.com/photo-1517724391673-c6c72e2764b8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Building",
+                title: "Interlocking Brick Manufacturing",
+                description:
+                  "Production of affordable, eco-friendly building blocks for residential construction.",
+                image:
+                  "https://images.unsplash.com/photo-1552588329-873d2a0e28f7?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Education in Vihiga",
+            items: [
+              {
+                category: "Secondary",
+                title: "Centers of Excellence Program",
+                description:
+                  "Government support for top-performing schools to maintain high academic standards.",
+                image:
+                  "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "TVET",
+                title: "Artisan and Trade Skills Training",
+                description:
+                  "Vocational training in carpentry, masonry, tailoring, and other practical trades.",
+                image:
+                  "https://images.unsplash.com/photo-1551817926-728b9d883017?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Scholarship",
+                title: "County Bursary for Needy Students",
+                description:
+                  "Financial assistance program ensuring bright but disadvantaged students complete their education.",
+                image:
+                  "https://images.unsplash.com/photo-1596496461413-546114a2f2dd?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Healthcare Services",
+            items: [
+              {
+                category: "Hospitals",
+                title: "Vihiga County Referral Hospital Upgrade",
+                description:
+                  "Expansion of capacity and installation of modern diagnostic and treatment equipment.",
+                image:
+                  "https://images.unsplash.com/photo-1584982633391-5364405a811c?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Outreach",
+                title: "Mobile Clinics for Remote Villages",
+                description:
+                  "Medical teams visiting hard-to-reach areas to provide basic healthcare services.",
+                image:
+                  "https://images.unsplash.com/photo-1559839914-1cb9d0607996?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Mental Health",
+                title: "Community Mental Health Program",
+                description:
+                  "Awareness campaigns and counseling services addressing mental health challenges.",
+                image:
+                  "https://images.unsplash.com/photo-1579684385137-9759323f494f?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+        ],
       },
+      // --- BUNGOMA COUNTY ---
       {
         name: "Bungoma",
-        description: "Famous for Mt. Elgon and agriculture.",
-        image: "",
+        description:
+          "Famous for Mt. Elgon and extensive maize farming. Known as Kenya's maize basket with rich agricultural potential.",
+        image:
+          "https://images.unsplash.com/photo-1502482393282-e56598e35ef7?w=900&auto=format&fit=crop&q=60",
+        sections: [
+          {
+            title: "Latest News & Updates",
+            items: [],
+          },
+          {
+            title: "Government Services",
+            items: [
+              {
+                category: "Agriculture",
+                title: "Subsidized Farm Inputs Program",
+                description:
+                  "Distribution of certified seeds, fertilizers, and farming tools at reduced prices to boost production.",
+                image:
+                  "https://images.unsplash.com/photo-1526628953185-ee8ac968c92a?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Infrastructure",
+                title: "Rural Roads Improvement Project",
+                description:
+                  "Upgrading murram roads to all-weather standards to facilitate farm produce transportation.",
+                image:
+                  "https://images.unsplash.com/photo-1563212624-9c5952f46849?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Education",
+                title: "School Feeding Program Expansion",
+                description:
+                  "Free meals for primary school children to improve nutrition and boost enrollment.",
+                image:
+                  "https://images.unsplash.com/photo-1596496461413-546114a2f2dd?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Business Opportunities",
+            items: [
+              {
+                category: "Agribusiness",
+                title: "Maize Processing and Value Addition",
+                description:
+                  "Investment in modern mills, fortification, and production of maize-based products.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Dairy",
+                title: "Milk Collection and Cooling Centers",
+                description:
+                  "Establishing decentralized cooling facilities to reduce post-harvest milk losses.",
+                image:
+                  "https://images.unsplash.com/photo-1564344154817-f27376c7c25a?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Tourism",
+                title: "Mt. Elgon Adventure Tourism",
+                description:
+                  "Development of hiking trails, camping sites, and eco-lodges around Mt. Elgon National Park.",
+                image:
+                  "https://images.unsplash.com/photo-1599394676643-d34e9e0996f0?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Technology & Innovation",
+            items: [
+              {
+                category: "Agri-Tech",
+                title: "Weather Forecasting SMS Service",
+                description:
+                  "Mobile alert system providing farmers with timely weather and farming advisories.",
+                image:
+                  "https://images.unsplash.com/photo-1510467554580-c1157159d3e8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "E-Commerce",
+                title: "Online Farm Produce Marketplace",
+                description:
+                  "Digital platform connecting Bungoma farmers directly with buyers across Kenya.",
+                image:
+                  "https://images.unsplash.com/photo-1556742502-ec7c9a6331a1?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "FinTech",
+                title: "Agricultural Micro-Insurance Platform",
+                description:
+                  "Mobile-based crop insurance protecting farmers against climate-related losses.",
+                image:
+                  "https://images.unsplash.com/photo-1627885474661-399587115867?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Manufacturing Sector",
+            items: [
+              {
+                category: "Food",
+                title: "Grain Storage and Processing Facility",
+                description:
+                  "Large-scale silos and milling complex for maize, beans, and other cereals.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Dairy",
+                title: "Cheese and Butter Production Plant",
+                description:
+                  "Modern facility processing milk into value-added dairy products for regional markets.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Building",
+                title: "Cement and Construction Materials",
+                description:
+                  "Factory producing cement, blocks, and other building materials from local limestone.",
+                image:
+                  "https://images.unsplash.com/photo-1552588329-873d2a0e28f7?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Education in Bungoma",
+            items: [
+              {
+                category: "University",
+                title: "Kibabii University Expansion",
+                description:
+                  "New programs in agriculture, education, and business to serve the region's needs.",
+                image:
+                  "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "TVET",
+                title: "Agricultural Engineering Training",
+                description:
+                  "Technical courses in farm mechanization, irrigation, and agricultural machinery maintenance.",
+                image:
+                  "https://images.unsplash.com/photo-1551817926-728b9d883017?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Primary",
+                title: "Infrastructure Development in Schools",
+                description:
+                  "Construction of new classrooms, laboratories, and libraries in public primary schools.",
+                image:
+                  "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Healthcare Services",
+            items: [
+              {
+                category: "Referral",
+                title: "Bungoma County Referral Hospital Modernization",
+                description:
+                  "Upgrading to Level 5 status with specialized units for surgery, ICU, and maternity care.",
+                image:
+                  "https://images.unsplash.com/photo-1584982633391-5364405a811c?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Ambulance",
+                title: "Emergency Response Fleet Expansion",
+                description:
+                  "Acquisition of new ambulances and training of paramedics for faster emergency response.",
+                image:
+                  "https://images.unsplash.com/photo-1616434451000-24458f237191?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Preventive",
+                title: "Mass Immunization Campaigns",
+                description:
+                  "County-wide vaccination programs targeting children and vulnerable populations.",
+                image:
+                  "https://images.unsplash.com/photo-1579684385137-9759323f494f?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+        ],
       },
-      { name: "Busia", description: "Border trade with Uganda.", image: "" },
-      { name: "Siaya", description: "Fishing and vibrant culture.", image: "" },
-      { name: "Kisumu", description: "Port city on Lake Victoria.", image: "" },
+      // --- BUSIA COUNTY ---
+      {
+        name: "Busia",
+        description:
+          "Strategic border county with Uganda, known for cross-border trade, fishing along Lake Victoria, and rice farming.",
+        image:
+          "https://images.unsplash.com/photo-1578032311404-88f9e8e5c958?w=900&auto=format&fit=crop&q=60",
+        sections: [
+          {
+            title: "Latest News & Updates",
+            items: [],
+          },
+          {
+            title: "Government Services",
+            items: [
+              {
+                category: "Trade",
+                title: "One-Stop Border Post Efficiency",
+                description:
+                  "Streamlined customs and immigration procedures to facilitate faster cross-border trade.",
+                image:
+                  "https://images.unsplash.com/photo-1526628953185-ee8ac968c92a?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Fisheries",
+                title: "Beach Management Units Support",
+                description:
+                  "Government assistance to fisher communities for sustainable lake resource management.",
+                image:
+                  "https://images.unsplash.com/photo-1582236966601-382946c98694?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Agriculture",
+                title: "Rice Irrigation Scheme Development",
+                description:
+                  "Investment in irrigation infrastructure to boost rice production in Bunyala region.",
+                image:
+                  "https://images.unsplash.com/photo-1502482393282-e56598e35ef7?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Business Opportunities",
+            items: [
+              {
+                category: "Trade",
+                title: "Cross-Border Warehousing and Logistics",
+                description:
+                  "Investment in bonded warehouses and freight forwarding services at the border.",
+                image:
+                  "https://images.unsplash.com/photo-1564344154817-f27376c7c25a?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Fisheries",
+                title: "Fish Processing and Cold Storage",
+                description:
+                  "Establishment of modern facilities for processing, freezing, and exporting fish products.",
+                image:
+                  "https://images.unsplash.com/photo-1582236966601-382946c98694?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Agriculture",
+                title: "Rice Milling and Packaging",
+                description:
+                  "Investment in modern mills to process and package locally grown rice for premium markets.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Technology & Innovation",
+            items: [
+              {
+                category: "Trade-Tech",
+                title: "Digital Trade Documentation System",
+                description:
+                  "Electronic platform for customs clearance and trade documentation at the border.",
+                image:
+                  "https://images.unsplash.com/photo-1534972195531-d756b9bfa9f2?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Fisheries-Tech",
+                title: "GPS Tracking for Fishing Vessels",
+                description:
+                  "Technology to monitor fishing activities and promote sustainable lake resource management.",
+                image:
+                  "https://images.unsplash.com/photo-1510467554580-c1157159d3e8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "FinTech",
+                title: "Mobile Money for Cross-Border Trade",
+                description:
+                  "Digital payment solutions enabling seamless transactions between Kenya and Uganda.",
+                image:
+                  "https://images.unsplash.com/photo-1627885474661-399587115867?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Manufacturing Sector",
+            items: [
+              {
+                category: "Food",
+                title: "Fish Meal and Oil Production",
+                description:
+                  "Processing fish waste into high-value animal feed and nutritional supplements.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Packaging",
+                title: "Plastic Packaging Materials Factory",
+                description:
+                  "Manufacturing bags, containers, and packaging for the food and trade sectors.",
+                image:
+                  "https://images.unsplash.com/photo-1517724391673-c6c72e2764b8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Building",
+                title: "Timber Processing and Furniture",
+                description:
+                  "Sawmills and furniture workshops utilizing wood from sustainable forestry programs.",
+                image:
+                  "https://images.unsplash.com/photo-1552588329-873d2a0e28f7?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Education in Busia",
+            items: [
+              {
+                category: "University",
+                title: "Alupe University College Programs",
+                description:
+                  "Degree courses in agriculture, fisheries, and cross-border trade management.",
+                image:
+                  "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "TVET",
+                title: "Fisheries and Aquaculture Training",
+                description:
+                  "Technical courses in modern fishing techniques, fish farming, and post-harvest handling.",
+                image:
+                  "https://images.unsplash.com/photo-1551817926-728b9d883017?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Language",
+                title: "English and Swahili Proficiency Programs",
+                description:
+                  "Adult education classes to improve language skills for cross-border trade.",
+                image:
+                  "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Healthcare Services",
+            items: [
+              {
+                category: "Referral",
+                title: "Busia County Referral Hospital Upgrade",
+                description:
+                  "Expansion of facilities and recruitment of specialists to serve the border region.",
+                image:
+                  "https://images.unsplash.com/photo-1584982633391-5364405a811c?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Border Health",
+                title: "Cross-Border Disease Surveillance",
+                description:
+                  "Collaborative health monitoring with Uganda to prevent disease outbreaks.",
+                image:
+                  "https://images.unsplash.com/photo-1579684385137-9759323f494f?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Waterborne",
+                title: "Bilharzia Control Program",
+                description:
+                  "Mass treatment and prevention campaign targeting communities near Lake Victoria.",
+                image:
+                  "https://images.unsplash.com/photo-1559839914-1cb9d0607996?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+        ],
+      },
+      // --- SIAYA COUNTY ---
+      {
+        name: "Siaya",
+        description:
+          "Birthplace of Kenya's first Vice President, known for fishing, sugarcane farming, and rich Luo culture.",
+        image:
+          "https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=900&auto=format&fit=crop&q=60",
+        sections: [
+          {
+            title: "Latest News & Updates",
+            items: [],
+          },
+          {
+            title: "Government Services",
+            items: [
+              {
+                category: "Agriculture",
+                title: "Sugarcane Farmer Payment Guarantee",
+                description:
+                  "County-backed scheme ensuring timely payment to cane farmers by millers.",
+                image:
+                  "https://images.unsplash.com/photo-1526628953185-ee8ac968c92a?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Water",
+                title: "Lake Victoria Water Treatment Plant",
+                description:
+                  "New facility providing clean drinking water to thousands of households.",
+                image:
+                  "https://images.unsplash.com/photo-1633555513813-f94d0c1e8784?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Health",
+                title: "HIV/AIDS Prevention and Treatment Program",
+                description:
+                  "Comprehensive healthcare initiative with free testing, counseling, and ARV distribution.",
+                image:
+                  "https://images.unsplash.com/photo-1579684385137-9759323f494f?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Business Opportunities",
+            items: [
+              {
+                category: "Fisheries",
+                title: "Fish Farming and Aquaculture",
+                description:
+                  "Investment in cage fish farming and pond aquaculture to supplement lake fishing.",
+                image:
+                  "https://images.unsplash.com/photo-1582236966601-382946c98694?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Agribusiness",
+                title: "Sugarcane By-Products Processing",
+                description:
+                  "Production of ethanol, molasses, and organic fertilizer from sugar mill waste.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Tourism",
+                title: "Cultural and Historical Tourism Development",
+                description:
+                  "Establishment of heritage sites, museums, and cultural centers celebrating Luo heritage.",
+                image:
+                  "https://images.unsplash.com/photo-1599394676643-d34e9e0996f0?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Technology & Innovation",
+            items: [
+              {
+                category: "Health-Tech",
+                title: "Mobile Health Clinics with Telemedicine",
+                description:
+                  "Equipped vans providing healthcare and connecting remote patients with specialists.",
+                image:
+                  "https://images.unsplash.com/photo-1542884784-fa6d7c711a76?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Agri-Tech",
+                title: "Soil Testing and Fertilizer Recommendation App",
+                description:
+                  "Digital tool helping farmers optimize fertilizer use based on soil analysis.",
+                image:
+                  "https://images.unsplash.com/photo-1510467554580-c1157159d3e8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Education-Tech",
+                title: "Digital Learning Resources for Schools",
+                description:
+                  "Tablets and online content provided to secondary schools for enhanced learning.",
+                image:
+                  "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Manufacturing Sector",
+            items: [
+              {
+                category: "Food",
+                title: "Fish Smoking and Drying Facility",
+                description:
+                  "Modern processing center preserving fish through traditional and improved methods.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Beverages",
+                title: "Fruit Juice and Herbal Tea Production",
+                description:
+                  "Factory processing local fruits and medicinal plants into health beverages.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Crafts",
+                title: "Traditional Pottery and Art Center",
+                description:
+                  "Production facility and gallery for local pottery, paintings, and sculptures.",
+                image:
+                  "https://images.unsplash.com/photo-1517724391673-c6c72e2764b8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Education in Siaya",
+            items: [
+              {
+                category: "University",
+                title: "Jaramogi Oginga Odinga University Expansion",
+                description:
+                  "New programs in marine science, education, and public health.",
+                image:
+                  "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "TVET",
+                title: "Maritime and Fisheries Technology Institute",
+                description:
+                  "Specialized training in boat building, navigation, and fish processing.",
+                image:
+                  "https://images.unsplash.com/photo-1551817926-728b9d883017?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Literacy",
+                title: "Adult Basic Education Program",
+                description:
+                  "Evening classes for adults to learn reading, writing, and basic numeracy.",
+                image:
+                  "https://images.unsplash.com/photo-1596496461413-546114a2f2dd?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Healthcare Services",
+            items: [
+              {
+                category: "Referral",
+                title: "Siaya County Referral Hospital Modernization",
+                description:
+                  "New wings for oncology, renal care, and expanded maternity services.",
+                image:
+                  "https://images.unsplash.com/photo-1584982633391-5364405a811c?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Community",
+                title: "Village Health Volunteers Training",
+                description:
+                  "Empowering community members to provide basic health education and first aid.",
+                image:
+                  "https://images.unsplash.com/photo-1559839914-1cb9d0607996?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Maternal",
+                title: "Free Maternity and Child Healthcare",
+                description:
+                  "Comprehensive program ensuring all mothers and children under five receive free care.",
+                image:
+                  "https://images.unsplash.com/photo-1576091160550-2173dba99933?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+        ],
+      },
+      // --- KISUMU COUNTY ---
+      {
+        name: "Kisumu",
+        description:
+          "Third largest city in Kenya and main port on Lake Victoria. Economic hub of Western Kenya with diverse industries.",
+        image:
+          "https://images.unsplash.com/photo-1584473450220-9f8e6a12b3ed?w=900&auto=format&fit=crop&q=60",
+        sections: [
+          {
+            title: "Latest News & Updates",
+            items: [],
+          },
+          {
+            title: "Government Services",
+            items: [
+              {
+                category: "Urban",
+                title: "Kisumu City Smart City Initiative",
+                description:
+                  "Digital infrastructure for traffic management, public services, and citizen engagement.",
+                image:
+                  "https://images.unsplash.com/photo-1521295914565-d064af9235e2?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Port",
+                title: "Lake Victoria Port Expansion",
+                description:
+                  "Upgrading port facilities to boost cargo handling and passenger ferry services.",
+                image:
+                  "https://images.unsplash.com/photo-1564344154817-f27376c7c25a?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Health",
+                title: "Universal Health Coverage Implementation",
+                description:
+                  "Pilot program providing affordable healthcare to all Kisumu residents.",
+                image:
+                  "https://images.unsplash.com/photo-1579684385137-9759323f494f?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Business Opportunities",
+            items: [
+              {
+                category: "Manufacturing",
+                title: "Special Economic Zone Investment",
+                description:
+                  "Tax incentives for industries in the Kisumu SEZ focusing on agro-processing and textiles.",
+                image:
+                  "https://images.unsplash.com/photo-1563212624-9c5952f46849?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Real Estate",
+                title: "Mixed-Use Development Projects",
+                description:
+                  "Investment in commercial, residential, and hospitality properties in the growing city.",
+                image:
+                  "https://images.unsplash.com/photo-1563212624-9c5952f46849?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Tourism",
+                title: "Lakefront Entertainment Complex",
+                description:
+                  "Development of restaurants, hotels, and recreation facilities along the waterfront.",
+                image:
+                  "https://images.unsplash.com/photo-1599394676643-d34e9e0996f0?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Technology & Innovation",
+            items: [
+              {
+                category: "Tech Hub",
+                title: "Lake Basin Innovation Hub",
+                description:
+                  "Incubator and accelerator supporting tech startups in the region.",
+                image:
+                  "https://images.unsplash.com/photo-1552581234-26160f608093?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Transport",
+                title: "Digital Matatu Payment System",
+                description:
+                  "Cashless fare collection and route management for public transport.",
+                image:
+                  "https://images.unsplash.com/photo-1534972195531-d756b9bfa9f2?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "E-Government",
+                title: "County Digital Services Platform",
+                description:
+                  "Online portal for paying rates, licenses, and accessing county services.",
+                image:
+                  "https://images.unsplash.com/photo-1521295914565-d064af9235e2?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Manufacturing Sector",
+            items: [
+              {
+                category: "Food",
+                title: "Sugar Refinery and Packaging",
+                description:
+                  "Modern facility processing raw sugar into refined products for regional markets.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Textile",
+                title: "Cotton Ginning and Textile Mill",
+                description:
+                  "Integrated facility processing cotton into yarn and finished fabrics.",
+                image:
+                  "https://images.unsplash.com/photo-1517724391673-c6c72e2764b8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Beverages",
+                title: "Brewery and Soft Drinks Production",
+                description:
+                  "Large-scale production of alcoholic and non-alcoholic beverages for East Africa.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Education in Kisumu",
+            items: [
+              {
+                category: "University",
+                title: "Maseno University Research Centers",
+                description:
+                  "Specialized research in tropical medicine, aquatic sciences, and renewable energy.",
+                image:
+                  "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "TVET",
+                title: "Maritime Academy and Port Management",
+                description:
+                  "Training programs for careers in shipping, cargo handling, and logistics.",
+                image:
+                  "https://images.unsplash.com/photo-1551817926-728b9d883017?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Secondary",
+                title: "STEM Excellence Centers",
+                description:
+                  "Equipping select schools with laboratories and technology for science education.",
+                image:
+                  "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Healthcare Services",
+            items: [
+              {
+                category: "Referral",
+                title: "Jaramogi Oginga Odinga Teaching Hospital",
+                description:
+                  "Regional referral hospital with specialized units and medical training facilities.",
+                image:
+                  "https://images.unsplash.com/photo-1584982633391-5364405a811c?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Specialized",
+                title: "Cancer Treatment Center",
+                description:
+                  "State-of-the-art facility offering chemotherapy, radiotherapy, and oncology care.",
+                image:
+                  "https://images.unsplash.com/photo-1584982633391-5364405a811c?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Emergency",
+                title: "County-Wide Ambulance Network",
+                description:
+                  "Fleet of ambulances with paramedics providing rapid emergency response.",
+                image:
+                  "https://images.unsplash.com/photo-1616434451000-24458f237191?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+        ],
+      },
+      // --- HOMA BAY COUNTY ---
       {
         name: "Homa Bay",
-        description: "Fishing hub along Lake Victoria.",
-        image: "",
+        description:
+          "Fishing hub along Lake Victoria with growing tourism potential. Known for Ruma National Park and rich cultural heritage.",
+        image:
+          "https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=900&auto=format&fit=crop&q=60",
+        sections: [
+          {
+            title: "Latest News & Updates",
+            items: [],
+          },
+          {
+            title: "Government Services",
+            items: [
+              {
+                category: "Fisheries",
+                title: "Sustainable Fishing Program",
+                description:
+                  "Regulations and support for responsible fishing practices to preserve lake stocks.",
+                image:
+                  "https://images.unsplash.com/photo-1582236966601-382946c98694?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Health",
+                title: "Malaria Elimination Campaign",
+                description:
+                  "Distribution of mosquito nets and indoor spraying to reduce malaria cases.",
+                image:
+                  "https://images.unsplash.com/photo-1579684385137-9759323f494f?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Infrastructure",
+                title: "Rural Electrification Project",
+                description:
+                  "Extending power grid and solar solutions to remote fishing villages.",
+                image:
+                  "https://images.unsplash.com/photo-1534438327276-14e530006263?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Business Opportunities",
+            items: [
+              {
+                category: "Fisheries",
+                title: "Fish Cold Chain and Export Facility",
+                description:
+                  "Investment in refrigeration, ice plants, and export logistics for fresh fish.",
+                image:
+                  "https://images.unsplash.com/photo-1564344154817-f27376c7c25a?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Tourism",
+                title: "Ruma National Park Eco-Lodges",
+                description:
+                  "Development of accommodation facilities near the rare roan antelope habitat.",
+                image:
+                  "https://images.unsplash.com/photo-1599394676643-d34e9e0996f0?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Agriculture",
+                title: "Horticulture for Export Markets",
+                description:
+                  "Commercial farming of vegetables and fruits for international buyers.",
+                image:
+                  "https://images.unsplash.com/photo-1502482393282-e56598e35ef7?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Technology & Innovation",
+            items: [
+              {
+                category: "Fisheries-Tech",
+                title: "Fish Market Price Information System",
+                description:
+                  "SMS platform providing real-time fish prices from different landing beaches.",
+                image:
+                  "https://images.unsplash.com/photo-1510467554580-c1157159d3e8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Health-Tech",
+                title: "Community Health Data System",
+                description:
+                  "Digital records for tracking disease outbreaks and health interventions.",
+                image:
+                  "https://images.unsplash.com/photo-1542884784-fa6d7c711a76?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Solar",
+                title: "Solar Power for Fishing Communities",
+                description:
+                  "Distribution of solar lights and charging stations to lakeside villages.",
+                image:
+                  "https://images.unsplash.com/photo-1534438327276-14e530006263?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Manufacturing Sector",
+            items: [
+              {
+                category: "Food",
+                title: "Fish Filleting and Freezing Plant",
+                description:
+                  "Modern facility processing Nile perch and tilapia for export markets.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Crafts",
+                title: "Traditional Fishing Gear Manufacturing",
+                description:
+                  "Production of nets, boats, and fishing equipment for local fishermen.",
+                image:
+                  "https://images.unsplash.com/photo-1517724391673-c6c72e2764b8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Building",
+                title: "Sand and Gravel Quarrying",
+                description:
+                  "Extraction and processing of construction materials from lake beaches.",
+                image:
+                  "https://images.unsplash.com/photo-1552588329-873d2a0e28f7?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Education in Homa Bay",
+            items: [
+              {
+                category: "University",
+                title: "Homa Bay University Town Campus",
+                description:
+                  "Courses in fisheries science, environmental management, and business.",
+                image:
+                  "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "TVET",
+                title: "Boat Building and Marine Engineering",
+                description:
+                  "Practical training in constructing and repairing fishing vessels.",
+                image:
+                  "https://images.unsplash.com/photo-1551817926-728b9d883017?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Girls",
+                title: "Girls' Education Support Program",
+                description:
+                  "Scholarships and mentorship to keep girls in school and prevent early marriages.",
+                image:
+                  "https://images.unsplash.com/photo-1596496461413-546114a2f2dd?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Healthcare Services",
+            items: [
+              {
+                category: "Referral",
+                title: "Homa Bay County Teaching and Referral Hospital",
+                description:
+                  "Upgraded facility with specialized departments and medical research capabilities.",
+                image:
+                  "https://images.unsplash.com/photo-1584982633391-5364405a811c?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "HIV/AIDS",
+                title: "Comprehensive HIV Care Program",
+                description:
+                  "Free testing, counseling, treatment, and prevention services for all residents.",
+                image:
+                  "https://images.unsplash.com/photo-1579684385137-9759323f494f?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Water",
+                title: "Water Quality Testing and Treatment",
+                description:
+                  "Programs ensuring safe drinking water in communities near the lake.",
+                image:
+                  "https://images.unsplash.com/photo-1633555513813-f94d0c1e8784?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+        ],
       },
-      { name: "Migori", description: "Agriculture and mining.", image: "" },
+      // --- MIGORI COUNTY ---
+      {
+        name: "Migori",
+        description:
+          "Known for gold mining, tobacco farming, and sugarcane production. Border county with Tanzania promoting cross-border trade.",
+        image:
+          "https://images.unsplash.com/photo-1578032311404-88f9e8e5c958?w=900&auto=format&fit=crop&q=60",
+        sections: [
+          {
+            title: "Latest News & Updates",
+            items: [],
+          },
+          {
+            title: "Government Services",
+            items: [
+              {
+                category: "Mining",
+                title: "Gold Mining Regulation and Licensing",
+                description:
+                  "Formalization of artisanal mining and environmental protection measures.",
+                image:
+                  "https://images.unsplash.com/photo-1558913926-d98c17b01859?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Trade",
+                title: "Isebania Border Post Modernization",
+                description:
+                  "Upgraded facilities for efficient customs and immigration services with Tanzania.",
+                image:
+                  "https://images.unsplash.com/photo-1526628953185-ee8ac968c92a?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Agriculture",
+                title: "Tobacco Farmer Support Program",
+                description:
+                  "Extension services and market linkages for tobacco and alternative crop farmers.",
+                image:
+                  "https://images.unsplash.com/photo-1502482393282-e56598e35ef7?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Business Opportunities",
+            items: [
+              {
+                category: "Mining",
+                title: "Gold Refining and Jewelry Manufacturing",
+                description:
+                  "Investment in processing raw gold into refined products and jewelry for export.",
+                image:
+                  "https://images.unsplash.com/photo-1558913926-d98c17b01859?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Trade",
+                title: "Cross-Border Logistics and Warehousing",
+                description:
+                  "Bonded warehouses and freight services at the Tanzania border.",
+                image:
+                  "https://images.unsplash.com/photo-1564344154817-f27376c7c25a?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Agribusiness",
+                title: "Sugarcane and Tobacco Processing",
+                description:
+                  "Modern mills and curing facilities for agricultural produce.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Technology & Innovation",
+            items: [
+              {
+                category: "Mining-Tech",
+                title: "Digital Gold Trading Platform",
+                description:
+                  "Secure online marketplace connecting miners with verified buyers.",
+                image:
+                  "https://images.unsplash.com/photo-1534972195531-d756b9bfa9f2?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "FinTech",
+                title: "Mobile Banking for Miners",
+                description:
+                  "Financial inclusion services tailored for the artisanal mining community.",
+                image:
+                  "https://images.unsplash.com/photo-1627885474661-399587115867?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Agri-Tech",
+                title: "Crop Market Information System",
+                description:
+                  "SMS alerts on commodity prices and market opportunities.",
+                image:
+                  "https://images.unsplash.com/photo-1510467554580-c1157159d3e8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Manufacturing Sector",
+            items: [
+              {
+                category: "Precious Metals",
+                title: "Gold Smelting and Assaying Facility",
+                description:
+                  "Plant for refining gold to international purity standards.",
+                image:
+                  "https://images.unsplash.com/photo-1558913926-d98c17b01859?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Food",
+                title: "Grain Milling and Fortification",
+                description:
+                  "Processing maize, millet, and sorghum into nutritious flour products.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Building",
+                title: "Stone Quarrying and Aggregate Production",
+                description:
+                  "Extraction of building materials for construction industry.",
+                image:
+                  "https://images.unsplash.com/photo-1552588329-873d2a0e28f7?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Education in Migori",
+            items: [
+              {
+                category: "University",
+                title: "Rongo University Applied Sciences",
+                description:
+                  "Programs in mining engineering, geology, and environmental science.",
+                image:
+                  "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "TVET",
+                title: "Mining and Metallurgy Training Institute",
+                description:
+                  "Technical courses in safe mining practices and mineral processing.",
+                image:
+                  "https://images.unsplash.com/photo-1551817926-728b9d883017?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Primary",
+                title: "School Infrastructure Development",
+                description:
+                  "Construction of new classrooms and provision of learning materials.",
+                image:
+                  "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Healthcare Services",
+            items: [
+              {
+                category: "Referral",
+                title: "Migori County Referral Hospital Expansion",
+                description:
+                  "New wards for surgery, ICU, and specialized outpatient clinics.",
+                image:
+                  "https://images.unsplash.com/photo-1584982633391-5364405a811c?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Occupational",
+                title: "Miners' Health and Safety Program",
+                description:
+                  "Medical checkups and safety training for artisanal gold miners.",
+                image:
+                  "https://images.unsplash.com/photo-1542884784-fa6d7c711a76?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Community",
+                title: "Mobile Health Clinics for Remote Areas",
+                description:
+                  "Regular medical outreach to underserved mining and farming communities.",
+                image:
+                  "https://images.unsplash.com/photo-1559839914-1cb9d0607996?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+        ],
+      },
+      // --- KISII COUNTY ---
       {
         name: "Kisii",
-        description: "Banana farming and soapstone carvings.",
-        image: "",
+        description:
+          "Famous for banana farming, soapstone carvings, and densely populated highlands with rich agricultural potential.",
+        image:
+          "https://images.unsplash.com/photo-1502482393282-e56598e35ef7?w=900&auto=format&fit=crop&q=60",
+        sections: [
+          {
+            title: "Latest News & Updates",
+            items: [],
+          },
+          {
+            title: "Government Services",
+            items: [
+              {
+                category: "Agriculture",
+                title: "Banana Value Chain Development",
+                description:
+                  "Support for banana farmers with improved varieties and market access.",
+                image:
+                  "https://images.unsplash.com/photo-1526628953185-ee8ac968c92a?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Handicrafts",
+                title: "Soapstone Artisan Cooperative Support",
+                description:
+                  "Training, tools, and marketing assistance for soapstone carvers.",
+                image:
+                  "https://images.unsplash.com/photo-1556742502-ec7c9a6331a1?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Urban",
+                title: "Kisii Town Drainage and Sanitation",
+                description:
+                  "Infrastructure project to improve storm water management and waste disposal.",
+                image:
+                  "https://images.unsplash.com/photo-1563212624-9c5952f46849?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Business Opportunities",
+            items: [
+              {
+                category: "Agribusiness",
+                title: "Banana Processing and Export",
+                description:
+                  "Investment in production of banana flour, chips, and wine for regional markets.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Handicrafts",
+                title: "Soapstone Export and Tourism",
+                description:
+                  "Development of workshops, galleries, and cultural tourism around soapstone industry.",
+                image:
+                  "https://images.unsplash.com/photo-1599394676643-d34e9e0996f0?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Dairy",
+                title: "Milk Processing and Distribution",
+                description:
+                  "Modern dairy plant producing yoghurt, cheese, and packaged milk.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Technology & Innovation",
+            items: [
+              {
+                category: "E-Commerce",
+                title: "Online Soapstone Marketplace",
+                description:
+                  "Digital platform connecting artisans directly with international buyers.",
+                image:
+                  "https://images.unsplash.com/photo-1556742502-ec7c9a6331a1?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Agri-Tech",
+                title: "Banana Disease Detection App",
+                description:
+                  "Mobile tool helping farmers identify and manage banana pests and diseases.",
+                image:
+                  "https://images.unsplash.com/photo-1510467554580-c1157159d3e8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Education-Tech",
+                title: "Virtual Learning Centers",
+                description:
+                  "Internet-enabled centers for online courses and digital skills training.",
+                image:
+                  "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Manufacturing Sector",
+            items: [
+              {
+                category: "Handicrafts",
+                title: "Soapstone Carving and Polishing Factory",
+                description:
+                  "Industrial-scale production of decorative items and utility products.",
+                image:
+                  "https://images.unsplash.com/photo-1517724391673-c6c72e2764b8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Food",
+                title: "Banana Flour and Snacks Production",
+                description:
+                  "Processing facility turning bananas into nutritious food products.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Building",
+                title: "Quarry Stone and Concrete Products",
+                description:
+                  "Manufacturing building materials from local stone deposits.",
+                image:
+                  "https://images.unsplash.com/photo-1552588329-873d2a0e28f7?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Education in Kisii",
+            items: [
+              {
+                category: "University",
+                title: "Kisii University Medical School",
+                description:
+                  "Training doctors, nurses, and clinical officers for the region.",
+                image:
+                  "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "TVET",
+                title: "Handicrafts and Design Training Center",
+                description:
+                  "Technical courses in soapstone carving, sculpture, and product design.",
+                image:
+                  "https://images.unsplash.com/photo-1551817926-728b9d883017?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Secondary",
+                title: "School Laboratory Equipment Program",
+                description:
+                  "Providing science equipment to improve practical learning in schools.",
+                image:
+                  "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Healthcare Services",
+            items: [
+              {
+                category: "Referral",
+                title: "Kisii Teaching and Referral Hospital",
+                description:
+                  "Regional hospital with specialized departments and medical training programs.",
+                image:
+                  "https://images.unsplash.com/photo-1584982633391-5364405a811c?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Maternal",
+                title: "Maternal and Child Health Initiative",
+                description:
+                  "Comprehensive program ensuring safe pregnancy, delivery, and child care.",
+                image:
+                  "https://images.unsplash.com/photo-1576091160550-2173dba99933?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Preventive",
+                title: "Non-Communicable Disease Screening",
+                description:
+                  "Regular health camps for early detection of diabetes, hypertension, and cancer.",
+                image:
+                  "https://images.unsplash.com/photo-1579684385137-9759323f494f?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+        ],
       },
-      { name: "Nyamira", description: "Tea and banana farming.", image: "" },
+      // --- NYAMIRA COUNTY ---
+      {
+        name: "Nyamira",
+        description:
+          "Known for tea and banana farming in the highlands. Rapidly developing county with focus on agriculture and education.",
+        image:
+          "https://images.unsplash.com/photo-1541829070744-ce3f56282367?w=900&auto=format&fit=crop&q=60",
+        sections: [
+          {
+            title: "Latest News & Updates",
+            items: [],
+          },
+          {
+            title: "Government Services",
+            items: [
+              {
+                category: "Agriculture",
+                title: "Tea Farming Extension Services",
+                description:
+                  "Technical support for smallholder tea farmers to improve yields and quality.",
+                image:
+                  "https://images.unsplash.com/photo-1526628953185-ee8ac968c92a?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Water",
+                title: "Spring Water Protection Program",
+                description:
+                  "Conservation of water sources through tree planting and fencing.",
+                image:
+                  "https://images.unsplash.com/photo-1633555513813-f94d0c1e8784?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Youth",
+                title: "Youth Skills Training and Employment",
+                description:
+                  "Programs equipping young people with entrepreneurship and vocational skills.",
+                image:
+                  "https://images.unsplash.com/photo-1521295914565-d064af9235e2?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Business Opportunities",
+            items: [
+              {
+                category: "Tea",
+                title: "Organic Tea Production and Certification",
+                description:
+                  "Investment in organic farming methods and international certification.",
+                image:
+                  "https://images.unsplash.com/photo-1517724391673-c6c72e2764b8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Horticulture",
+                title: "Avocado Farming and Export",
+                description:
+                  "Commercial production of Hass avocados for international markets.",
+                image:
+                  "https://images.unsplash.com/photo-1502482393282-e56598e35ef7?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Dairy",
+                title: "Yoghurt and Fermented Milk Production",
+                description:
+                  "Small-scale dairy processing for local and regional consumption.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Technology & Innovation",
+            items: [
+              {
+                category: "Agri-Tech",
+                title: "Tea Quality Tracking System",
+                description:
+                  "Digital platform monitoring tea from farm to factory for quality assurance.",
+                image:
+                  "https://images.unsplash.com/photo-1510467554580-c1157159d3e8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "FinTech",
+                title: "Digital Savings Groups",
+                description:
+                  "Mobile platform for table banking and community savings management.",
+                image:
+                  "https://images.unsplash.com/photo-1627885474661-399587115867?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Education-Tech",
+                title: "Smart Classrooms Initiative",
+                description:
+                  "Equipping schools with projectors, computers, and internet for digital learning.",
+                image:
+                  "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Manufacturing Sector",
+            items: [
+              {
+                category: "Tea",
+                title: "Tea Processing and Blending Factory",
+                description:
+                  "Modern facility producing black, green, and specialty teas.",
+                image:
+                  "https://images.unsplash.com/photo-1517724391673-c6c72e2764b8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Food",
+                title: "Avocado Oil Extraction Plant",
+                description:
+                  "Processing avocados into cooking oil and cosmetic products.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Packaging",
+                title: "Cardboard Box Manufacturing",
+                description:
+                  "Production of packaging materials for agricultural products.",
+                image:
+                  "https://images.unsplash.com/photo-1517724391673-c6c72e2764b8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Education in Nyamira",
+            items: [
+              {
+                category: "University",
+                title: "Nyamira Technical Training Institute",
+                description:
+                  "Diploma programs in agriculture, business, and information technology.",
+                image:
+                  "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "TVET",
+                title: "Agribusiness and Cooperative Management",
+                description:
+                  "Training farmers in business skills and cooperative leadership.",
+                image:
+                  "https://images.unsplash.com/photo-1551817926-728b9d883017?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Bursary",
+                title: "Nyamira County Bursary Fund",
+                description:
+                  "Financial aid for needy but academically deserving students.",
+                image:
+                  "https://images.unsplash.com/photo-1596496461413-546114a2f2dd?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Healthcare Services",
+            items: [
+              {
+                category: "Referral",
+                title: "Nyamira County Referral Hospital Upgrade",
+                description:
+                  "Renovation and equipping of the main hospital with modern facilities.",
+                image:
+                  "https://images.unsplash.com/photo-1584982633391-5364405a811c?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Community",
+                title: "Community Health Workers Program",
+                description:
+                  "Training and deploying volunteers to provide basic healthcare in villages.",
+                image:
+                  "https://images.unsplash.com/photo-1559839914-1cb9d0607996?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Insurance",
+                title: "County Health Insurance Scheme",
+                description:
+                  "Affordable insurance covering outpatient and inpatient services for residents.",
+                image:
+                  "https://images.unsplash.com/photo-1579684385137-9759323f494f?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+        ],
+      },
     ],
   },
   {
@@ -4656,45 +6506,2266 @@ export const RegionsCardData = [
       "The Mountain Region is known for its breathtaking landscapes, fertile soils, and diverse agricultural activities. It is a hub for tea and coffee production, dairy farming, and cultural heritage. With Mount Kenya standing tall, this region symbolizes both natural beauty and economic strength.",
     image: MountainRegionImage,
     counties: [
+      // --- MERU COUNTY ---
       {
         name: "Meru",
-        description: "Agriculture and Mt. Kenya gateway.",
-        image: "",
+        description:
+          "Gateway to Mount Kenya National Park, known for miraa (khat) farming, coffee, tea, and diverse agricultural production.",
+        image:
+          "https://images.unsplash.com/photo-1502482393282-e56598e35ef7?w=900&auto=format&fit=crop&q=60",
+        sections: [
+          {
+            title: "Latest News & Updates",
+            items: [],
+          },
+          {
+            title: "Government Services",
+            items: [
+              {
+                category: "Agriculture",
+                title: "Miraa Market Regulation and Export",
+                description:
+                  "Government support for miraa farmers with quality standards and international market access.",
+                image:
+                  "https://images.unsplash.com/photo-1526628953185-ee8ac968c92a?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Tourism",
+                title: "Mt. Kenya Tourism Circuit Development",
+                description:
+                  "Infrastructure improvement for tourism facilities and climbing routes on Mount Kenya.",
+                image:
+                  "https://images.unsplash.com/photo-1599394676643-d34e9e0996f0?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Health",
+                title: "Community Health Insurance Scheme",
+                description:
+                  "Affordable healthcare coverage program targeting low-income households.",
+                image:
+                  "https://images.unsplash.com/photo-1579684385137-9759323f494f?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Business Opportunities",
+            items: [
+              {
+                category: "Agribusiness",
+                title: "Coffee Processing and Specialty Roasting",
+                description:
+                  "Investment in modern coffee mills and roasting facilities for premium markets.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Tourism",
+                title: "Eco-Lodges and Mountain Climbing Services",
+                description:
+                  "Development of accommodation and guide services for Mount Kenya climbers.",
+                image:
+                  "https://images.unsplash.com/photo-1599394676643-d34e9e0996f0?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Dairy",
+                title: "Milk Collection and Processing Centers",
+                description:
+                  "Establishment of cooling facilities and dairy plants for local milk producers.",
+                image:
+                  "https://images.unsplash.com/photo-1564344154817-f27376c7c25a?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Technology & Innovation",
+            items: [
+              {
+                category: "Agri-Tech",
+                title: "Digital Cooperative Management System",
+                description:
+                  "Platform for coffee and dairy cooperatives to manage members and transactions.",
+                image:
+                  "https://images.unsplash.com/photo-1510467554580-c1157159d3e8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "FinTech",
+                title: "Mobile Lending for Farmers",
+                description:
+                  "Quick loans via mobile phones for purchasing farm inputs during planting season.",
+                image:
+                  "https://images.unsplash.com/photo-1627885474661-399587115867?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Tourism-Tech",
+                title: "Mount Kenya Climbing Booking App",
+                description:
+                  "Digital platform for reserving guides, porters, and mountain accommodation.",
+                image:
+                  "https://images.unsplash.com/photo-1534972195531-d756b9bfa9f2?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Manufacturing Sector",
+            items: [
+              {
+                category: "Food",
+                title: "Coffee Roasting and Packaging Plant",
+                description:
+                  "Modern facility producing branded coffee products for domestic and export markets.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Dairy",
+                title: "Cheese and Yoghurt Production",
+                description:
+                  "Value-addition facility processing milk into premium dairy products.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Textile",
+                title: "Cotton Ginning and Textile Mill",
+                description:
+                  "Processing locally grown cotton into yarn and fabric.",
+                image:
+                  "https://images.unsplash.com/photo-1517724391673-c6c72e2764b8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Education in Meru",
+            items: [
+              {
+                category: "University",
+                title: "Meru University of Science and Technology",
+                description:
+                  "Programs in agriculture, engineering, business, and health sciences.",
+                image:
+                  "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "TVET",
+                title: "Hospitality and Tourism Training",
+                description:
+                  "Courses preparing youth for careers in hotels, lodges, and tour companies.",
+                image:
+                  "https://images.unsplash.com/photo-1551817926-728b9d883017?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Secondary",
+                title: "Science Laboratory Equipment Program",
+                description:
+                  "County initiative equipping schools with modern lab equipment for STEM education.",
+                image:
+                  "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Healthcare Services",
+            items: [
+              {
+                category: "Referral",
+                title: "Meru Teaching and Referral Hospital",
+                description:
+                  "Regional hospital with specialized departments and medical training programs.",
+                image:
+                  "https://images.unsplash.com/photo-1584982633391-5364405a811c?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Maternal",
+                title: "Free Maternity Services",
+                description:
+                  "Government program ensuring all mothers deliver safely at health facilities.",
+                image:
+                  "https://images.unsplash.com/photo-1576091160550-2173dba99933?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Outreach",
+                title: "Mobile Medical Camps",
+                description:
+                  "Regular health services brought to remote farming and pastoral communities.",
+                image:
+                  "https://images.unsplash.com/photo-1559839914-1cb9d0607996?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+        ],
       },
+      // --- THARAKA-NITHI COUNTY ---
       {
         name: "Tharaka-Nithi",
-        description: "Known for farming and culture.",
-        image: "",
+        description:
+          "Known for coffee farming, diverse agro-ecological zones, and the scenic Chuka-Meru highlands.",
+        image:
+          "https://images.unsplash.com/photo-1502482393282-e56598e35ef7?w=900&auto=format&fit=crop&q=60",
+        sections: [
+          {
+            title: "Latest News & Updates",
+            items: [],
+          },
+          {
+            title: "Government Services",
+            items: [
+              {
+                category: "Agriculture",
+                title: "Coffee Revival and Quality Improvement",
+                description:
+                  "Support for coffee farmers with seedlings, training, and improved processing.",
+                image:
+                  "https://images.unsplash.com/photo-1526628953185-ee8ac968c92a?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Water",
+                title: "Irrigation Projects for Semi-Arid Areas",
+                description:
+                  "Construction of dams and canals to support farming in Tharaka lowlands.",
+                image:
+                  "https://images.unsplash.com/photo-1633555513813-f94d0c1e8784?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Education",
+                title: "Bursary Fund for Needy Students",
+                description:
+                  "County scholarships ensuring bright students complete their education.",
+                image:
+                  "https://images.unsplash.com/photo-1596496461413-546114a2f2dd?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Business Opportunities",
+            items: [
+              {
+                category: "Agribusiness",
+                title: "Macadamia Nut Processing",
+                description:
+                  "Investment in facilities for cracking, roasting, and packaging macadamia nuts.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Poultry",
+                title: "Commercial Chicken and Egg Production",
+                description:
+                  "Large-scale poultry farming for meat and eggs to supply regional markets.",
+                image:
+                  "https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Tourism",
+                title: "Agro-Tourism and Farm Stays",
+                description:
+                  "Development of farm-based tourism experiences in the coffee highlands.",
+                image:
+                  "https://images.unsplash.com/photo-1599394676643-d34e9e0996f0?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Technology & Innovation",
+            items: [
+              {
+                category: "Agri-Tech",
+                title: "Weather Forecasting for Farmers",
+                description:
+                  "SMS alerts providing timely weather information for planting and harvesting.",
+                image:
+                  "https://images.unsplash.com/photo-1510467554580-c1157159d3e8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "FinTech",
+                title: "Digital Payments for Coffee Sales",
+                description:
+                  "Mobile money integration at coffee buying centers for instant farmer payments.",
+                image:
+                  "https://images.unsplash.com/photo-1627885474661-399587115867?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Education-Tech",
+                title: "E-Learning for Remote Schools",
+                description:
+                  "Internet connectivity and digital content for schools in isolated areas.",
+                image:
+                  "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Manufacturing Sector",
+            items: [
+              {
+                category: "Food",
+                title: "Green Gram and Pulses Cleaning Plant",
+                description:
+                  "Facility for cleaning, grading, and packaging legumes for export.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Building",
+                title: "Sand and Ballast Processing",
+                description:
+                  "Extraction and processing of construction materials from river beds.",
+                image:
+                  "https://images.unsplash.com/photo-1552588329-873d2a0e28f7?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Beverages",
+                title: "Fruit Juice Processing Plant",
+                description:
+                  "Production of passion fruit, mango, and mixed fruit juices.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Education in Tharaka-Nithi",
+            items: [
+              {
+                category: "University",
+                title: "Chuka University Programs",
+                description:
+                  "Degree courses in education, agriculture, and business administration.",
+                image:
+                  "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "TVET",
+                title: "Agricultural Engineering Training",
+                description:
+                  "Technical courses in irrigation, farm machinery, and agricultural technology.",
+                image:
+                  "https://images.unsplash.com/photo-1551817926-728b9d883017?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Primary",
+                title: "School Feeding Program",
+                description:
+                  "Nutritious meals provided to pupils in drought-prone Tharaka sub-county.",
+                image:
+                  "https://images.unsplash.com/photo-1596496461413-546114a2f2dd?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Healthcare Services",
+            items: [
+              {
+                category: "Referral",
+                title: "Chuka County Referral Hospital Upgrade",
+                description:
+                  "Modernization with new surgical theater, ICU, and maternity wing.",
+                image:
+                  "https://images.unsplash.com/photo-1584982633391-5364405a811c?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Community",
+                title: "Village Health Workers Program",
+                description:
+                  "Training locals to provide basic healthcare and health education.",
+                image:
+                  "https://images.unsplash.com/photo-1559839914-1cb9d0607996?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Preventive",
+                title: "Cancer Screening Campaign",
+                description:
+                  "Free screening for breast, cervical, and prostate cancers across the county.",
+                image:
+                  "https://images.unsplash.com/photo-1579684385137-9759323f494f?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+        ],
       },
-      { name: "Embu", description: "Agriculture and culture.", image: "" },
+      // --- EMBU COUNTY ---
+      {
+        name: "Embu",
+        description:
+          "Known for coffee, tea, and rice farming. Home to diverse agricultural activities and rich Embu culture.",
+        image:
+          "https://images.unsplash.com/photo-1502482393282-e56598e35ef7?w=900&auto=format&fit=crop&q=60",
+        sections: [
+          {
+            title: "Latest News & Updates",
+            items: [],
+          },
+          {
+            title: "Government Services",
+            items: [
+              {
+                category: "Agriculture",
+                title: "Rice Farming Support in Mwea",
+                description:
+                  "Subsidized inputs and irrigation infrastructure for rice farmers in Mwea scheme.",
+                image:
+                  "https://images.unsplash.com/photo-1526628953185-ee8ac968c92a?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Infrastructure",
+                title: "Rural Road Improvement Project",
+                description:
+                  "Upgrading farm access roads to facilitate agricultural produce transportation.",
+                image:
+                  "https://images.unsplash.com/photo-1563212624-9c5952f46849?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Health",
+                title: "Mobile Clinic Services",
+                description:
+                  "Regular medical outreach to remote areas with doctors and essential medicines.",
+                image:
+                  "https://images.unsplash.com/photo-1559839914-1cb9d0607996?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Business Opportunities",
+            items: [
+              {
+                category: "Agribusiness",
+                title: "Rice Milling and Branding",
+                description:
+                  "Modern mills producing premium branded rice from Mwea for national markets.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Dairy",
+                title: "Milk Processing and Distribution",
+                description:
+                  "Investment in cooling centers and processing plants for dairy farmers.",
+                image:
+                  "https://images.unsplash.com/photo-1564344154817-f27376c7c25a?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Tourism",
+                title: "Cultural Tourism and Heritage Sites",
+                description:
+                  "Development of cultural centers showcasing Embu traditions and history.",
+                image:
+                  "https://images.unsplash.com/photo-1599394676643-d34e9e0996f0?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Technology & Innovation",
+            items: [
+              {
+                category: "Agri-Tech",
+                title: "Precision Farming Advisory System",
+                description:
+                  "Digital platform providing soil data and crop recommendations to farmers.",
+                image:
+                  "https://images.unsplash.com/photo-1510467554580-c1157159d3e8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "FinTech",
+                title: "Farmer Cooperative Digital Banking",
+                description:
+                  "Mobile banking services tailored for agricultural cooperatives.",
+                image:
+                  "https://images.unsplash.com/photo-1627885474661-399587115867?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "E-Commerce",
+                title: "Online Agricultural Marketplace",
+                description:
+                  "Platform connecting Embu farmers directly with buyers across Kenya.",
+                image:
+                  "https://images.unsplash.com/photo-1556742502-ec7c9a6331a1?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Manufacturing Sector",
+            items: [
+              {
+                category: "Food",
+                title: "Tea Processing Factory",
+                description:
+                  "Modern facility producing black and orthodox tea for export markets.",
+                image:
+                  "https://images.unsplash.com/photo-1517724391673-c6c72e2764b8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Building",
+                title: "Brick and Tile Manufacturing",
+                description:
+                  "Production of clay bricks and roofing tiles from local deposits.",
+                image:
+                  "https://images.unsplash.com/photo-1552588329-873d2a0e28f7?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Packaging",
+                title: "Rice Packaging Materials Production",
+                description:
+                  "Factory making bags and containers for the rice industry.",
+                image:
+                  "https://images.unsplash.com/photo-1517724391673-c6c72e2764b8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Education in Embu",
+            items: [
+              {
+                category: "University",
+                title: "Embu University Applied Sciences",
+                description:
+                  "Programs in agriculture, business, health sciences, and technology.",
+                image:
+                  "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "TVET",
+                title: "Irrigation and Water Management Training",
+                description:
+                  "Technical courses in modern irrigation systems and water conservation.",
+                image:
+                  "https://images.unsplash.com/photo-1551817926-728b9d883017?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Secondary",
+                title: "Infrastructure Development in Schools",
+                description:
+                  "Construction of classrooms, laboratories, and dormitories in public schools.",
+                image:
+                  "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Healthcare Services",
+            items: [
+              {
+                category: "Referral",
+                title: "Embu Level 5 Hospital Modernization",
+                description:
+                  "Upgrade with specialized units for oncology, cardiology, and nephrology.",
+                image:
+                  "https://images.unsplash.com/photo-1584982633391-5364405a811c?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Maternal",
+                title: "Safe Motherhood Initiative",
+                description:
+                  "Comprehensive program ensuring all expectant mothers receive quality care.",
+                image:
+                  "https://images.unsplash.com/photo-1576091160550-2173dba99933?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Preventive",
+                title: "Mass Immunization Campaign",
+                description:
+                  "County-wide vaccination program protecting children from preventable diseases.",
+                image:
+                  "https://images.unsplash.com/photo-1579684385137-9759323f494f?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+        ],
+      },
+      // --- KITUI COUNTY ---
       {
         name: "Kitui",
-        description: "Semi-arid but rich in resources.",
-        image: "",
+        description:
+          "Semi-arid county rich in mineral resources, known for honey production and growing renewable energy sector.",
+        image:
+          "https://images.unsplash.com/photo-1578032311404-88f9e8e5c958?w=900&auto=format&fit=crop&q=60",
+        sections: [
+          {
+            title: "Latest News & Updates",
+            items: [],
+          },
+          {
+            title: "Government Services",
+            items: [
+              {
+                category: "Water",
+                title: "Drought Mitigation and Water Harvesting",
+                description:
+                  "Construction of dams, pans, and water tanks for household and livestock use.",
+                image:
+                  "https://images.unsplash.com/photo-1633555513813-f94d0c1e8784?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Energy",
+                title: "Solar Power Rural Electrification",
+                description:
+                  "Distribution of solar home systems to off-grid households across the county.",
+                image:
+                  "https://images.unsplash.com/photo-1534438327276-14e530006263?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Social",
+                title: "Cash Transfer for Vulnerable Groups",
+                description:
+                  "Monthly stipends for elderly, orphans, and people with disabilities.",
+                image:
+                  "https://images.unsplash.com/photo-1521295914565-d064af9235e2?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Business Opportunities",
+            items: [
+              {
+                category: "Mining",
+                title: "Coal and Mineral Exploration",
+                description:
+                  "Investment opportunities in coal mining and processing for energy generation.",
+                image:
+                  "https://images.unsplash.com/photo-1558913926-d98c17b01859?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Beekeeping",
+                title: "Honey Processing and Export",
+                description:
+                  "Facilities for harvesting, processing, and packaging high-quality honey products.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Solar",
+                title: "Solar Farm Development",
+                description:
+                  "Large-scale solar energy projects utilizing abundant sunshine in the region.",
+                image:
+                  "https://images.unsplash.com/photo-1534438327276-14e530006263?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Technology & Innovation",
+            items: [
+              {
+                category: "Water-Tech",
+                title: "Digital Water Monitoring System",
+                description:
+                  "Sensors tracking water levels in dams and boreholes for efficient management.",
+                image:
+                  "https://images.unsplash.com/photo-1510467554580-c1157159d3e8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "FinTech",
+                title: "Mobile Money for Livestock Trading",
+                description:
+                  "Digital payments platform facilitating transactions at livestock markets.",
+                image:
+                  "https://images.unsplash.com/photo-1627885474661-399587115867?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Solar-Tech",
+                title: "Solar Power Distribution Network",
+                description:
+                  "Smart grid technology for managing solar mini-grids in rural areas.",
+                image:
+                  "https://images.unsplash.com/photo-1534438327276-14e530006263?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Manufacturing Sector",
+            items: [
+              {
+                category: "Food",
+                title: "Honey Bottling and Processing Plant",
+                description:
+                  "Modern facility for cleaning, bottling, and branding honey products.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Energy",
+                title: "Solar Panel Assembly Workshop",
+                description:
+                  "Local production of solar energy components and accessories.",
+                image:
+                  "https://images.unsplash.com/photo-1534438327276-14e530006263?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Building",
+                title: "Cement Production from Limestone",
+                description:
+                  "Processing local limestone deposits into cement for construction.",
+                image:
+                  "https://images.unsplash.com/photo-1552588329-873d2a0e28f7?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Education in Kitui",
+            items: [
+              {
+                category: "University",
+                title: "South Eastern Kenya University Programs",
+                description:
+                  "Courses in renewable energy, mining engineering, and environmental science.",
+                image:
+                  "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "TVET",
+                title: "Solar Installation and Maintenance Training",
+                description:
+                  "Technical skills for installing and servicing solar power systems.",
+                image:
+                  "https://images.unsplash.com/photo-1551817926-728b9d883017?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Literacy",
+                title: "Adult Basic Education Program",
+                description:
+                  "Classes for adults to learn reading, writing, and numeracy skills.",
+                image:
+                  "https://images.unsplash.com/photo-1596496461413-546114a2f2dd?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Healthcare Services",
+            items: [
+              {
+                category: "Referral",
+                title: "Kitui County Referral Hospital Expansion",
+                description:
+                  "New wings for specialized treatment and increased bed capacity.",
+                image:
+                  "https://images.unsplash.com/photo-1584982633391-5364405a811c?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Mobile",
+                title: "Outreach Services to Remote Villages",
+                description:
+                  "Medical teams providing healthcare to pastoralist and isolated communities.",
+                image:
+                  "https://images.unsplash.com/photo-1559839914-1cb9d0607996?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Nutrition",
+                title: "Malnutrition Prevention Program",
+                description:
+                  "Supplementary feeding and education for children under five years.",
+                image:
+                  "https://images.unsplash.com/photo-1579684385137-9759323f494f?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+        ],
       },
+      // --- MACHAKOS COUNTY ---
       {
         name: "Machakos",
-        description: "Growing urban and agricultural hub.",
-        image: "",
+        description:
+          "Growing urban and agricultural hub near Nairobi, known for horticulture, livestock, and emerging industrial sector.",
+        image:
+          "https://images.unsplash.com/photo-1584473450220-9f8e6a12b3ed?w=900&auto=format&fit=crop&q=60",
+        sections: [
+          {
+            title: "Latest News & Updates",
+            items: [],
+          },
+          {
+            title: "Government Services",
+            items: [
+              {
+                category: "Urban",
+                title: "Smart City Infrastructure Development",
+                description:
+                  "Implementation of digital systems for traffic, waste, and public services.",
+                image:
+                  "https://images.unsplash.com/photo-1521295914565-d064af9235e2?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Agriculture",
+                title: "Horticulture Extension Services",
+                description:
+                  "Training and support for farmers growing vegetables and fruits for export.",
+                image:
+                  "https://images.unsplash.com/photo-1526628953185-ee8ac968c92a?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Health",
+                title: "County Universal Health Coverage",
+                description:
+                  "Affordable healthcare program covering all Machakos residents.",
+                image:
+                  "https://images.unsplash.com/photo-1579684385137-9759323f494f?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Business Opportunities",
+            items: [
+              {
+                category: "Real Estate",
+                title: "Residential and Commercial Development",
+                description:
+                  "Investment in housing estates and business parks for the growing population.",
+                image:
+                  "https://images.unsplash.com/photo-1563212624-9c5952f46849?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Agribusiness",
+                title: "Cold Storage and Export Logistics",
+                description:
+                  "Facilities for preserving and exporting fresh produce to international markets.",
+                image:
+                  "https://images.unsplash.com/photo-1564344154817-f27376c7c25a?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Tourism",
+                title: "Conference Centers and Hotels",
+                description:
+                  "Development of MICE facilities targeting Nairobi's overflow market.",
+                image:
+                  "https://images.unsplash.com/photo-1599394676643-d34e9e0996f0?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Technology & Innovation",
+            items: [
+              {
+                category: "Tech Hub",
+                title: "Machakos Innovation Center",
+                description:
+                  "Co-working space and incubator for technology startups and entrepreneurs.",
+                image:
+                  "https://images.unsplash.com/photo-1552581234-26160f608093?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Agri-Tech",
+                title: "Farm Management Software Platform",
+                description:
+                  "Digital tools for tracking crops, inputs, and market prices.",
+                image:
+                  "https://images.unsplash.com/photo-1510467554580-c1157159d3e8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "E-Government",
+                title: "Digital County Services Portal",
+                description:
+                  "Online platform for paying rates, obtaining permits, and accessing services.",
+                image:
+                  "https://images.unsplash.com/photo-1521295914565-d064af9235e2?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Manufacturing Sector",
+            items: [
+              {
+                category: "Food",
+                title: "Fruit and Vegetable Processing",
+                description:
+                  "Facility producing juices, dried products, and canned vegetables.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Building",
+                title: "Concrete and Precast Products",
+                description:
+                  "Manufacturing building materials for the booming construction sector.",
+                image:
+                  "https://images.unsplash.com/photo-1552588329-873d2a0e28f7?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Textile",
+                title: "Garment Manufacturing for Export",
+                description:
+                  "Factory producing clothing for international markets under AGOA.",
+                image:
+                  "https://images.unsplash.com/photo-1517724391673-c6c72e2764b8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Education in Machakos",
+            items: [
+              {
+                category: "University",
+                title: "Machakos University Technology Programs",
+                description:
+                  "Degrees in computer science, engineering, and business technology.",
+                image:
+                  "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "TVET",
+                title: "Construction and Building Trades",
+                description:
+                  "Training in masonry, plumbing, electrical work, and carpentry.",
+                image:
+                  "https://images.unsplash.com/photo-1551817926-728b9d883017?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Primary",
+                title: "Digital Learning Resources",
+                description:
+                  "Tablets and e-learning platforms provided to public primary schools.",
+                image:
+                  "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Healthcare Services",
+            items: [
+              {
+                category: "Referral",
+                title: "Machakos Level 5 Hospital Upgrade",
+                description:
+                  "Specialized departments for cancer treatment, kidney care, and cardiology.",
+                image:
+                  "https://images.unsplash.com/photo-1584982633391-5364405a811c?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Emergency",
+                title: "County Ambulance Service Network",
+                description:
+                  "Fleet of ambulances with paramedics for rapid emergency response.",
+                image:
+                  "https://images.unsplash.com/photo-1616434451000-24458f237191?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Preventive",
+                title: "Lifestyle Disease Prevention Campaign",
+                description:
+                  "Screening and awareness for diabetes, hypertension, and obesity.",
+                image:
+                  "https://images.unsplash.com/photo-1579684385137-9759323f494f?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+        ],
       },
-      { name: "Makueni", description: "Known for mango farming.", image: "" },
+      // --- MAKUENI COUNTY ---
+      {
+        name: "Makueni",
+        description:
+          "Known for mango farming, livestock rearing, and pioneering community health programs.",
+        image:
+          "https://images.unsplash.com/photo-1502482393282-e56598e35ef7?w=900&auto=format&fit=crop&q=60",
+        sections: [
+          {
+            title: "Latest News & Updates",
+            items: [],
+          },
+          {
+            title: "Government Services",
+            items: [
+              {
+                category: "Health",
+                title: "Model Community Health System",
+                description:
+                  "Nationally recognized program with community health volunteers in every village.",
+                image:
+                  "https://images.unsplash.com/photo-1559839914-1cb9d0607996?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Water",
+                title: "Sand Dam Construction Program",
+                description:
+                  "Building sand dams to harvest and store water in seasonal rivers.",
+                image:
+                  "https://images.unsplash.com/photo-1633555513813-f94d0c1e8784?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Agriculture",
+                title: "Mango Farmers Cooperative Support",
+                description:
+                  "Training and market linkages for mango growers across the county.",
+                image:
+                  "https://images.unsplash.com/photo-1526628953185-ee8ac968c92a?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Business Opportunities",
+            items: [
+              {
+                category: "Agribusiness",
+                title: "Mango Processing and Export",
+                description:
+                  "Investment in facilities for drying, pulping, and packaging mangoes.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Livestock",
+                title: "Meat Processing and Cold Chain",
+                description:
+                  "Slaughterhouse and refrigeration for beef and goat meat trade.",
+                image:
+                  "https://images.unsplash.com/photo-1559132532-a5e236165e3b?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Tourism",
+                title: "Eco-Tourism Lodges in Chyulu Hills",
+                description:
+                  "Development of sustainable tourism facilities with community partnerships.",
+                image:
+                  "https://images.unsplash.com/photo-1599394676643-d34e9e0996f0?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Technology & Innovation",
+            items: [
+              {
+                category: "Health-Tech",
+                title: "Digital Health Records System",
+                description:
+                  "Electronic patient records accessible across all county health facilities.",
+                image:
+                  "https://images.unsplash.com/photo-1542884784-fa6d7c711a76?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Agri-Tech",
+                title: "Mango Market Price Information",
+                description:
+                  "SMS platform alerting farmers to current market prices and buyers.",
+                image:
+                  "https://images.unsplash.com/photo-1510467554580-c1157159d3e8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Water-Tech",
+                title: "Smart Water Meter System",
+                description:
+                  "Digital monitoring of water usage and automated billing for households.",
+                image:
+                  "https://images.unsplash.com/photo-1534972195531-d756b9bfa9f2?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Manufacturing Sector",
+            items: [
+              {
+                category: "Food",
+                title: "Dried Mango and Fruit Snacks",
+                description:
+                  "Factory producing packaged dried fruits for domestic and export markets.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Leather",
+                title: "Leather Tanning and Goods Production",
+                description:
+                  "Processing hides and skins into shoes, bags, and other products.",
+                image:
+                  "https://images.unsplash.com/photo-1581451000639-c1875c7827e8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Building",
+                title: "Stabilized Soil Blocks Manufacturing",
+                description:
+                  "Eco-friendly building blocks made from compressed earth.",
+                image:
+                  "https://images.unsplash.com/photo-1552588329-873d2a0e28f7?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Education in Makueni",
+            items: [
+              {
+                category: "University",
+                title: "Makueni University Satellite Campus",
+                description:
+                  "Programs in agriculture, public health, and community development.",
+                image:
+                  "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "TVET",
+                title: "Horticulture and Fruit Farming Training",
+                description:
+                  "Technical courses in modern farming, post-harvest handling, and marketing.",
+                image:
+                  "https://images.unsplash.com/photo-1551817926-728b9d883017?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Bursary",
+                title: "Education Fund for Vulnerable Children",
+                description:
+                  "Scholarships ensuring orphans and poor children complete their education.",
+                image:
+                  "https://images.unsplash.com/photo-1596496461413-546114a2f2dd?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Healthcare Services",
+            items: [
+              {
+                category: "Referral",
+                title: "Makueni County Referral Hospital",
+                description:
+                  "Modern facility with specialized departments and telemedicine capabilities.",
+                image:
+                  "https://images.unsplash.com/photo-1584982633391-5364405a811c?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Community",
+                title: "Village Health Workers Program",
+                description:
+                  "Trained volunteers providing basic healthcare and health education.",
+                image:
+                  "https://images.unsplash.com/photo-1559839914-1cb9d0607996?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Insurance",
+                title: "Makueni Care Health Insurance",
+                description:
+                  "County-backed affordable health insurance covering all residents.",
+                image:
+                  "https://images.unsplash.com/photo-1579684385137-9759323f494f?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+        ],
+      },
+
+      // --- NYANDARUA COUNTY ---
       {
         name: "Nyandarua",
-        description: "Dairy farming and agriculture.",
-        image: "",
+        description:
+          "Highest county in Kenya, known for dairy farming, potato cultivation, and cool highland climate.",
+        image:
+          "https://images.unsplash.com/photo-1502482393282-e56598e35ef7?w=900&auto=format&fit=crop&q=60",
+        sections: [
+          {
+            title: "Latest News & Updates",
+            items: [],
+          },
+          {
+            title: "Government Services",
+            items: [
+              {
+                category: "Agriculture",
+                title: "Certified Potato Seed Distribution",
+                description:
+                  "Subsidized disease-free potato seeds to improve yields for farmers.",
+                image:
+                  "https://images.unsplash.com/photo-1526628953185-ee8ac968c92a?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Dairy",
+                title: "Artificial Insemination Services",
+                description:
+                  "Free AI services to upgrade dairy cattle genetics across the county.",
+                image:
+                  "https://images.unsplash.com/photo-1577782559795-c89b88d3d9e0?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Infrastructure",
+                title: "All-Weather Road Construction",
+                description:
+                  "Upgrading farm-to-market roads for year-round agricultural transport.",
+                image:
+                  "https://images.unsplash.com/photo-1563212624-9c5952f46849?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Business Opportunities",
+            items: [
+              {
+                category: "Dairy",
+                title: "Milk Processing and Cheese Production",
+                description:
+                  "Investment in modern dairy plants producing milk, cheese, and butter.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Agribusiness",
+                title: "Potato Cold Storage and Processing",
+                description:
+                  "Facilities for storing, sorting, and processing potatoes into chips and flour.",
+                image:
+                  "https://images.unsplash.com/photo-1564344154817-f27376c7c25a?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Tourism",
+                title: "Highland Eco-Tourism Development",
+                description:
+                  "Mountain lodges and adventure tourism in the Aberdare forests.",
+                image:
+                  "https://images.unsplash.com/photo-1599394676643-d34e9e0996f0?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Technology & Innovation",
+            items: [
+              {
+                category: "Agri-Tech",
+                title: "Dairy Herd Management Software",
+                description:
+                  "Digital platform for tracking cow health, breeding, and milk production.",
+                image:
+                  "https://images.unsplash.com/photo-1510467554580-c1157159d3e8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "FinTech",
+                title: "Mobile Payment for Milk Delivery",
+                description:
+                  "Instant digital payments to farmers at milk collection centers.",
+                image:
+                  "https://images.unsplash.com/photo-1627885474661-399587115867?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Weather",
+                title: "Frost Alert System for Farmers",
+                description:
+                  "SMS warnings when frost is predicted to protect crops.",
+                image:
+                  "https://images.unsplash.com/photo-1510467554580-c1157159d3e8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Manufacturing Sector",
+            items: [
+              {
+                category: "Food",
+                title: "Potato Crisps and Snacks Factory",
+                description:
+                  "Processing potatoes into packaged chips and snacks for national market.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Dairy",
+                title: "Butter and Ghee Production Plant",
+                description:
+                  "Value-added dairy products for premium domestic and export markets.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Energy",
+                title: "Biomass Briquettes from Farm Waste",
+                description:
+                  "Converting agricultural residue into clean cooking fuel.",
+                image:
+                  "https://images.unsplash.com/photo-1534438327276-14e530006263?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Education in Nyandarua",
+            items: [
+              {
+                category: "University",
+                title: "Laikipia University Nyandarua Campus",
+                description:
+                  "Degree programs in agriculture, dairy technology, and business.",
+                image:
+                  "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "TVET",
+                title: "Dairy Science and Technology Training",
+                description:
+                  "Technical courses in milk testing, processing, and quality control.",
+                image:
+                  "https://images.unsplash.com/photo-1551817926-728b9d883017?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Secondary",
+                title: "Boarding School Infrastructure",
+                description:
+                  "Construction of dormitories and dining halls in high-altitude schools.",
+                image:
+                  "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Healthcare Services",
+            items: [
+              {
+                category: "Referral",
+                title: "Nyandarua County Referral Hospital",
+                description:
+                  "Upgraded with modern equipment for surgery, diagnostics, and maternity.",
+                image:
+                  "https://images.unsplash.com/photo-1584982633391-5364405a811c?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Preventive",
+                title: "Hypothermia Prevention in Highlands",
+                description:
+                  "Distribution of warm clothing and blankets to vulnerable populations.",
+                image:
+                  "https://images.unsplash.com/photo-1579684385137-9759323f494f?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Maternal",
+                title: "Mobile Maternity Clinics",
+                description:
+                  "Bringing prenatal care and delivery services to remote highland areas.",
+                image:
+                  "https://images.unsplash.com/photo-1576091160550-2173dba99933?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+        ],
       },
-      { name: "Nyeri", description: "Mt. Kenya and tea/coffee.", image: "" },
-      { name: "Kirinyaga", description: "Rich in rice and coffee.", image: "" },
-      { name: "Murang’a", description: "Agricultural county.", image: "" },
+
+      // --- NYERI COUNTY ---
+      {
+        name: "Nyeri",
+        description:
+          "Home to Mount Kenya and Aberdare National Park. Major tea and coffee producing county with rich Kikuyu heritage.",
+        image:
+          "https://images.unsplash.com/photo-1541829070744-ce3f56282367?w=900&auto=format&fit=crop&q=60",
+        sections: [
+          {
+            title: "Latest News & Updates",
+            items: [],
+          },
+          {
+            title: "Government Services",
+            items: [
+              {
+                category: "Tourism",
+                title: "Mount Kenya Tourism Development",
+                description:
+                  "Investment in climbing infrastructure and eco-tourism facilities.",
+                image:
+                  "https://images.unsplash.com/photo-1599394676643-d34e9e0996f0?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Agriculture",
+                title: "Coffee Cherry Fund",
+                description:
+                  "Financial support ensuring farmers receive fair prices for their coffee.",
+                image:
+                  "https://images.unsplash.com/photo-1526628953185-ee8ac968c92a?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Water",
+                title: "Spring Protection and Piping",
+                description:
+                  "Securing water sources and installing distribution systems.",
+                image:
+                  "https://images.unsplash.com/photo-1633555513813-f94d0c1e8784?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Business Opportunities",
+            items: [
+              {
+                category: "Coffee",
+                title: "Specialty Coffee Roasting and Cafe Chains",
+                description:
+                  "Investment in high-end coffee processing and retail outlets.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Tourism",
+                title: "Mountain Lodges and Climbing Services",
+                description:
+                  "Development of accommodation and guide services for Mount Kenya.",
+                image:
+                  "https://images.unsplash.com/photo-1599394676643-d34e9e0996f0?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Real Estate",
+                title: "Gated Community Development",
+                description:
+                  "Residential estates targeting Nairobi commuters and retirees.",
+                image:
+                  "https://images.unsplash.com/photo-1563212624-9c5952f46849?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Technology & Innovation",
+            items: [
+              {
+                category: "Agri-Tech",
+                title: "Coffee Quality Traceability System",
+                description:
+                  "Blockchain platform tracking coffee from farm to international buyer.",
+                image:
+                  "https://images.unsplash.com/photo-1510467554580-c1157159d3e8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Tourism-Tech",
+                title: "Mount Kenya Climbing App",
+                description:
+                  "Digital platform for booking guides, porters, and mountain huts.",
+                image:
+                  "https://images.unsplash.com/photo-1534972195531-d756b9bfa9f2?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "FinTech",
+                title: "Digital Cooperative Banking",
+                description:
+                  "Mobile platforms for savings and loans management in cooperatives.",
+                image:
+                  "https://images.unsplash.com/photo-1627885474661-399587115867?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Manufacturing Sector",
+            items: [
+              {
+                category: "Beverages",
+                title: "Bottled Spring Water Production",
+                description:
+                  "Utilizing pristine Mount Kenya water for bottled water business.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Tea",
+                title: "Orthodox and Green Tea Processing",
+                description:
+                  "Specialty tea factory producing premium varieties for export.",
+                image:
+                  "https://images.unsplash.com/photo-1517724391673-c6c72e2764b8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Timber",
+                title: "Sustainable Timber Products",
+                description:
+                  "Processing wood from plantation forests into furniture and construction materials.",
+                image:
+                  "https://images.unsplash.com/photo-1552588329-873d2a0e28f7?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Education in Nyeri",
+            items: [
+              {
+                category: "University",
+                title: "Dedan Kimathi University Technology Programs",
+                description:
+                  "Engineering, technology, and applied sciences degree courses.",
+                image:
+                  "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "TVET",
+                title: "Tourism and Hospitality Training",
+                description:
+                  "Preparing youth for careers in hotels, lodges, and tour operations.",
+                image:
+                  "https://images.unsplash.com/photo-1551817926-728b9d883017?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Heritage",
+                title: "Cultural Centers and Museums",
+                description:
+                  "Educational facilities preserving and showcasing Kikuyu history and culture.",
+                image:
+                  "https://images.unsplash.com/photo-1565342371912-f08915152865?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Healthcare Services",
+            items: [
+              {
+                category: "Referral",
+                title: "Nyeri County Referral Hospital",
+                description:
+                  "Modern facility with specialized units and medical training programs.",
+                image:
+                  "https://images.unsplash.com/photo-1584982633391-5364405a811c?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Cancer",
+                title: "Cancer Screening and Treatment Center",
+                description:
+                  "Regional facility offering comprehensive oncology services.",
+                image:
+                  "https://images.unsplash.com/photo-1584982633391-5364405a811c?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Elderly",
+                title: "Geriatric Care Program",
+                description:
+                  "Specialized healthcare services for the aging population.",
+                image:
+                  "https://images.unsplash.com/photo-1579684385137-9759323f494f?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+        ],
+      },
+      // --- KIRINYAGA COUNTY ---
+      {
+        name: "Kirinyaga",
+        description:
+          "Rich in rice and coffee farming, home to Mount Kenya's southern slopes and the Mwea irrigation scheme.",
+        image:
+          "https://images.unsplash.com/photo-1502482393282-e56598e35ef7?w=900&auto=format&fit=crop&q=60",
+        sections: [
+          {
+            title: "Latest News & Updates",
+            items: [],
+          },
+          {
+            title: "Government Services",
+            items: [
+              {
+                category: "Agriculture",
+                title: "Mwea Rice Irrigation Expansion",
+                description:
+                  "Investment in modern irrigation infrastructure to increase rice production.",
+                image:
+                  "https://images.unsplash.com/photo-1526628953185-ee8ac968c92a?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Water",
+                title: "Clean Water for All Initiative",
+                description:
+                  "Piped water connections to households reducing waterborne diseases.",
+                image:
+                  "https://images.unsplash.com/photo-1633555513813-f94d0c1e8784?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Education",
+                title: "Free Day Secondary Education",
+                description:
+                  "County support eliminating school fees for day scholars in public schools.",
+                image:
+                  "https://images.unsplash.com/photo-1596496461413-546114a2f2dd?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Business Opportunities",
+            items: [
+              {
+                category: "Agribusiness",
+                title: "Rice Milling and Branding",
+                description:
+                  "Modern mills producing premium Mwea rice for national and export markets.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Coffee",
+                title: "Specialty Coffee Processing and Export",
+                description:
+                  "Investment in wet and dry mills producing high-quality coffee beans.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Tourism",
+                title: "Mount Kenya Southern Circuit Development",
+                description:
+                  "Eco-lodges and climbing routes on the less-explored southern slopes.",
+                image:
+                  "https://images.unsplash.com/photo-1599394676643-d34e9e0996f0?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Technology & Innovation",
+            items: [
+              {
+                category: "Agri-Tech",
+                title: "Smart Irrigation Management",
+                description:
+                  "IoT sensors optimizing water use in rice paddies for maximum yield.",
+                image:
+                  "https://images.unsplash.com/photo-1510467554580-c1157159d3e8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "FinTech",
+                title: "Digital Payment for Farm Produce",
+                description:
+                  "Mobile money integration at rice buying centers for instant farmer payments.",
+                image:
+                  "https://images.unsplash.com/photo-1627885474661-399587115867?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "E-Commerce",
+                title: "Online Rice and Coffee Marketplace",
+                description:
+                  "Platform connecting Kirinyaga farmers directly with wholesale buyers.",
+                image:
+                  "https://images.unsplash.com/photo-1556742502-ec7c9a6331a1?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Manufacturing Sector",
+            items: [
+              {
+                category: "Food",
+                title: "Rice Flour and Noodles Production",
+                description:
+                  "Value-addition facility producing rice-based food products.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Packaging",
+                title: "Agricultural Packaging Materials",
+                description:
+                  "Factory producing bags and containers for rice and coffee packaging.",
+                image:
+                  "https://images.unsplash.com/photo-1517724391673-c6c72e2764b8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Dairy",
+                title: "Milk Processing Plant",
+                description:
+                  "Modern facility producing pasteurized milk, yoghurt, and cream.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Education in Kirinyaga",
+            items: [
+              {
+                category: "University",
+                title: "Kirinyaga University Agriculture Programs",
+                description:
+                  "Specialized courses in rice farming, irrigation, and agricultural economics.",
+                image:
+                  "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "TVET",
+                title: "Irrigation Technology Training",
+                description:
+                  "Technical skills in designing, installing, and maintaining irrigation systems.",
+                image:
+                  "https://images.unsplash.com/photo-1551817926-728b9d883017?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Primary",
+                title: "School Infrastructure Upgrade",
+                description:
+                  "Construction of modern classrooms and computer labs in primary schools.",
+                image:
+                  "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Healthcare Services",
+            items: [
+              {
+                category: "Referral",
+                title: "Kerugoya County Referral Hospital",
+                description:
+                  "Upgraded facility with specialized surgery, ICU, and maternity departments.",
+                image:
+                  "https://images.unsplash.com/photo-1584982633391-5364405a811c?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Preventive",
+                title: "Diabetes and Hypertension Screening",
+                description:
+                  "Free health camps for early detection of lifestyle diseases.",
+                image:
+                  "https://images.unsplash.com/photo-1579684385137-9759323f494f?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Maternal",
+                title: "Maternal Health Voucher Program",
+                description:
+                  "Free vouchers covering prenatal care, delivery, and postnatal services.",
+                image:
+                  "https://images.unsplash.com/photo-1576091160550-2173dba99933?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+        ],
+      },
+
+      // --- MURANG'A COUNTY ---
+      {
+        name: "Murang'a",
+        description:
+          "Agricultural county known for tea, coffee, and dairy farming. Rich in Kikuyu culture and history.",
+        image:
+          "https://images.unsplash.com/photo-1541829070744-ce3f56282367?w=900&auto=format&fit=crop&q=60",
+        sections: [
+          {
+            title: "Latest News & Updates",
+            items: [],
+          },
+          {
+            title: "Government Services",
+            items: [
+              {
+                category: "Agriculture",
+                title: "Coffee Cherry Advance Payment",
+                description:
+                  "County guarantees ensuring farmers receive payment within 60 days of delivery.",
+                image:
+                  "https://images.unsplash.com/photo-1526628953185-ee8ac968c92a?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Infrastructure",
+                title: "Tarmacking of Rural Roads",
+                description:
+                  "Major road improvement program connecting farms to markets.",
+                image:
+                  "https://images.unsplash.com/photo-1563212624-9c5952f46849?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Youth",
+                title: "Youth Empowerment Fund",
+                description:
+                  "Grants and loans for young entrepreneurs starting businesses.",
+                image:
+                  "https://images.unsplash.com/photo-1521295914565-d064af9235e2?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Business Opportunities",
+            items: [
+              {
+                category: "Agribusiness",
+                title: "Macadamia Nut Processing Plant",
+                description:
+                  "Investment in facilities for cracking, sorting, and packaging macadamia.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Dairy",
+                title: "Yoghurt and Cheese Manufacturing",
+                description:
+                  "Value-added dairy products for urban and export markets.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Tourism",
+                title: "Cultural Heritage Tourism Sites",
+                description:
+                  "Development of historical sites and museums celebrating Murang'a's role in independence.",
+                image:
+                  "https://images.unsplash.com/photo-1599394676643-d34e9e0996f0?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Technology & Innovation",
+            items: [
+              {
+                category: "Agri-Tech",
+                title: "Coffee Quality Testing Lab",
+                description:
+                  "Digital systems for assessing coffee grade and cupping scores.",
+                image:
+                  "https://images.unsplash.com/photo-1510467554580-c1157159d3e8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "FinTech",
+                title: "Cooperative Digital Lending Platform",
+                description:
+                  "Mobile app offering instant loans to cooperative members.",
+                image:
+                  "https://images.unsplash.com/photo-1627885474661-399587115867?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Education-Tech",
+                title: "Digital Learning Tablets for Schools",
+                description:
+                  "Distribution of tablets with offline educational content to primary schools.",
+                image:
+                  "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Manufacturing Sector",
+            items: [
+              {
+                category: "Beverages",
+                title: "Fruit Wine and Juice Production",
+                description:
+                  "Processing local fruits into wine, juice, and concentrates.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Tea",
+                title: "Green Tea Processing Facility",
+                description:
+                  "Specialty tea factory producing green and white tea for health-conscious markets.",
+                image:
+                  "https://images.unsplash.com/photo-1517724391673-c6c72e2764b8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Building",
+                title: "Stone Quarrying and Processing",
+                description:
+                  "Extraction and cutting of building stones for construction industry.",
+                image:
+                  "https://images.unsplash.com/photo-1552588329-873d2a0e28f7?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Education in Murang'a",
+            items: [
+              {
+                category: "University",
+                title: "Murang'a University of Technology",
+                description:
+                  "Programs in engineering, computer science, and business technology.",
+                image:
+                  "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "TVET",
+                title: "Agribusiness Management Training",
+                description:
+                  "Courses in farm business, cooperative leadership, and agricultural marketing.",
+                image:
+                  "https://images.unsplash.com/photo-1551817926-728b9d883017?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Bursary",
+                title: "County Education Support Fund",
+                description:
+                  "Scholarships for bright students from disadvantaged backgrounds.",
+                image:
+                  "https://images.unsplash.com/photo-1596496461413-546114a2f2dd?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Healthcare Services",
+            items: [
+              {
+                category: "Referral",
+                title: "Murang'a Level 5 Hospital Upgrade",
+                description:
+                  "Modernization with new theatres, ICU, and diagnostic equipment.",
+                image:
+                  "https://images.unsplash.com/photo-1584982633391-5364405a811c?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Community",
+                title: "Village Health Teams",
+                description:
+                  "Trained volunteers providing health education and basic care in villages.",
+                image:
+                  "https://images.unsplash.com/photo-1559839914-1cb9d0607996?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Insurance",
+                title: "County Health Insurance Scheme",
+                description:
+                  "Affordable coverage ensuring access to quality healthcare for all residents.",
+                image:
+                  "https://images.unsplash.com/photo-1579684385137-9759323f494f?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+        ],
+      },
+
+      // --- KIAMBU COUNTY ---
       {
         name: "Kiambu",
-        description: "Close to Nairobi, industry and farming.",
-        image: "",
+        description:
+          "Close to Nairobi, rapidly urbanizing county with industry, commercial farming, and major coffee production.",
+        image:
+          "https://images.unsplash.com/photo-1584473450220-9f8e6a12b3ed?w=900&auto=format&fit=crop&q=60",
+        sections: [
+          {
+            title: "Latest News & Updates",
+            items: [],
+          },
+          {
+            title: "Government Services",
+            items: [
+              {
+                category: "Urban",
+                title: "Integrated Urban Development Plan",
+                description:
+                  "Smart city initiatives for Thika, Ruiru, and Kikuyu towns.",
+                image:
+                  "https://images.unsplash.com/photo-1521295914565-d064af9235e2?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Transport",
+                title: "Commuter Rail Service Expansion",
+                description:
+                  "Improved rail connections between Kiambu towns and Nairobi CBD.",
+                image:
+                  "https://images.unsplash.com/photo-1564344154817-f27376c7c25a?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Environment",
+                title: "Tree Planting and Forest Conservation",
+                description:
+                  "County-wide reforestation program to restore degraded areas.",
+                image:
+                  "https://images.unsplash.com/photo-1511497584788-876760111969?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Business Opportunities",
+            items: [
+              {
+                category: "Real Estate",
+                title: "Mixed-Use Development Projects",
+                description:
+                  "Investment in residential, commercial, and industrial properties.",
+                image:
+                  "https://images.unsplash.com/photo-1563212624-9c5952f46849?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Manufacturing",
+                title: "Industrial Park Development",
+                description:
+                  "Special economic zones offering tax incentives for manufacturers.",
+                image:
+                  "https://images.unsplash.com/photo-1541829070744-ce3f56282367?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Agribusiness",
+                title: "Horticulture Export Logistics",
+                description:
+                  "Cold storage and freight services for flower and vegetable exporters.",
+                image:
+                  "https://images.unsplash.com/photo-1564344154817-f27376c7c25a?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Technology & Innovation",
+            items: [
+              {
+                category: "Tech Hub",
+                title: "Thika Innovation Center",
+                description:
+                  "Co-working space and startup incubator for technology entrepreneurs.",
+                image:
+                  "https://images.unsplash.com/photo-1552581234-26160f608093?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Smart City",
+                title: "Digital Traffic Management System",
+                description:
+                  "AI-powered traffic lights and monitoring for congestion reduction.",
+                image:
+                  "https://images.unsplash.com/photo-1534972195531-d756b9bfa9f2?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "E-Government",
+                title: "Online County Services Portal",
+                description:
+                  "Digital platform for business permits, land rates, and approvals.",
+                image:
+                  "https://images.unsplash.com/photo-1521295914565-d064af9235e2?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Manufacturing Sector",
+            items: [
+              {
+                category: "Food",
+                title: "Coffee Roasting and Packaging",
+                description:
+                  "Modern facilities producing branded coffee for domestic and export markets.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Pharmaceuticals",
+                title: "Generic Drug Manufacturing",
+                description:
+                  "Production of affordable essential medicines for the region.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Automotive",
+                title: "Vehicle Assembly and Parts Production",
+                description:
+                  "Assembly plants and component manufacturing for automotive industry.",
+                image:
+                  "https://images.unsplash.com/photo-1541829070744-ce3f56282367?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Education in Kiambu",
+            items: [
+              {
+                category: "University",
+                title: "Jomo Kenyatta University Expansion",
+                description:
+                  "New programs in engineering, agriculture, and health sciences.",
+                image:
+                  "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "TVET",
+                title: "Industrial Skills Training Centers",
+                description:
+                  "Technical education in manufacturing, electronics, and automotive technology.",
+                image:
+                  "https://images.unsplash.com/photo-1551817926-728b9d883017?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Secondary",
+                title: "STEM Excellence Program",
+                description:
+                  "Equipping schools with laboratories and technology for science education.",
+                image:
+                  "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Healthcare Services",
+            items: [
+              {
+                category: "Referral",
+                title: "Kiambu Level 5 Hospital",
+                description:
+                  "Modern facility with specialized departments serving the entire county.",
+                image:
+                  "https://images.unsplash.com/photo-1584982633391-5364405a811c?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Specialized",
+                title: "Thika Level 5 Hospital Cancer Unit",
+                description:
+                  "Chemotherapy and radiotherapy services for cancer patients.",
+                image:
+                  "https://images.unsplash.com/photo-1584982633391-5364405a811c?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Emergency",
+                title: "County Emergency Response System",
+                description:
+                  "Integrated ambulance service with rapid response teams.",
+                image:
+                  "https://images.unsplash.com/photo-1616434451000-24458f237191?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+        ],
       },
+
+      // --- LAIKIPIA COUNTY (Moving from Rift Valley to Mountain) ---
       {
         name: "Laikipia",
-        description: "Wildlife and conservancies.",
-        image: "",
+        description:
+          "Famous for wildlife conservancies, high-end tourism, ranching, and the presence of Mt. Kenya's western slopes.",
+        image:
+          "https://images.unsplash.com/photo-1687461312374-46e4799052c8?w=900&auto=format&fit=crop&q=60",
+        sections: [
+          {
+            title: "Latest News & Updates",
+            items: [],
+          },
+          {
+            title: "Government Services",
+            items: [
+              {
+                category: "Water",
+                title: "Nanyuki River Water Management Authority",
+                description:
+                  "Regulating water use and resolving conflicts between farmers and urban users.",
+                image:
+                  "https://images.unsplash.com/photo-1633555513813-f94d0c1e8784?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Land",
+                title: "Subsidized Fencing Program",
+                description:
+                  "Support for farmers to secure land and prevent wildlife intrusion.",
+                image:
+                  "https://images.unsplash.com/photo-1521295914565-d064af9235e2?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Health",
+                title: "Emergency Air Evacuation Partnership",
+                description:
+                  "Air ambulance services for rapid medical evacuation from remote areas.",
+                image:
+                  "https://images.unsplash.com/photo-1616434451000-24458f237191?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Business Opportunities",
+            items: [
+              {
+                category: "Tourism",
+                title: "Boutique Eco-Lodges near Ol Pejeta",
+                description:
+                  "Investment in exclusive tourism experiences focused on conservation.",
+                image:
+                  "https://images.unsplash.com/photo-1599394676643-d34e9e0996f0?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Agribusiness",
+                title: "Beef and Mutton Processing",
+                description:
+                  "Facility processing high-quality ranch meat for Nairobi and export markets.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Renewables",
+                title: "Solar and Hydropower Mini-Grids",
+                description:
+                  "Private sector development of localized power grids for conservancies.",
+                image:
+                  "https://images.unsplash.com/photo-1534438327276-14e530006263?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Technology & Innovation",
+            items: [
+              {
+                category: "Conservation",
+                title: "Digital Ranger Patrol Monitoring",
+                description:
+                  "GPS and mobile apps tracking ranger movements for improved security.",
+                image:
+                  "https://images.unsplash.com/photo-1510467554580-c1157159d3e8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Agri-Tech",
+                title: "Precision Ranching Systems",
+                description:
+                  "Smart tags and cameras for efficient livestock management.",
+                image:
+                  "https://images.unsplash.com/photo-1534972195531-d756b9bfa9f2?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Tech Hub",
+                title: "Nanyuki Tourism Tech Center",
+                description:
+                  "Supporting startups developing digital tools for wildlife tourism.",
+                image:
+                  "https://images.unsplash.com/photo-1552581234-26160f608093?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Manufacturing Sector",
+            items: [
+              {
+                category: "Apparel",
+                title: "Ranger and Safari Uniform Production",
+                description:
+                  "Factory producing durable gear for conservancy staff and tourists.",
+                image:
+                  "https://images.unsplash.com/photo-1517724391673-c6c72e2764b8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Veterinary",
+                title: "Animal Health Products Manufacturing",
+                description:
+                  "Plant producing medicines and supplements for ranching and dairy farms.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Building",
+                title: "Sustainable Timber Processing",
+                description:
+                  "Mills producing quality timber adhering to environmental standards.",
+                image:
+                  "https://images.unsplash.com/photo-1552588329-873d2a0e28f7?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Education in Laikipia",
+            items: [
+              {
+                category: "University",
+                title: "Laikipia University Conservation Programs",
+                description:
+                  "Degrees in wildlife management, tourism, and environmental science.",
+                image:
+                  "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "TVET",
+                title: "Game Ranger and Field Guide Academy",
+                description:
+                  "Professional training for conservancy and tourism employment.",
+                image:
+                  "https://images.unsplash.com/photo-1551817926-728b9d883017?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Skills",
+                title: "Fire Safety and Disaster Management",
+                description:
+                  "Mandatory training for ranch and lodge staff on wildfire management.",
+                image:
+                  "https://images.unsplash.com/photo-1541829070744-ce3f56282367?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Healthcare Services",
+            items: [
+              {
+                category: "Referral",
+                title: "Nanyuki County Referral Hospital",
+                description:
+                  "Specialized trauma and burns units supporting military and tourism sectors.",
+                image:
+                  "https://images.unsplash.com/photo-1584982633391-5364405a811c?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Outreach",
+                title: "Health Camps for Conservancy Communities",
+                description:
+                  "Medical teams visiting communities near wildlife areas for essential care.",
+                image:
+                  "https://images.unsplash.com/photo-1559839914-1cb9d0607996?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Preventive",
+                title: "Zoonotic Disease Control",
+                description:
+                  "Collaborative program managing diseases transmitted from livestock and wildlife.",
+                image:
+                  "https://images.unsplash.com/photo-1579684385137-9759323f494f?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+        ],
       },
     ],
   },
@@ -4705,34 +8776,1141 @@ export const RegionsCardData = [
     description:
       "Kenya's renowned coastline, featuring pristine beaches, historical Swahili towns, and marine life. A tropical paradise perfect for relaxation and adventure.",
     descriptionLong:
-      "The Coast Region is a gateway to Kenya’s cultural and historical heritage, marked by centuries of Swahili civilization. With turquoise waters, coral reefs, and sandy beaches, it is a global tourist destination. Beyond tourism, it serves as an economic hub due to the Port of Mombasa, which connects Kenya to international trade.",
+      "The Coast Region is a gateway to Kenya's cultural and historical heritage, marked by centuries of Swahili civilization. With turquoise waters, coral reefs, and sandy beaches, it is a global tourist destination. Beyond tourism, it serves as an economic hub due to the Port of Mombasa, which connects Kenya to international trade.",
     image: CoastRegionImage,
     counties: [
+      // --- MOMBASA COUNTY ---
       {
         name: "Mombasa",
-        description: "Kenya’s main port and tourist hub.",
-        image: "",
+        description:
+          "Kenya's main port and second-largest city. Major tourist destination with historical sites, beaches, and vibrant coastal culture.",
+        image:
+          "https://images.unsplash.com/photo-1590074072933-1d0eb88b8b5b?w=900&auto=format&fit=crop&q=60",
+        sections: [
+          {
+            title: "Latest News & Updates",
+            items: [],
+          },
+          {
+            title: "Government Services",
+            items: [
+              {
+                category: "Port",
+                title: "Port of Mombasa Modernization",
+                description:
+                  "Expansion of berths and digitization of cargo handling systems for efficiency.",
+                image:
+                  "https://images.unsplash.com/photo-1564344154817-f27376c7c25a?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Urban",
+                title: "Mombasa Smart City Initiative",
+                description:
+                  "Digital systems for traffic management, waste collection, and public services.",
+                image:
+                  "https://images.unsplash.com/photo-1521295914565-d064af9235e2?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Tourism",
+                title: "Old Town Heritage Conservation",
+                description:
+                  "Restoration and preservation of historic Swahili buildings and monuments.",
+                image:
+                  "https://images.unsplash.com/photo-1599394676643-d34e9e0996f0?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Business Opportunities",
+            items: [
+              {
+                category: "Hospitality",
+                title: "Beachfront Hotel and Resort Development",
+                description:
+                  "Investment in luxury accommodation along pristine coastal beaches.",
+                image:
+                  "https://images.unsplash.com/photo-1599394676643-d34e9e0996f0?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Logistics",
+                title: "Warehousing and Freight Forwarding",
+                description:
+                  "Storage and distribution services supporting port operations.",
+                image:
+                  "https://images.unsplash.com/photo-1564344154817-f27376c7c25a?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Real Estate",
+                title: "Mixed-Use Waterfront Development",
+                description:
+                  "Residential, commercial, and entertainment complexes along the coastline.",
+                image:
+                  "https://images.unsplash.com/photo-1563212624-9c5952f46849?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Technology & Innovation",
+            items: [
+              {
+                category: "Port-Tech",
+                title: "Digital Cargo Tracking System",
+                description:
+                  "Real-time monitoring of containers from ship to final destination.",
+                image:
+                  "https://images.unsplash.com/photo-1534972195531-d756b9bfa9f2?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Tourism-Tech",
+                title: "Online Tourism Booking Platform",
+                description:
+                  "Integrated system for hotels, tours, and attractions across Mombasa.",
+                image:
+                  "https://images.unsplash.com/photo-1556742502-ec7c9a6331a1?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "FinTech",
+                title: "Digital Payment for Public Transport",
+                description:
+                  "Cashless payment system for matatus, buses, and ferries.",
+                image:
+                  "https://images.unsplash.com/photo-1627885474661-399587115867?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Manufacturing Sector",
+            items: [
+              {
+                category: "Food",
+                title: "Seafood Processing and Export",
+                description:
+                  "Modern facilities for cleaning, freezing, and packaging fish products.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Oil",
+                title: "Petroleum Refinery Operations",
+                description:
+                  "Processing crude oil into fuel and other petroleum products.",
+                image:
+                  "https://images.unsplash.com/photo-1541829070744-ce3f56282367?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Building",
+                title: "Cement and Construction Materials",
+                description:
+                  "Manufacturing cement, steel, and other building supplies.",
+                image:
+                  "https://images.unsplash.com/photo-1552588329-873d2a0e28f7?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Education in Mombasa",
+            items: [
+              {
+                category: "University",
+                title: "Technical University of Mombasa Programs",
+                description:
+                  "Engineering, maritime studies, and business administration degrees.",
+                image:
+                  "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "TVET",
+                title: "Maritime and Port Management Training",
+                description:
+                  "Technical courses in shipping, cargo handling, and port operations.",
+                image:
+                  "https://images.unsplash.com/photo-1551817926-728b9d883017?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Language",
+                title: "Swahili Language and Culture Programs",
+                description:
+                  "Courses preserving and promoting Swahili heritage for tourism and education.",
+                image:
+                  "https://images.unsplash.com/photo-1565342371912-f08915152865?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Healthcare Services",
+            items: [
+              {
+                category: "Referral",
+                title: "Coast General Teaching and Referral Hospital",
+                description:
+                  "Regional hospital with specialized departments and medical training.",
+                image:
+                  "https://images.unsplash.com/photo-1584982633391-5364405a811c?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Specialized",
+                title: "Aga Khan Hospital Mombasa",
+                description:
+                  "Private facility offering advanced medical care and diagnostic services.",
+                image:
+                  "https://images.unsplash.com/photo-1584982633391-5364405a811c?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Emergency",
+                title: "County Ambulance Network",
+                description:
+                  "24/7 emergency response service covering the entire county.",
+                image:
+                  "https://images.unsplash.com/photo-1616434451000-24458f237191?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+        ],
       },
+
+      // --- KWALE COUNTY ---
       {
         name: "Kwale",
-        description: "Diani Beach and coastal tourism.",
-        image: "",
+        description:
+          "Home to Diani Beach, one of Africa's best beaches. Known for tourism, cashew nut farming, and emerging mineral sector.",
+        image:
+          "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=900&auto=format&fit=crop&q=60",
+        sections: [
+          {
+            title: "Latest News & Updates",
+            items: [],
+          },
+          {
+            title: "Government Services",
+            items: [
+              {
+                category: "Agriculture",
+                title: "Cashew Nut Farming Support",
+                description:
+                  "Distribution of improved seedlings and training on modern farming methods.",
+                image:
+                  "https://images.unsplash.com/photo-1526628953185-ee8ac968c92a?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Mining",
+                title: "Mineral Exploration and Licensing",
+                description:
+                  "Regulation of titanium and rare earth mineral extraction.",
+                image:
+                  "https://images.unsplash.com/photo-1558913926-d98c17b01859?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Water",
+                title: "Borehole Drilling for Rural Areas",
+                description:
+                  "Providing clean water access to communities away from the coast.",
+                image:
+                  "https://images.unsplash.com/photo-1633555513813-f94d0c1e8784?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Business Opportunities",
+            items: [
+              {
+                category: "Tourism",
+                title: "Luxury Beach Resorts and Villas",
+                description:
+                  "Investment in high-end accommodation along Diani and Tiwi beaches.",
+                image:
+                  "https://images.unsplash.com/photo-1599394676643-d34e9e0996f0?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Agribusiness",
+                title: "Cashew Nut Processing and Export",
+                description:
+                  "Facilities for roasting, packaging, and exporting cashew products.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Marine",
+                title: "Diving and Water Sports Centers",
+                description:
+                  "Development of diving schools, snorkeling, and kite-surfing operations.",
+                image:
+                  "https://images.unsplash.com/photo-1599394676643-d34e9e0996f0?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Technology & Innovation",
+            items: [
+              {
+                category: "Tourism-Tech",
+                title: "Beach Resort Management Software",
+                description:
+                  "Digital systems for bookings, customer management, and operations.",
+                image:
+                  "https://images.unsplash.com/photo-1534972195531-d756b9bfa9f2?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Agri-Tech",
+                title: "Cashew Disease Detection App",
+                description:
+                  "Mobile tool helping farmers identify and treat crop diseases.",
+                image:
+                  "https://images.unsplash.com/photo-1510467554580-c1157159d3e8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "FinTech",
+                title: "Tourist Digital Payment Solutions",
+                description:
+                  "Cashless payment systems for hotels, restaurants, and tour operators.",
+                image:
+                  "https://images.unsplash.com/photo-1627885474661-399587115867?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Manufacturing Sector",
+            items: [
+              {
+                category: "Food",
+                title: "Coconut Oil and Products Processing",
+                description:
+                  "Extracting oil and producing coconut-based cosmetics and food items.",
+                image:
+                  "https://images.unlash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Mining",
+                title: "Mineral Processing Plant",
+                description:
+                  "Value-addition to titanium and rare earth minerals before export.",
+                image:
+                  "https://images.unsplash.com/photo-1558913926-d98c17b01859?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Handicrafts",
+                title: "Coastal Souvenir Production",
+                description:
+                  "Manufacturing wooden carvings, jewelry, and beach accessories for tourists.",
+                image:
+                  "https://images.unsplash.com/photo-1517724391673-c6c72e2764b8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Education in Kwale",
+            items: [
+              {
+                category: "University",
+                title: "Pwani University Branch Campus",
+                description:
+                  "Programs in tourism, marine science, and environmental studies.",
+                image:
+                  "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "TVET",
+                title: "Hospitality and Tour Guiding Training",
+                description:
+                  "Technical courses preparing youth for careers in the tourism industry.",
+                image:
+                  "https://images.unsplash.com/photo-1551817926-728b9d883017?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Girls",
+                title: "Girls' Education Support Program",
+                description:
+                  "Scholarships and mentorship keeping girls in school in marginalized areas.",
+                image:
+                  "https://images.unsplash.com/photo-1596496461413-546114a2f2dd?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Healthcare Services",
+            items: [
+              {
+                category: "Referral",
+                title: "Msambweni County Referral Hospital",
+                description:
+                  "Upgraded facility serving the entire county with specialized care.",
+                image:
+                  "https://images.unsplash.com/photo-1584982633391-5364405a811c?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Tropical",
+                title: "Malaria and Waterborne Disease Control",
+                description:
+                  "Campaigns targeting diseases prevalent in coastal environments.",
+                image:
+                  "https://images.unsplash.com/photo-1579684385137-9759323f494f?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Outreach",
+                title: "Mobile Clinics for Remote Villages",
+                description:
+                  "Medical teams providing healthcare to underserved inland communities.",
+                image:
+                  "https://images.unsplash.com/photo-1559839914-1cb9d0607996?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+        ],
       },
+
+      // --- KILIFI COUNTY ---
       {
         name: "Kilifi",
-        description: "Rich in culture and tourism.",
-        image: "",
+        description:
+          "Rich in culture, history, and tourism. Famous for Watamu Marine Park, Gedi Ruins, and vibrant beach tourism.",
+        image:
+          "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=900&auto=format&fit=crop&q=60",
+        sections: [
+          {
+            title: "Latest News & Updates",
+            items: [],
+          },
+          {
+            title: "Government Services",
+            items: [
+              {
+                category: "Tourism",
+                title: "Marine Conservation and Tourism Development",
+                description:
+                  "Protection of coral reefs and promotion of eco-tourism in marine parks.",
+                image:
+                  "https://images.unsplash.com/photo-1599394676643-d34e9e0996f0?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Agriculture",
+                title: "Coconut Farming Revival Program",
+                description:
+                  "Distribution of disease-resistant seedlings and training for farmers.",
+                image:
+                  "https://images.unsplash.com/photo-1526628953185-ee8ac968c92a?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Infrastructure",
+                title: "Rural Electrification via Solar",
+                description:
+                  "Installing solar power systems in off-grid villages across the county.",
+                image:
+                  "https://images.unsplash.com/photo-1534438327276-14e530006263?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Business Opportunities",
+            items: [
+              {
+                category: "Tourism",
+                title: "Beach Resort and Spa Development",
+                description:
+                  "Investment in luxury and mid-range accommodation along Watamu and Malindi.",
+                image:
+                  "https://images.unsplash.com/photo-1599394676643-d34e9e0996f0?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Marine",
+                title: "Deep-Sea Fishing Charter Services",
+                description:
+                  "Sport fishing operations targeting international tourists.",
+                image:
+                  "https://images.unsplash.com/photo-1582236966601-382946c98694?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Real Estate",
+                title: "Holiday Homes and Villas",
+                description:
+                  "Development of residential properties for vacation rentals and retirees.",
+                image:
+                  "https://images.unsplash.com/photo-1563212624-9c5952f46849?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Technology & Innovation",
+            items: [
+              {
+                category: "Marine-Tech",
+                title: "Coral Reef Monitoring System",
+                description:
+                  "Digital tracking of reef health and marine biodiversity.",
+                image:
+                  "https://images.unsplash.com/photo-1510467554580-c1157159d3e8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Tourism-Tech",
+                title: "Virtual Tourism Experience Platform",
+                description:
+                  "360-degree tours of beaches, ruins, and attractions for online marketing.",
+                image:
+                  "https://images.unsplash.com/photo-1534972195531-d756b9bfa9f2?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Agri-Tech",
+                title: "Coconut Market Price Information",
+                description:
+                  "SMS service alerting farmers to current coconut prices at markets.",
+                image:
+                  "https://images.unsplash.com/photo-1510467554580-c1157159d3e8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Manufacturing Sector",
+            items: [
+              {
+                category: "Food",
+                title: "Fish Filleting and Freezing Plant",
+                description:
+                  "Processing fresh fish for export to European and Asian markets.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Coconut",
+                title: "Virgin Coconut Oil Production",
+                description:
+                  "Organic oil extraction for health and cosmetic product markets.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Handicrafts",
+                title: "Wooden Carving and Art Center",
+                description:
+                  "Production of traditional Mijikenda carvings and modern art pieces.",
+                image:
+                  "https://images.unsplash.com/photo-1517724391673-c6c72e2764b8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Education in Kilifi",
+            items: [
+              {
+                category: "University",
+                title: "Pwani University Main Campus",
+                description:
+                  "Comprehensive programs in sciences, education, and marine studies.",
+                image:
+                  "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "TVET",
+                title: "Marine Engineering and Boat Building",
+                description:
+                  "Technical training in boat construction, repair, and marine mechanics.",
+                image:
+                  "https://images.unsplash.com/photo-1551817926-728b9d883017?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Cultural",
+                title: "Mijikenda Cultural Studies Program",
+                description:
+                  "Preserving local languages, traditions, and knowledge systems.",
+                image:
+                  "https://images.unsplash.com/photo-1565342371912-f08915152865?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Healthcare Services",
+            items: [
+              {
+                category: "Referral",
+                title: "Kilifi County Referral Hospital",
+                description:
+                  "Modern facility with specialized departments and research capabilities.",
+                image:
+                  "https://images.unsplash.com/photo-1584982633391-5364405a811c?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Research",
+                title: "KEMRI-Wellcome Trust Research Center",
+                description:
+                  "World-class medical research facility focusing on tropical diseases.",
+                image:
+                  "https://images.unsplash.com/photo-1584982633391-5364405a811c?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Community",
+                title: "Village Health Worker Network",
+                description:
+                  "Trained volunteers providing basic healthcare in remote coastal villages.",
+                image:
+                  "https://images.unsplash.com/photo-1559839914-1cb9d0607996?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+        ],
       },
+
+      // --- TANA RIVER COUNTY ---
       {
         name: "Tana River",
-        description: "Hola town, agriculture and wildlife.",
-        image: "",
+        description:
+          "Semi-arid county along the Tana River, known for agriculture, livestock, and diverse ethnic communities.",
+        image:
+          "https://images.unsplash.com/photo-1578032311404-88f9e8e5c958?w=900&auto=format&fit=crop&q=60",
+        sections: [
+          {
+            title: "Latest News & Updates",
+            items: [],
+          },
+          {
+            title: "Government Services",
+            items: [
+              {
+                category: "Agriculture",
+                title: "Tana River Irrigation Schemes",
+                description:
+                  "Development of large-scale irrigation for rice and maize farming.",
+                image:
+                  "https://images.unsplash.com/photo-1526628953185-ee8ac968c92a?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Security",
+                title: "Peace and Conflict Resolution Program",
+                description:
+                  "Mediation between communities to prevent resource-based conflicts.",
+                image:
+                  "https://images.unsplash.com/photo-1557992927-1c19b6e82813?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Water",
+                title: "Flood Control and River Management",
+                description:
+                  "Construction of dykes and canals to protect communities from flooding.",
+                image:
+                  "https://images.unsplash.com/photo-1633555513813-f94d0c1e8784?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Business Opportunities",
+            items: [
+              {
+                category: "Agriculture",
+                title: "Large-Scale Rice and Maize Farming",
+                description:
+                  "Investment in mechanized farming utilizing river water for irrigation.",
+                image:
+                  "https://images.unsplash.com/photo-1502482393282-e56598e35ef7?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Livestock",
+                title: "Cattle and Goat Ranching",
+                description:
+                  "Commercial ranching operations for meat production and export.",
+                image:
+                  "https://images.unsplash.com/photo-1577782559795-c89b88d3d9e0?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Tourism",
+                title: "Eco-Tourism along Tana River Delta",
+                description:
+                  "Bird watching and wildlife viewing in the pristine delta ecosystem.",
+                image:
+                  "https://images.unsplash.com/photo-1599394676643-d34e9e0996f0?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Technology & Innovation",
+            items: [
+              {
+                category: "Agri-Tech",
+                title: "Flood Early Warning System",
+                description:
+                  "SMS alerts notifying farmers of impending floods for timely evacuation.",
+                image:
+                  "https://images.unsplash.com/photo-1510467554580-c1157159d3e8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Water-Tech",
+                title: "Automated Irrigation Control",
+                description:
+                  "Smart systems managing water distribution in irrigation schemes.",
+                image:
+                  "https://images.unsplash.com/photo-1534972195531-d756b9bfa9f2?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "FinTech",
+                title: "Mobile Banking for Pastoralists",
+                description:
+                  "Digital financial services for livestock traders and farmers.",
+                image:
+                  "https://images.unsplash.com/photo-1627885474661-399587115867?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Manufacturing Sector",
+            items: [
+              {
+                category: "Food",
+                title: "Rice Milling Complex",
+                description:
+                  "Large-scale mills processing locally grown rice for national market.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Livestock",
+                title: "Meat Processing and Cold Storage",
+                description:
+                  "Slaughterhouse and refrigeration facilities for beef and mutton trade.",
+                image:
+                  "https://images.unsplash.com/photo-1559132532-a5e236165e3b?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Building",
+                title: "Sand Harvesting and Processing",
+                description:
+                  "Extraction of construction sand from the Tana River bed.",
+                image:
+                  "https://images.unsplash.com/photo-1552588329-873d2a0e28f7?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Education in Tana River",
+            items: [
+              {
+                category: "University",
+                title: "Garissa University Tana River Campus",
+                description:
+                  "Satellite campus offering courses in agriculture and education.",
+                image:
+                  "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "TVET",
+                title: "Irrigation and Agricultural Engineering",
+                description:
+                  "Technical training in modern farming and water management systems.",
+                image:
+                  "https://images.unsplash.com/photo-1551817926-728b9d883017?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Nomadic",
+                title: "Mobile Schools for Pastoralist Children",
+                description:
+                  "Flexible education systems following seasonal migration patterns.",
+                image:
+                  "https://images.unsplash.com/photo-1596496461413-546114a2f2dd?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Healthcare Services",
+            items: [
+              {
+                category: "Referral",
+                title: "Hola County Referral Hospital",
+                description:
+                  "Upgraded facility serving the county with essential medical services.",
+                image:
+                  "https://images.unsplash.com/photo-1584982633391-5364405a811c?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Mobile",
+                title: "Nomadic Health Services",
+                description:
+                  "Medical teams following pastoralist communities to provide healthcare.",
+                image:
+                  "https://images.unsplash.com/photo-1559839914-1cb9d0607996?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Preventive",
+                title: "Malaria and Waterborne Disease Control",
+                description:
+                  "Campaigns distributing nets and promoting safe water practices.",
+                image:
+                  "https://images.unsplash.com/photo-1579684385137-9759323f494f?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+        ],
       },
-      { name: "Lamu", description: "Historic Swahili town.", image: "" },
+
+      // --- LAMU COUNTY ---
       {
-        name: "Taita/Taveta",
-        description: "Tsavo National Park and agriculture.",
-        image: "",
+        name: "Lamu",
+        description:
+          "Historic UNESCO World Heritage Site, known for Swahili culture, dhow sailing, and pristine beaches.",
+        image:
+          "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=900&auto=format&fit=crop&q=60",
+        sections: [
+          {
+            title: "Latest News & Updates",
+            items: [],
+          },
+          {
+            title: "Government Services",
+            items: [
+              {
+                category: "Heritage",
+                title: "Lamu Old Town Restoration",
+                description:
+                  "Preservation of historical buildings and promotion of cultural tourism.",
+                image:
+                  "https://images.unsplash.com/photo-1565342371912-f08915152865?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Port",
+                title: "LAPSSET Corridor Development",
+                description:
+                  "Construction of deep-sea port and supporting infrastructure in Lamu.",
+                image:
+                  "https://images.unsplash.com/photo-1564344154817-f27376c7c25a?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Security",
+                title: "Enhanced Coastal Security Patrols",
+                description:
+                  "Increased police and military presence to protect residents and tourists.",
+                image:
+                  "https://images.unsplash.com/photo-1568285590916-1df8ac1f4c7f?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Business Opportunities",
+            items: [
+              {
+                category: "Tourism",
+                title: "Boutique Hotels and Cultural Centers",
+                description:
+                  "Investment in authentic Swahili hospitality experiences.",
+                image:
+                  "https://images.unsplash.com/photo-1599394676643-d34e9e0996f0?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Marine",
+                title: "Dhow Building and Sailing Tours",
+                description:
+                  "Traditional boat construction and tourist sailing expeditions.",
+                image:
+                  "https://images.unsplash.com/photo-1582236966601-382946c98694?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Logistics",
+                title: "LAPSSET Port Commercial Services",
+                description:
+                  "Warehousing, cargo handling, and freight forwarding at the new port.",
+                image:
+                  "https://images.unsplash.com/photo-1564344154817-f27376c7c25a?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Technology & Innovation",
+            items: [
+              {
+                category: "Heritage-Tech",
+                title: "Digital Museum and Virtual Tours",
+                description:
+                  "Online platform showcasing Lamu's history and cultural artifacts.",
+                image:
+                  "https://images.unsplash.com/photo-1534972195531-d756b9bfa9f2?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Tourism-Tech",
+                title: "Lamu Festival Booking App",
+                description:
+                  "Mobile platform for reserving accommodation during cultural festivals.",
+                image:
+                  "https://images.unsplash.com/photo-1556742502-ec7c9a6331a1?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Solar",
+                title: "Solar-Powered Water Desalination",
+                description:
+                  "Clean water production using renewable energy for island communities.",
+                image:
+                  "https://images.unsplash.com/photo-1534438327276-14e530006263?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Manufacturing Sector",
+            items: [
+              {
+                category: "Handicrafts",
+                title: "Traditional Swahili Furniture Workshop",
+                description:
+                  "Production of carved doors, beds, and decorative items for export.",
+                image:
+                  "https://images.unsplash.com/photo-1517724391673-c6c72e2764b8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Food",
+                title: "Seafood Smoking and Drying Facility",
+                description:
+                  "Traditional preservation methods for fish and octopus.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Textile",
+                title: "Kikoi and Traditional Garment Production",
+                description:
+                  "Weaving and manufacturing authentic coastal clothing.",
+                image:
+                  "https://images.unsplash.com/photo-1517724391673-c6c72e2764b8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Education in Lamu",
+            items: [
+              {
+                category: "Cultural",
+                title: "Swahili Language and Culture Institute",
+                description:
+                  "Teaching Swahili to international students and preserving local heritage.",
+                image:
+                  "https://images.unsplash.com/photo-1565342371912-f08915152865?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "TVET",
+                title: "Boat Building and Marine Carpentry",
+                description:
+                  "Apprenticeship programs teaching traditional dhow construction skills.",
+                image:
+                  "https://images.unsplash.com/photo-1551817926-728b9d883017?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Secondary",
+                title: "Island Schools Connectivity",
+                description:
+                  "Internet and solar power installation in remote island schools.",
+                image:
+                  "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Healthcare Services",
+            items: [
+              {
+                category: "Referral",
+                title: "Lamu County Referral Hospital",
+                description:
+                  "Upgraded facility with improved maternity and surgical services.",
+                image:
+                  "https://images.unsplash.com/photo-1584982633391-5364405a811c?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Island",
+                title: "Boat Ambulance Services",
+                description:
+                  "Medical transport vessels serving the archipelago's island communities.",
+                image:
+                  "https://images.unsplash.com/photo-1616434451000-24458f237191?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Traditional",
+                title: "Integration of Traditional Medicine",
+                description:
+                  "Working with local healers to complement modern healthcare.",
+                image:
+                  "https://images.unsplash.com/photo-1559839914-1cb9d0607996?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+        ],
+      },
+
+      // --- TAITA-TAVETA COUNTY ---
+      {
+        name: "Taita-Taveta",
+        description:
+          "Home to Tsavo National Parks, Voi town, and diverse landscapes from highlands to semi-arid plains.",
+        image:
+          "https://images.unsplash.com/photo-1687461312374-46e4799052c8?w=900&auto=format&fit=crop&q=60",
+        sections: [
+          {
+            title: "Latest News & Updates",
+            items: [],
+          },
+          {
+            title: "Government Services",
+            items: [
+              {
+                category: "Wildlife",
+                title: "Human-Wildlife Conflict Mitigation",
+                description:
+                  "Electric fencing and compensation for crop damage by elephants.",
+                image:
+                  "https://images.unsplash.com/photo-1511497584788-876760111969?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Water",
+                title: "Mzima Springs Protection Project",
+                description:
+                  "Conservation of the springs supplying water to Mombasa and surrounding areas.",
+                image:
+                  "https://images.unsplash.com/photo-1633555513813-f94d0c1e8784?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Trade",
+                title: "Taveta Border Post Modernization",
+                description:
+                  "Upgrading facilities for efficient trade with Tanzania.",
+                image:
+                  "https://images.unsplash.com/photo-1526628953185-ee8ac968c92a?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Business Opportunities",
+            items: [
+              {
+                category: "Tourism",
+                title: "Safari Lodges in Tsavo Ecosystem",
+                description:
+                  "Investment in accommodation near Africa's largest national parks.",
+                image:
+                  "https://images.unsplash.com/photo-1599394676643-d34e9e0996f0?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Mining",
+                title: "Gemstone and Mineral Extraction",
+                description:
+                  "Mining of tsavorite, ruby, and other precious stones found in Taita Hills.",
+                image:
+                  "https://images.unsplash.com/photo-1558913926-d98c17b01859?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Agriculture",
+                title: "Avocado and Macadamia Farming",
+                description:
+                  "Commercial farming in the cool Taita Hills for export markets.",
+                image:
+                  "https://images.unsplash.com/photo-1502482393282-e56598e35ef7?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Technology & Innovation",
+            items: [
+              {
+                category: "Conservation-Tech",
+                title: "Wildlife Tracking and Anti-Poaching",
+                description:
+                  "GPS collars and drones monitoring elephants and rhinos in Tsavo.",
+                image:
+                  "https://images.unsplash.com/photo-1510467554580-c1157159d3e8?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Agri-Tech",
+                title: "Precision Farming in Taita Hills",
+                description:
+                  "Soil sensors and weather stations optimizing highland agriculture.",
+                image:
+                  "https://images.unsplash.com/photo-1534972195531-d756b9bfa9f2?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Tourism-Tech",
+                title: "Virtual Safari Experience Platform",
+                description:
+                  "Live streaming and VR tours of Tsavo wildlife for global audiences.",
+                image:
+                  "https://images.unsplash.com/photo-1556742502-ec7c9a6331a1?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Manufacturing Sector",
+            items: [
+              {
+                category: "Gemstones",
+                title: "Jewelry Manufacturing Workshop",
+                description:
+                  "Cutting, polishing, and setting local gemstones into finished jewelry.",
+                image:
+                  "https://images.unsplash.com/photo-1558913926-d98c17b01859?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Food",
+                title: "Fruit Processing Plant",
+                description:
+                  "Avocado oil extraction and dried fruit production for export.",
+                image:
+                  "https://images.unsplash.com/photo-1520698116345-31f088426d04?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Building",
+                title: "Stone Quarrying and Processing",
+                description:
+                  "Extraction of building stones from Taita Hills for construction industry.",
+                image:
+                  "https://images.unsplash.com/photo-1552588329-873d2a0e28f7?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Education in Taita-Taveta",
+            items: [
+              {
+                category: "University",
+                title: "Taita Taveta University Programs",
+                description:
+                  "Courses in wildlife management, tourism, and environmental conservation.",
+                image:
+                  "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "TVET",
+                title: "Tour Guiding and Hospitality Training",
+                description:
+                  "Preparing youth for careers in the thriving tourism industry.",
+                image:
+                  "https://images.unsplash.com/photo-1551817926-728b9d883017?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Cultural",
+                title: "Taita Language and Heritage Preservation",
+                description:
+                  "Programs teaching local language and culture in schools.",
+                image:
+                  "https://images.unsplash.com/photo-1565342371912-f08915152865?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+          {
+            title: "Healthcare Services",
+            items: [
+              {
+                category: "Referral",
+                title: "Voi County Referral Hospital",
+                description:
+                  "Modern facility serving as the main healthcare center for the county.",
+                image:
+                  "https://images.unsplash.com/photo-1584982633391-5364405a811c?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Outreach",
+                title: "Mobile Clinics for Remote Villages",
+                description:
+                  "Medical teams visiting isolated communities in the hills and plains.",
+                image:
+                  "https://images.unsplash.com/photo-1559839914-1cb9d0607996?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+              {
+                category: "Preventive",
+                title: "Snake Bite Treatment Training",
+                description:
+                  "First aid training and antivenom distribution in snake-prone areas.",
+                image:
+                  "https://images.unsplash.com/photo-1579684385137-9759323f494f?w=400&auto=format&fit=crop&q=80&crop=faces",
+              },
+            ],
+          },
+        ],
       },
     ],
   },
